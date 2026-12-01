@@ -18,6 +18,7 @@ Run from the repository root.
 """
 
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -53,6 +54,13 @@ IMPORT_ALIASES = {
 }
 # Packages used from the command line or by other packages rather than imported.
 NOT_IMPORTED = {"gunicorn", "waitress", "uvicorn", "pytest", "sqlalchemy", "werkzeug"}
+
+
+# Copies kept identical on purpose (each app deploys from its own folder), outside sync_shared.py.
+# Filename -> what keeps the copies identical.
+KNOWN_COPIES = {
+    "sentry_setup.py": "test_sentry_setup.py",
+}
 
 
 def git(*args):
@@ -113,7 +121,36 @@ def find_ignored_but_tracked():
     return [(code(p),) for p in out.split("\0") if p]
 
 
+def sync_shared_paths():
+    """Paths that tools/sync_shared.py copies from shared/ (sources and copies)."""
+    script = Path("tools/sync_shared.py")
+    if not script.exists():
+        return set()
+    try:
+        spec = importlib.util.spec_from_file_location("sync_shared", script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        root = Path(module.ROOT)
+        return {
+            str(p.relative_to(root))
+            for pair in module.targets()
+            for p in pair
+        }
+    except Exception:  # a broken helper must not stop the report
+        return set()
+
+
+def why_identical(paths, managed):
+    if all(p in managed for p in paths):
+        return "copied from `shared/` by `tools/sync_shared.py`"
+    names = {PurePosixPath(p).name for p in paths}
+    if len(names) == 1 and (name := names.pop()) in KNOWN_COPIES:
+        return f"kept identical by `{KNOWN_COPIES[name]}`"
+    return None
+
+
 def find_duplicates(files):
+    """Return (unexpected, intentional) groups of byte-identical files."""
     by_hash = defaultdict(list)
     for path in files:
         size = os.path.getsize(path)
@@ -123,10 +160,16 @@ def find_duplicates(files):
             by_hash[(size, hashlib.sha256(fh.read()).hexdigest())].append(path)
     groups = [(size, paths) for (size, _), paths in by_hash.items() if len(paths) > 1]
     groups.sort(key=lambda g: g[0] * (len(g[1]) - 1), reverse=True)
-    return [
-        (len(paths), human_size(size), human_size(size * (len(paths) - 1)), "<br>".join(code(p) for p in sorted(paths)))
-        for size, paths in groups
-    ]
+    managed = sync_shared_paths()
+    unexpected, intentional = [], []
+    for size, paths in groups:
+        row = (len(paths), human_size(size), human_size(size * (len(paths) - 1)), "<br>".join(code(p) for p in sorted(paths)))
+        reason = why_identical(paths, managed)
+        if reason:
+            intentional.append((*row[:3], reason, row[3]))
+        else:
+            unexpected.append(row)
+    return unexpected, intentional
 
 
 def find_case_collisions(files):
@@ -253,7 +296,7 @@ def main():
 
     leftovers = find_leftovers(files)
     ignored = find_ignored_but_tracked()
-    duplicates = find_duplicates(files)
+    duplicates, intended_copies = find_duplicates(files)
     collisions = find_case_collisions(files)
     unused_reqs = find_unused_requirements(files)
     large, total, count = find_large_files(files)
@@ -286,9 +329,13 @@ def main():
         "These were committed before (or despite) a `.gitignore` rule. Remove with `git rm --cached`.\n",
         table(["File"], ignored),
         "## Identical files",
-        "Byte-for-byte copies. Some are intentional (a shared helper copied into each app so it deploys alone); "
-        "others are stale copies.\n",
+        "Byte-for-byte copies that nothing keeps in sync. Some are per-app deploy files (requirements, "
+        "Tailwind config); others are stale copies.\n",
         table(["Copies", "Size each", "Wasted", "Files"], duplicates),
+        "### Intentional copies",
+        f"{len(intended_copies)} groups copied on purpose so each app deploys from its own folder. "
+        "Not counted as findings; listed for reference.\n",
+        table(["Copies", "Size each", "Wasted", "Kept in sync by", "Files"], intended_copies),
         "## Names that differ only in case",
         "These collide on macOS and Windows, where only one of them can exist on disk.\n",
         table(["Paths"], collisions),
