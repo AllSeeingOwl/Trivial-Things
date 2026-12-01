@@ -7,7 +7,7 @@ The canonical files live in shared/; run this after editing them.
 
 - shared/portal_nav/: the "Trivial Things · All apps" bar, used by every Flask app.
 - shared/quiz_night/: the Quiz Night look (stylesheet and font), used by the quiz apps;
-  the portal uses the font too.
+  the portal and ASHWGA (static sites) use the font too.
 - shared/remote/: the phone remote (server, TV and phone scripts, styles, partials), used by
   the flashcard apps. What The Spell has its own older copy (rooms.py).
 """
@@ -74,12 +74,17 @@ GROUPS = [
     (REMOTE_APPS, "remote/_remote_connect.html", "templates/_remote_connect.html"),
     (REMOTE_APPS, "remote/_remote_host_start.html", "templates/_remote_host_start.html"),
     (REMOTE_APPS, "remote/_remote_host_pair.html", "templates/_remote_host_pair.html"),
-    # The portal (a static site) uses the same font.
-    (["portal"], "quiz_night/fonts/atkinson-400-latin.woff2", "fonts/atkinson-400-latin.woff2"),
-    (["portal"], "quiz_night/fonts/atkinson-400-latin-ext.woff2", "fonts/atkinson-400-latin-ext.woff2"),
-    (["portal"], "quiz_night/fonts/atkinson-700-latin.woff2", "fonts/atkinson-700-latin.woff2"),
-    (["portal"], "quiz_night/fonts/atkinson-700-latin-ext.woff2", "fonts/atkinson-700-latin-ext.woff2"),
-    (["portal"], "quiz_night/fonts/OFL-atkinsonhyperlegible.txt", "fonts/OFL-atkinsonhyperlegible.txt"),
+] + [
+    # The portal and ASHWGA (static sites) use the same font.
+    ([site], f"quiz_night/fonts/{name}", f"fonts/{name}")
+    for site in ("portal", "ashwga")
+    for name in (
+        "atkinson-400-latin.woff2",
+        "atkinson-400-latin-ext.woff2",
+        "atkinson-700-latin.woff2",
+        "atkinson-700-latin-ext.woff2",
+        "OFL-atkinsonhyperlegible.txt",
+    )
 ]
 
 

@@ -11,23 +11,23 @@ os.environ['DB_FILE'] = db_path
 
 from quarterly_calendar_app import app, db
 
+def setUpModule():
+    app.config['TESTING'] = True
+    with app.app_context():
+        db.create_all()
+
+
+def tearDownModule():
+    with app.app_context():
+        db.session.remove()
+        db.drop_all()
+    if os.path.exists(db_path):
+        os.unlink(db_path)
+    if os.path.exists(test_db_dir):
+        os.rmdir(test_db_dir)
+
+
 class QuarterlyCalendarTestCase(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        app.config['TESTING'] = True
-        with app.app_context():
-            db.create_all()
-
-    @classmethod
-    def tearDownClass(cls):
-        with app.app_context():
-            db.session.remove()
-            db.drop_all()
-        if os.path.exists(db_path):
-            os.unlink(db_path)
-        if os.path.exists(test_db_dir):
-            os.rmdir(test_db_dir)
-
     def setUp(self):
         self.client = app.test_client()
 
