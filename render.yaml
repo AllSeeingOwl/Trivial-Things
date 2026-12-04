@@ -98,6 +98,13 @@ services:
     plan: free
 
   - type: web
+    name: trivial-things-buzzer
+    env: docker
+    dockerContext: buzzer
+    dockerfilePath: buzzer/Dockerfile
+    plan: free
+
+  - type: web
     name: trivial-things-tv-link
     env: docker
     dockerContext: tv_link

@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SHARED = ROOT / "shared"
 
 PORTAL_NAV_APPS = [
+    "buzzer",
     "interactive_scoreboard",
     "mcq_flashcards",
     "pdf_grid_flashcards",
@@ -35,6 +36,7 @@ PORTAL_NAV_APPS = [
 ]
 
 QUIZ_NIGHT_APPS = [
+    "buzzer",
     "interactive_scoreboard",
     "mcq_flashcards",
     "pdf_grid_flashcards",
