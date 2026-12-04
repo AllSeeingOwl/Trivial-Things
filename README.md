@@ -1,10 +1,10 @@
 # Trivia and Flashcards Apps
 
-Welcome to the Trivia and Flashcards repository! This collection features fourteen interactive, web-based applications designed to help you study, run trivia nights, play educational games, or put things on a TV. Each application focuses on a unique style of learning and questioning.
+Welcome to the Trivia and Flashcards repository! This collection features fifteen interactive, web-based applications designed to help you study, run trivia nights, play educational games, or put things on a TV. Each application focuses on a unique style of learning and questioning.
 
 ## The Applications
 
-The repository is organized into fourteen distinct applications (eleven Flask, one Next.js, two static HTML pages):
+The repository is organized into fifteen distinct applications (twelve Flask, one Next.js, two static HTML pages):
 
 ### 1. Trivia Flashcards (`trivia_flashcards/`)
 A flashcard web app perfect for classic trivia and quiz games.
@@ -82,6 +82,14 @@ Put things on any TV that has a web browser, from your phone. No app to install 
 *   **Older TVs**: the TV page is ES5 with XMLHttpRequest polling and flexbox without gap, checked with `npm run check:tv` in `tools/frontend` like the quiz boards.
 *   **Limits**: everything is held in memory: up to 40 photos and 60 MB per TV, 400 MB across the server, and 300 TVs at once. Wrong codes from one address are limited to 20 every 10 minutes so codes can't be guessed. Video is YouTube only (embedded through youtube-nocookie.com); the TV's own browser decides whether a video can start with sound before someone presses OK on the TV remote.
 *   **Running**: `cd tv_link && pip install -r requirements.txt && python3 tv_link_app.py` (runs on port 5000 by default; port 8016 under `docker compose up`). The QR code needs `segno`; without it the TV still shows the code.
+
+### 15. Buzzer (`buzzer/`)
+Quiz buzzers on everyone's own phone. Each phone has its own sound, and only the fastest one goes off.
+*   **Playing**: the host opens the app on their phone and taps **Start a game**, which shows a four-letter code and a join link. Players open the app, type the code and their name, and get a big buzzer in their own colour. Each player gets a sound nobody else in the game has (Klaxon, Ding, Laser, Boing, Siren, Chime, Honk, Blips, Whoop, Gong, Fanfare, Bubble). They can switch to any free sound and test it. The first buzz to reach the server wins. Every other buzzer locks and turns grey and shows who was first. Only the winner's phone plays its sound, flashes and vibrates. The host's phone shows who buzzed first and how far behind the next few players were (e.g. "+0.08 s"). It has **Reset buzzers** for the next question and **Lock buzzers** for while a question is read out, and the host can remove players.
+*   **Fairness**: phones' clocks can't be trusted, so the server decides who was first by which buzz reaches it first. Buzzers fire on touch-down rather than on release. On the same Wi-Fi this is fair to within a few hundredths of a second, but a player on slow mobile data can lose a very close race.
+*   **Sound**: sounds are made in the browser with Web Audio, so there are no sound files. Phones only allow sound after a tap, so joining (and every buzz) unlocks it. iPhones on silent mode stay quiet, but the screen still flashes.
+*   **Limits**: games are held in memory and end after four hours with nothing happening. Up to 30 players per game and 200 games at once. Wrong codes from one address are limited to 20 every 10 minutes. Pages follow the game live through Server-Sent Events, and a reloaded page picks up where it left off.
+*   **Running**: `cd buzzer && pip install -r requirements.txt && python3 buzzer_app.py` (runs on port 5000 by default; port 8017 under `docker compose up`).
 
 ## Tech Stack
 

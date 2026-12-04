@@ -7,6 +7,11 @@ services:
     volumes:
       - ./portal:/usr/share/nginx/html:ro
 
+  buzzer:
+    build: ./buzzer
+    ports:
+      - "8017:5000"
+
   crossover_size_converter:
     image: nginx:alpine
     ports:

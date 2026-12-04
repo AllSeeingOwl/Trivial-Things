@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0e1320">
+    <title>Buzzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz-night.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portal-nav.css') }}">
+</head>
+<body class="quiz-night" data-code-length="{{ code_length }}" data-sounds="{{ sounds_json }}">
+    {% include '_portal_nav.html' %}
+
+    <main>
+        <h1>Buzzer</h1>
+        <p id="page-message" class="message" role="alert"></p>
+
+        <!-- Start: join a game, or host one -->
+        <section id="home-view" class="view" aria-labelledby="join-title">
+            <div class="qn-panel panel">
+                <h2 id="join-title">Join a game</h2>
+                <form id="join-form" class="stack" autocomplete="off">
+                    <label for="join-code">Game code</label>
+                    <input id="join-code" class="code-input" inputmode="text" autocapitalize="characters"
+                           spellcheck="false" maxlength="{{ code_length + 2 }}" placeholder="ABCD" required>
+                    <label for="join-name">Your name</label>
+                    <input id="join-name" maxlength="{{ max_name }}" autocapitalize="words" required>
+                    <button type="submit" class="qn-go">Join</button>
+                    <p id="join-message" class="message" role="alert"></p>
+                </form>
+            </div>
+            <div class="qn-panel panel">
+                <h2>Hosting?</h2>
+                <p class="hint">Start a game to get a code. Everyone types it into this page on their own phone.</p>
+                <button type="button" id="host-start" class="qn-skip">Start a game</button>
+            </div>
+        </section>
+
+        <!-- Player: one big buzzer -->
+        <section id="player-view" class="view" hidden aria-label="Your buzzer">
+            <p class="who"><span id="player-name"></span> · game <strong id="player-code"></strong></p>
+            <button type="button" id="buzz" class="buzz" aria-describedby="buzz-status">
+                <span class="buzz-label">Buzz</span>
+            </button>
+            <p id="buzz-status" class="buzz-status" aria-live="assertive"></p>
+
+            <div class="qn-panel panel">
+                <h2>Your sound</h2>
+                <p class="hint">Only the fastest phone plays its sound, so pick one you'll know is yours.
+                    Turn your volume up and silent mode off.</p>
+                <div id="sound-list" class="sound-list" role="radiogroup" aria-label="Buzzer sound"></div>
+                <p id="sound-message" class="message" role="alert"></p>
+                <button type="button" id="test-sound" class="qn-skip">Test my sound</button>
+            </div>
+            <button type="button" id="leave" class="qn-reset">Leave the game</button>
+        </section>
+
+        <!-- Host: who buzzed, reset, players -->
+        <section id="host-view" class="view" hidden aria-label="Host controls">
+            <div class="qn-panel panel code-panel">
+                <p class="hint">Players open this page and type</p>
+                <p id="host-code" class="big-code"></p>
+                <p class="hint join-link-line">or open <a id="join-link" class="join-link"></a></p>
+            </div>
+
+            <div id="result" class="result" aria-live="assertive">
+                <p id="result-main" class="result-main"></p>
+                <ol id="late-list" class="late-list"></ol>
+            </div>
+
+            <div class="host-buttons">
+                <button type="button" id="reset" class="qn-go">Reset buzzers</button>
+                <button type="button" id="lock" class="qn-skip">Lock buzzers</button>
+            </div>
+            <p id="host-message" class="message" role="alert"></p>
+
+            <div class="qn-panel panel">
+                <h2>Players <span id="player-count" class="count"></span></h2>
+                <ul id="players" class="players"></ul>
+                <p id="no-players" class="hint">Nobody has joined yet.</p>
+            </div>
+            <button type="button" id="end-game" class="qn-reset">End the game</button>
+        </section>
+
+        <p id="connection" class="connection" hidden>Reconnecting…</p>
+    </main>
+
+    <div id="flash" class="flash" hidden aria-hidden="true"></div>
+
+    <script src="{{ url_for('static', filename='js/sounds.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/buzzer.js') }}"></script>
+</body>
+</html>

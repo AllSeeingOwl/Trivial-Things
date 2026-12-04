@@ -7,6 +7,7 @@ from unittest import mock
 
 ROOT = pathlib.Path(__file__).parent
 APPS = {
+    "buzzer": "buzzer_app.py",
     "interactive_scoreboard": "scoreboard_app.py",
     "mcq_flashcards": "mcq_flashcards_app.py",
     "pdf_grid_flashcards": "pdf_grid_flashcards_app.py",

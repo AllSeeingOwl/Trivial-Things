@@ -1,0 +1,207 @@
+/* Buzzer. Shared look and controls come from quiz-night.css. */
+body {
+    --qn-accent: #ef4444; /* buzzer red */
+    --mine: var(--qn-accent);
+    margin: 0;
+    padding: 16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    --portal-nav-inset: 16px;
+}
+
+main { max-width: 560px; margin: 0 auto; }
+h1 { margin: 0.5rem 0 1rem; color: var(--qn-accent); }
+h2 { margin: 0 0 0.75rem; font-size: var(--qn-step-1); }
+
+.view > * + * { margin-top: 1rem; }
+.panel { padding: 1rem 1.1rem; }
+.hint, .message { color: var(--qn-muted); margin: 0.5rem 0; }
+.message:empty { display: none; }
+#page-message, #join-message, #sound-message, #host-message { color: var(--qn-warn); }
+
+.stack { display: flex; flex-direction: column; gap: 0.45rem; }
+.stack label { font-weight: 700; margin-top: 0.3rem; }
+.stack button { margin-top: 0.6rem; }
+.code-input {
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+    font-size: var(--qn-step-2) !important;
+}
+.code-input::placeholder { opacity: 0.35; }
+
+/* --- player ---------------------------------------------------------------------------- */
+.who { color: var(--qn-muted); text-align: center; margin: 0; }
+.who strong { color: var(--qn-text); letter-spacing: 0.12em; }
+#player-name { color: var(--mine); font-weight: 700; }
+
+/* The buzzer itself: a big round button in the player's own colour. */
+.quiz-night .buzz {
+    display: block;
+    width: min(78vw, 22rem);
+    aspect-ratio: 1;
+    margin: 1.2rem auto 0.5rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 0.6rem solid color-mix(in srgb, var(--mine) 55%, #000);
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--mine) 70%, #fff), var(--mine) 60%);
+    color: var(--qn-ink);
+    box-shadow: 0 0.7rem 0 color-mix(in srgb, var(--mine) 40%, #000), 0 1rem 2rem rgba(0, 0, 0, 0.5);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.06s, box-shadow 0.06s, filter 0.2s, opacity 0.2s;
+}
+.buzz-label {
+    font-size: clamp(2.2rem, 12vw, 4rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.quiz-night .buzz:active:not(.closed):not(.lost),
+.quiz-night .buzz.pressed {
+    transform: translateY(0.55rem);
+    box-shadow: 0 0.15rem 0 color-mix(in srgb, var(--mine) 40%, #000), 0 0.4rem 1rem rgba(0, 0, 0, 0.5);
+}
+.quiz-night .buzz.won {
+    transform: translateY(0.55rem);
+    box-shadow: 0 0 0 0.35rem var(--qn-bg), 0 0 0 0.65rem var(--mine), 0 0 2rem 0.5rem var(--mine);
+}
+.quiz-night .buzz.lost,
+.quiz-night .buzz.closed {
+    filter: grayscale(1) brightness(0.55);
+    cursor: not-allowed;
+}
+.buzz-status {
+    text-align: center;
+    font-size: var(--qn-step-1);
+    font-weight: 700;
+    min-height: 1.6em;
+    margin: 1.6rem 0 1.2rem;
+}
+.buzz.won + .buzz-status { color: var(--mine); }
+
+.sound-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.8rem; }
+.quiz-night .sound-choice {
+    padding: 0.45em 0.9em;
+    min-height: 2.5rem;
+    font-size: 1rem;
+    border: 2px solid var(--qn-line);
+    background: var(--qn-surface-2);
+}
+.sound-choice::before {
+    content: "";
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: 50%;
+    margin-right: 0.45em;
+    background: var(--swatch);
+}
+.quiz-night .sound-choice[aria-checked="true"] {
+    background: var(--swatch);
+    border-color: var(--swatch);
+    color: var(--qn-ink);
+}
+.quiz-night .sound-choice[aria-checked="true"]::before { background: var(--qn-ink); }
+.quiz-night .sound-choice:disabled { text-decoration: line-through; }
+
+/* Full-screen flash in the player's colour when they win. */
+.flash {
+    position: fixed;
+    inset: 0;
+    background: var(--mine);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 50;
+}
+.flash.on { animation: flash 1.2s ease-out; }
+@keyframes flash {
+    0%, 30% { opacity: 0.9; }
+    15%, 45% { opacity: 0.25; }
+    100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .flash.on { animation: none; opacity: 0; }
+}
+
+/* --- host -------------------------------------------------------------------------------- */
+.code-panel { text-align: center; }
+.code-panel .hint { margin: 0; }
+.big-code {
+    font-size: clamp(3rem, 18vw, 5rem);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin: 0.2rem 0 0.3rem;
+    padding-left: 0.2em; /* balance the letter spacing */
+    color: var(--qn-accent);
+}
+.join-link { word-break: break-all; }
+
+.result {
+    text-align: center;
+    padding: 1.4rem 1rem;
+    border-radius: var(--qn-radius);
+    border: 2px dashed var(--qn-line);
+}
+.result-main { margin: 0; font-size: var(--qn-step-2); font-weight: 700; }
+.result.has-winner {
+    border: 0;
+    background: var(--winner);
+}
+.result.has-winner .result-main,
+.result.has-winner .late-list li { color: var(--qn-ink); }
+.late-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem 1.2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.late-list:empty { display: none; }
+
+.host-buttons { display: flex; gap: 0.6rem; }
+.host-buttons button { flex: 1; }
+.quiz-night #reset { font-size: var(--qn-step-1); min-height: 4rem; flex: 2; }
+
+.count { color: var(--qn-muted); font-weight: 400; }
+.players { list-style: none; padding: 0; margin: 0; }
+.player {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0;
+    border-top: 1px solid var(--qn-line);
+}
+.player:first-child { border-top: 0; }
+.player::before {
+    content: "";
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--swatch);
+}
+.player-name { font-weight: 700; flex: 1; overflow-wrap: anywhere; }
+.player.winner .player-name { color: var(--swatch); }
+.player-sound { color: var(--qn-muted); }
+.quiz-night .remove { font-size: 0.85rem; min-height: 2.2rem; padding: 0.3em 0.8em; }
+
+.connection {
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    background: var(--qn-warn);
+    color: var(--qn-ink);
+    font-weight: 700;
+    padding: 0.4em 1em;
+    border-radius: 999px;
+    margin: 0;
+}
