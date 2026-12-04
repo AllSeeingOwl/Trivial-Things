@@ -122,6 +122,11 @@ def reset(code):
     return host_action(code, lambda room, token, _d: ROOMS.reset(room, token))
 
 
+@app.route('/api/rooms/<code>/reopen', methods=['POST'])
+def reopen(code):
+    return host_action(code, lambda room, token, _d: ROOMS.reopen(room, token))
+
+
 @app.route('/api/rooms/<code>/lock', methods=['POST'])
 def lock(code):
     return host_action(code, lambda room, token, _d: ROOMS.lock(room, token))

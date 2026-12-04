@@ -165,8 +165,14 @@ h2 { margin: 0 0 0.75rem; font-size: var(--qn-step-1); }
     font-variant-numeric: tabular-nums;
 }
 .late-list:empty { display: none; }
+.out-line { margin: 0.5rem 0 0; color: var(--qn-muted); }
+.out-line:empty { display: none; }
+.result.has-winner .out-line { color: var(--qn-ink); }
+.player.out .player-name { text-decoration: line-through; color: var(--qn-muted); }
 
-.host-buttons { display: flex; gap: 0.6rem; }
+.host-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.quiz-night #reset.right { background: var(--qn-correct); }
+.quiz-night #wrong { flex: 1 1 100%; font-size: var(--qn-step-1); min-height: 4rem; }
 .host-buttons button { flex: 1; }
 .quiz-night #reset { font-size: var(--qn-step-1); min-height: 4rem; flex: 2; }
 

@@ -14,8 +14,8 @@
     var me = null;       // {id, name, sound}
     var state = null;
     var events = null;
-    var celebratedRound = 0;
-    var pendingRound = 0;
+    var celebratedTurn = 0;
+    var pendingTurn = 0;
 
     // --- small helpers -----------------------------------------------------------------
 
@@ -126,12 +126,17 @@
 
         var button = $('buzz');
         var winner = playerById(state.winner);
+        var isOut = state.out.indexOf(me.id) !== -1;
         var status;
         button.classList.remove('won', 'lost', 'closed', 'pressed');
         if (state.winner === me.id) {
             button.classList.add('won');
             status = 'You buzzed first!';
-            celebrate(state.round);
+            celebrate(state.turn);
+        } else if (isOut) {
+            button.classList.add('closed');
+            status = winner ? "You're out for this question. " + winner.name + ' is answering.'
+                            : "You're out for this question.";
         } else if (winner) {
             button.classList.add('lost');
             var late = state.late.filter(function (l) { return l.id === me.id; })[0];
@@ -140,10 +145,10 @@
             button.classList.add('closed');
             status = 'Buzzers locked. Wait for the host.';
         } else {
-            status = 'Buzzers open!';
-            if (pendingRound === state.round) button.classList.add('pressed');
+            status = state.out.length ? 'Buzzers open again! Your chance.' : 'Buzzers open!';
+            if (pendingTurn === state.turn) button.classList.add('pressed');
         }
-        button.setAttribute('aria-disabled', state.open ? 'false' : 'true');
+        button.setAttribute('aria-disabled', state.open && !isOut ? 'false' : 'true');
         say('buzz-status', status);
         renderSoundList();
     }
@@ -181,9 +186,9 @@
         }, function (e) { say('sound-message', e.message); });
     }
 
-    function celebrate(round) {
-        if (celebratedRound === round) return;
-        celebratedRound = round;
+    function celebrate(turn) {
+        if (celebratedTurn === turn) return;
+        celebratedTurn = turn;
         BuzzerSounds.play(me.sound);
         if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
         var flash = $('flash');
@@ -196,22 +201,23 @@
 
     function buzz() {
         BuzzerSounds.unlock();  // the press itself lets the phone play the sound when we win
-        if (!state || !state.open || state.winner || pendingRound === state.round) return;
-        var round = state.round;
-        pendingRound = round;
+        if (!state || !state.open || state.winner || pendingTurn === state.turn) return;
+        if (state.out.indexOf(me.id) !== -1) return;
+        var turn = state.turn;
+        pendingTurn = turn;
         $('buzz').classList.add('pressed');
         api('/' + session.code + '/buzz', { token: session.token }).then(function (r) {
-            if (r.result === 'won') celebrate(round);
+            if (r.result === 'won') celebrate(turn);
             render(r.state);
         }, function (e) {
-            pendingRound = 0;
+            pendingTurn = 0;
             say('buzz-status', e.message);
             if (e.status === 404) stop(e.message);
         });
     }
 
     // Buzz on touch-down, not on release: every millisecond counts. Keyboards and screen
-    // readers send a click without a pointerdown, so a click buzzes too (the round guard
+    // readers send a click without a pointerdown, so a click buzzes too (the turn guard
     // stops a double buzz).
     $('buzz').addEventListener('pointerdown', function (e) {
         if (e.button === 0) { e.preventDefault(); buzz(); }
@@ -248,13 +254,20 @@
         var result = $('result');
         result.classList.toggle('has-winner', !!winner);
         result.style.setProperty('--winner', colourOf(winner));
+        var everyoneOut = state.players.length > 0 && state.out.length >= state.players.length;
         if (winner) {
             say('result-main', winner.name + ' buzzed first');
+        } else if (everyoneOut) {
+            say('result-main', 'No one left. Nobody got it.');
         } else if (state.open) {
-            say('result-main', state.players.length ? 'Buzzers open' : 'Waiting for players');
+            say('result-main', !state.players.length ? 'Waiting for players'
+                : state.out.length ? 'Buzzers open again' : 'Buzzers open');
         } else {
             say('result-main', 'Buzzers locked');
         }
+        var outNames = state.out.map(function (id) { var p = playerById(id); return p ? p.name : ''; })
+            .filter(Boolean);
+        say('out-line', outNames.length ? 'Out this question: ' + outNames.join(', ') : '');
         var lateList = $('late-list');
         lateList.textContent = '';
         state.late.forEach(function (l) {
@@ -266,12 +279,17 @@
         });
 
         $('lock').disabled = !state.open;
+        $('wrong').hidden = !winner;
+        $('reset').classList.toggle('right', !!winner);
+        say('reset', winner || everyoneOut ? (winner ? 'Right, next question' : 'Next question')
+                                           : 'Reset buzzers');
 
         var list = $('players');
         list.textContent = '';
         state.players.forEach(function (p) {
             var li = document.createElement('li');
-            li.className = 'player' + (p.id === state.winner ? ' winner' : '');
+            li.className = 'player' + (p.id === state.winner ? ' winner' : '')
+                + (state.out.indexOf(p.id) !== -1 ? ' out' : '');
             li.style.setProperty('--swatch', colourOf(p));
             var name = document.createElement('span');
             name.className = 'player-name';
@@ -311,6 +329,7 @@
 
     $('reset').addEventListener('click', function () { hostAction('reset'); });
     $('lock').addEventListener('click', function () { hostAction('lock'); });
+    $('wrong').addEventListener('click', function () { hostAction('reopen'); });
     $('end-game').addEventListener('click', function () {
         if (!confirm('End the game for everyone?')) return;
         hostAction('end').then(function () { stop('You ended the game.'); });

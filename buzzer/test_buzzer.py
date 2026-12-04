@@ -102,6 +102,42 @@ def test_host_reset_opens_a_new_round(client):
     assert buzz(client, code, bob)['result'] == 'won'
 
 
+def test_wrong_answer_reopens_for_everyone_else(client):
+    game = host(client)
+    code, token = game['code'], game['host_token']
+    alice, bob, cara = (player(client, code, n) for n in ('Alice', 'Bob', 'Cara'))
+    reopen = lambda: client.post(f'/api/rooms/{code}/reopen', json={'host_token': token})
+
+    assert reopen().status_code == 409  # nobody has buzzed yet
+    buzz(client, code, alice)
+    buzz(client, code, bob)  # late
+    state = reopen().get_json()['state']
+    assert state['open'] is True and state['winner'] is None and state['late'] == []
+    assert state['out'] == [alice['id']] and state['round'] == 1 and state['turn'] == 2
+
+    assert buzz(client, code, alice)['result'] == 'out'
+    assert buzz(client, code, cara)['result'] == 'won'
+    reopen()
+    assert buzz(client, code, bob)['result'] == 'won'
+    state = reopen().get_json()['state']
+    assert sorted(state['out']) == sorted(p['id'] for p in (alice, bob, cara))
+    assert state['open'] is False  # nobody left
+    assert buzz(client, code, bob)['result'] == 'out'
+
+    state = client.post(f'/api/rooms/{code}/reset', json={'host_token': token}).get_json()['state']
+    assert state['out'] == [] and state['open'] is True and state['round'] == 2
+    assert buzz(client, code, alice)['result'] == 'won'
+
+
+def test_only_the_host_can_reopen(client):
+    game = host(client)
+    code = game['code']
+    alice = player(client, code, 'Alice')
+    buzz(client, code, alice)
+    r = client.post(f'/api/rooms/{code}/reopen', json={'host_token': alice['token']})
+    assert r.status_code == 409 and 'host' in r.get_json()['error']
+
+
 def test_host_lock_stops_buzzing_until_reset(client):
     game = host(client)
     code, token = game['code'], game['host_token']

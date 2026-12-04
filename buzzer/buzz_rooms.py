@@ -3,8 +3,10 @@
 Each player gets a buzzer sound nobody else in the room has. While the buzzers are open, the
 first buzz to reach the server wins: the buzzers lock, only the winner's phone plays its sound,
 and everyone else sees who got there first. Later presses in the same round are recorded with
-how far behind they were, so the host can settle "I was nearly first". The host resets the
-buzzers for the next question, or locks them while reading one out.
+how far behind they were, so the host can settle "I was nearly first". If the winner gets it
+wrong, the host reopens the buzzers: that player is out for the rest of the question and
+everyone else can buzz again, until someone gets it right or nobody is left. The host resets
+the buzzers for the next question, or locks them while reading one out.
 
 Rooms live in memory, like TV Link's screens: the app runs as a single process and a room only
 needs to last for the evening. A room ends when nothing has happened in it for ROOM_TTL_SECONDS.
@@ -79,7 +81,9 @@ class Room:
         self.host_token = secrets.token_urlsafe(18)
         self.players = {}  # id -> Player, in joining order
         self.open = True
-        self.round = 1
+        self.round = 1  # one per question
+        self.turn = 1  # one per opening of the buzzers (reopening after a wrong answer counts)
+        self.out = set()  # player ids who answered this question wrong
         self.winner = None  # player id
         self.won_at = None
         self.late = []  # [(player id, seconds behind)]
@@ -181,6 +185,7 @@ class RoomStore:
 
     def _remove(self, room, player_id):
         room.players.pop(player_id, None)
+        room.out.discard(player_id)
         if room.winner == player_id:
             room.winner = None
         room.late = [(pid, s) for pid, s in room.late if pid != player_id]
@@ -189,10 +194,13 @@ class RoomStore:
     # --- buzzing -------------------------------------------------------------------------
 
     def buzz(self, room, token):
-        """Returns 'won', 'late' (someone beat you) or 'locked' (the host locked the buzzers)."""
+        """Returns 'won', 'late' (someone beat you), 'out' (you already answered this question
+        wrong) or 'locked' (the host locked the buzzers)."""
         with self._lock:
             self._check_live(room)
             me = self._player(room, token)
+            if me.id in room.out:
+                return "out"
             if room.winner is None:
                 if not room.open:
                     return "locked"
@@ -217,7 +225,24 @@ class RoomStore:
             room.winner = None
             room.won_at = None
             room.late = []
+            room.out = set()
             room.round += 1
+            room.turn += 1
+            self._bump(room)
+
+    def reopen(self, room, host_token):
+        """The winner got it wrong: they're out for this question, and everyone else who
+        hasn't answered can buzz again. With nobody left, the buzzers stay locked."""
+        with self._lock:
+            self._check_host(room, host_token)
+            if room.winner is None:
+                raise RoomError("Nobody has buzzed yet.")
+            room.out.add(room.winner)
+            room.winner = None
+            room.won_at = None
+            room.late = []
+            room.turn += 1
+            room.open = any(pid not in room.out for pid in room.players)
             self._bump(room)
 
     def lock(self, room, host_token):
@@ -253,6 +278,8 @@ class RoomStore:
             "version": room.version,
             "ended": room.ended,
             "round": room.round,
+            "turn": room.turn,
+            "out": [pid for pid in players if pid in room.out],
             "open": room.open,
             "winner": room.winner,
             "late": [{"id": pid, "behind": round(s, 3)} for pid, s in room.late if pid in players],
