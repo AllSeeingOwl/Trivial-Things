@@ -52,7 +52,7 @@ class Canvas:
         self._add('polygon', {'points': ' '.join(f'{_num(x)},{_num(y)}' for x, y in points), **attrs})
 
     def text(self, x, y, s, **attrs):
-        self._add('text', {'x': x, 'y': y, 'font-family': 'sans-serif', **attrs}, s)
+        self._add('text', {'x': x, 'y': y, 'font_family': 'sans-serif', **attrs}, s)
 
     def spot(self, name, x, y, w, h):
         box = (round(x / self.width * 100, 2), round(y / self.height * 100, 2),

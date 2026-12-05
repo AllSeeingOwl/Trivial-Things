@@ -32,6 +32,14 @@ def test_attribute_underscores_become_dashes():
     assert 'font-size="3"' in c.picture('t.svg').svg
 
 
+def test_text_font_can_be_overridden():
+    c = Canvas(10, 10)
+    c.text(1, 1, '0', font_family='monospace')
+    svg = c.picture('t.svg').svg
+    ET.fromstring(svg)
+    assert 'font-family="monospace"' in svg
+
+
 def test_spot_in_percent():
     c = Canvas(200, 100)
     c.spot('a', 20, 10, 40, 20)
@@ -206,3 +214,18 @@ def test_keyboard_uk_layout():
     for name in ['key_f1', 'key_f12', 'key_esc', 'key_space', 'key_altgr', 'key_up', 'key_left']:
         assert name in spots
     assert 'keyboard_uk.svg' in ALL_SVGS
+
+
+# --- keypads ---------------------------------------------------------------
+
+def test_keypads_phone_and_calculator_rows_run_opposite_ways():
+    from pictures import keypads
+    phone, calc = keypads.pictures()
+    assert (phone.filename, calc.filename) == ('keypad_phone.svg', 'keypad_calculator.svg')
+    assert centre(phone.spots['key_1'][0])[1] < centre(phone.spots['key_7'][0])[1]
+    assert centre(calc.spots['key_7'][0])[1] < centre(calc.spots['key_1'][0])[1]
+    for name in ['key_star', 'key_hash', 'key_0']:
+        assert name in phone.spots
+    for name in ['key_point', 'key_equals', 'key_plus', 'key_minus', 'key_times', 'key_divide', 'key_clear',
+                 'key_percent']:
+        assert name in calc.spots

@@ -240,3 +240,31 @@ Keyboards,Point to the key that types an ampersand (&).,,1,"38.38, 23.1, 4.92, 1
 Keyboards,Point to the widest key on the keyboard.,,1,"21.36, 81.58, 32.41, 13.74","The space bar is the widest key, because both thumbs need to reach it.",Keyboard
 Keyboards,You need Shift to type a capital letter. Point to a Shift key.,,1,"1.73, 66.96, 6.23, 13.74; 65.86, 66.96, 14.08, 13.74","There's a Shift key on each side, so one hand can hold Shift while the other types the letter.",Keyboard
 Keyboards,Ctrl and which key turns text bold in most word processors?,,1,"34.45, 66.96, 4.92, 13.74","Ctrl+B for bold, Ctrl+I for italic and Ctrl+U for underline.",Keyboard
+Keypads,On which keypad is 1 at the top left?,keypad_phone.svg|keypad_calculator.svg,1,,"Phones put 1, 2, 3 along the top, a layout chosen for push-button telephones in the 1960s.",Keypads
+Keypads,On which keypad is 7 at the top left?,,2,,"Calculators put 7, 8, 9 along the top, a layout inherited from older adding machines.",Keypads
+Keypads,"On which keypad would you find the letters A, B and C?",,1,,"Phone keys carry letters for texting, and once upon a time for dialling exchange names.",Keypads
+Keypads,"On the phone, point to the key you'd press three times to text the letter C.",,1,"38, 47.08, 24, 10.42","On older phones you pressed 2 once for A, twice for B and three times for C.",Keypads
+Keypads,"On the phone, point to the only key you need to text the word CAB.",,1,"38, 47.08, 24, 10.42","C, A and B are all on the 2 key.",Keypads
+Keypads,"On the phone, point to the digit key that has the letter Z on it.",,1,"66, 72.08, 24, 10.42",9 is WXYZ.,Keypads
+Keypads,"On the phone, point to the key you'd press four times to text the letter S.",,1,"10, 72.08, 24, 10.42","7 is PQRS, so S is the fourth press.",Keypads
+Keypads,"The UK's emergency number is 999. On the phone, point to the key you'd press three times.",,1,"66, 72.08, 24, 10.42",999 has been the UK's emergency number since 1937.,Keypads
+Keypads,"Point to the key with a small raised dot, so you can find your place by touch.",,1,"38, 59.58, 24, 10.42","The dot on 5 marks the middle of the keypad, for blind and partially sighted people and for dialling without looking.",Keypads
+Keypads,Point to the key that starts a call.,,1,"10, 35.83, 33.33, 8.33","Green to start a call, red to end it.",Keypads
+Keypads,Point to the key that ends a call.,,1,"56.67, 35.83, 33.33, 8.33","Red to end a call, green to start it.",Keypads
+Keypads,"On a mobile, holding down one key types a + for international numbers. Point to it.",,1,"38, 84.58, 24, 10.42","The + stands in for the international dialling code, which is 00 from the UK.",Keypads
+Keypads,Point to the key that Americans call the pound sign.,,1,"66, 84.58, 24, 10.42",In the UK it's the hash key; in America it's the pound sign.,Keypads
+Keypads,"On the phone, point to the star key.",,1,"10, 84.58, 24, 10.42","The * key is properly called the star, though it's also known as an asterisk.",Keypads
+Keypads,"On old phones, GOOD and HOME were both typed 4-6-6-3, which confused predictive text. Point to the key you'd press twice.",,1,"66, 59.58, 24, 10.42","G and H are on 4, O and M are on 6, and D and E are on 3.",Keypads
+Keypads,"On the phone, point to the key directly below the 5.",,1,"38, 72.08, 24, 10.42","On a phone the numbers go up as you go down: 2, 5, 8, 0.",Keypads
+Keypads,"On the calculator, point to the key directly below the 5.",,2,"29.33, 71.25, 18, 11.25","On a calculator the numbers go down as you go down: 8, 5, 2.",Keypads
+Keypads,Point to the key that clears the calculator.,,2,"8.67, 31.25, 18, 11.25",C for clear.,Keypads
+Keypads,Point to what powers the calculator when there's enough light.,,2,"56.67, 4.58, 33.33, 5.42",Solar cells turn light into enough electricity to run a simple calculator.,Keypads
+Keypads,"Type 0.7734 into a calculator and turn it upside down, and it says hELLO. Point to the first key you'd press.",,2,"8.67, 84.58, 38.67, 11.25","Upside down, 0.7734 reads hELLO.",Keypads
+Keypads,Point to the calculator key for dividing.,,2,"50, 31.25, 18, 11.25",The ÷ sign is called an obelus.,Keypads
+Keypads,Point to the calculator key for multiplying.,,2,"70.67, 31.25, 18, 11.25",The × sign was first used by the mathematician William Oughtred in 1631.,Keypads
+Keypads,Point to the percent key.,,2,"29.33, 31.25, 18, 11.25",Per cent means 'out of a hundred'.,Keypads
+Keypads,Point to the calculator key that is twice as wide as the others.,,2,"8.67, 84.58, 38.67, 11.25","0 gets a big key because it's used so often, in numbers like 100 and 1,000.",Keypads
+Keypads,Point to the calculator key that is twice as tall as the others.,,2,"70.67, 71.25, 18, 24.58",The tall = key is easy to hit at the end of every sum.,Keypads
+Keypads,Point to where the calculator shows its answer.,,2,"10, 12.5, 80, 14.58","The display shows each number as you type it, and then the answer.",Keypads
+Keypads,"On the calculator, point to the key you'd use to type 2.5.",,2,"50, 84.58, 18, 11.25",The decimal point separates whole numbers from fractions.,Keypads
+Keypads,"On the calculator, point to the key you'd use to take one number away from another.",,2,"70.67, 44.58, 18, 11.25","The minus sign, for subtraction.",Keypads
