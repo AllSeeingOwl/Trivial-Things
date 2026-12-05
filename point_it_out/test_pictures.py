@@ -401,3 +401,24 @@ def test_football_scale():
     for name, count in [('penalty_area', 2), ('goal_area', 2), ('penalty_arc', 2), ('corner_arc', 4), ('goal', 2),
                         ('touchline', 2), ('halfway_line', 2), ('goal_line', 4)]:
         assert len(p.spots[name]) == count, name
+
+
+# --- tennis --------------------------------------------------------------------------
+
+def test_tennis_boxes():
+    """The near player (bottom) faces up; their right, the deuce court, is on the picture's right."""
+    from pictures import tennis
+    (p,) = tennis.pictures()
+    assert p.filename == 'tennis_court.svg'
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    net_y = c['net'][1]
+    assert c['near_deuce_box'][0] > c['near_ad_box'][0]
+    assert c['far_deuce_box'][0] < c['far_ad_box'][0]
+    for name in ['near_deuce_box', 'near_ad_box']:
+        assert c[name][1] > net_y
+    for name in ['far_deuce_box', 'far_ad_box']:
+        assert c[name][1] < net_y
+    for name, count in [('tramlines', 4), ('baseline', 4), ('service_line', 4), ('the_t', 2), ('centre_mark', 2),
+                        ('no_mans_land', 2), ('centre_service_line', 2), ('net_post', 2)]:
+        assert len(p.spots[name]) == count, name
+    assert 'umpire_chair' in p.spots
