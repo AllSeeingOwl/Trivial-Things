@@ -126,3 +126,20 @@ Calls for batch 2 (Claude's, open to change): clefs are drawn as paths, not
 font characters, because music fonts are missing on many TVs; the body is a
 plain diagram, not anatomically exact, and questions only ask where things
 roughly are.
+
+## Batch 3: sport (design update)
+
+Same approach as batches 1 and 2. Generic grounds only: no stadium, club, sponsor or brand.
+
+| Set | Picture | Notes |
+| --- | --- | --- |
+| Cricket | `cricket_field.svg` | Field from above with the pitch, 30-yard circle and boundary. Fielders as plain dots for a right-handed batter (the picture says so in one corner, which gives nothing away). Spots for about 20 fielding positions plus batter, wicketkeeper, bowler, umpires and pitch. The batter faces up the picture, so the off side is on the right. |
+| Football | `football_pitch.svg` | Full pitch to scale with every marking: halfway line, centre circle and spot, penalty and goal areas, penalty spots and arcs, corner arcs, goals, touchlines and goal lines. |
+| Tennis | `tennis_court.svg` | Full court from above with the net across the middle: baselines, centre marks, service lines, the T, centre service lines, the four service boxes, tramlines, no man's land and the umpire's chair. |
+| Snooker | `snooker_table.svg` | Full-size table from above, baulk end on the left: all 22 balls on their spots, the baulk line, the D and the six pockets. |
+| Darts | `dartboard.svg` | Standard number order (20 at the top). Doubles and trebles are drawn a little wider than real ones so they can be pointed at; each treble and double has a spot, as do the numbers, the bull and the outer bull. |
+| Golf | `golf_hole.svg` | A generic par-4 dogleg from above: tee, fairway, rough, fairway and greenside bunkers, a water hazard, trees, out-of-bounds posts, the green and the flag. |
+
+Calls for batch 3 (Claude's, open to change): fielding positions are for a
+right-handed batter; scoring rings on the dartboard are widened for
+pointing; the golf hole is invented, not a real course.
