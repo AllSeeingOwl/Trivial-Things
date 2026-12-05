@@ -440,3 +440,20 @@ def test_snooker_spots():
     assert c['baulk_cushion'][0] < c['brown'][0] < c['blue'][0]
     assert len(snooker.red_positions()) == 15
     assert len(p.spots['corner_pocket']) == 4 and len(p.spots['middle_pocket']) == 2
+
+
+# --- darts ----------------------------------------------------------------------------
+
+def test_dartboard_order():
+    import math
+    from pictures import darts
+    (p,) = darts.pictures()
+    assert p.filename == 'dartboard.svg'
+    order = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5]
+    assert darts.ORDER == order
+    for i, n in enumerate(order):
+        for kind in ('number', 'treble', 'double'):
+            cx, cy = centre(p.spots[f'{kind}_{n}'][0])
+            bearing = math.degrees(math.atan2(cx - 50, 50 - cy)) % 360
+            assert abs((bearing - i * 18 + 180) % 360 - 180) < 1, f'{kind}_{n}'
+    assert len(p.spots['outer_bull']) == 4 and 'bull' in p.spots
