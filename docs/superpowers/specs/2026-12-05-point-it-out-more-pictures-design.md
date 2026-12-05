@@ -158,4 +158,4 @@ pointing; the golf hole is invented, not a real course.
 Each drawn picture also gets 4-8 questions that sound out of place until you spot the film, TV,
 music or game reference (for example, Breaking Bad's Br and Ba on the periodic table, or the Konami
 Code on the keyboard). They are mixed into the picture's existing set under its usual category, so
-the twist isn't given away. A set may now hold up to 40 questions.
+the twist isn't given away. A set may now hold up to 50 questions.

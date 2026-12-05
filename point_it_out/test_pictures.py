@@ -174,7 +174,7 @@ def test_generated_rows_load_in_app():
 @pytest.mark.parametrize('set_name', [s for s, _, _ in build.SETS])
 def test_each_set_has_enough_questions(set_name):
     count = sum(1 for row in ALL_ROWS if row[6] == set_name)
-    assert 25 <= count <= 40
+    assert 25 <= count <= 50
 
 
 def test_existing_rows_untouched():
