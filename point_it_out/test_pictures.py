@@ -457,3 +457,21 @@ def test_dartboard_order():
             bearing = math.degrees(math.atan2(cx - 50, 50 - cy)) % 360
             assert abs((bearing - i * 18 + 180) % 360 - 180) < 1, f'{kind}_{n}'
     assert len(p.spots['outer_bull']) == 4 and 'bull' in p.spots
+
+
+# --- golf -------------------------------------------------------------------------------
+
+def test_golf_layout():
+    from pictures import golf
+    (p,) = golf.pictures()
+    assert p.filename == 'golf_hole.svg'
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    assert c['tee'][1] > 80 and c['green'][1] < 25
+    g_left, g_top, g_w, g_h = p.spots['green'][0]
+    fx, fy = c['flag']
+    assert g_left < fx < g_left + g_w and g_top < fy < g_top + g_h
+    gb_x, gb_y = c['greenside_bunker']
+    assert ((gb_x - c['green'][0]) ** 2 + (gb_y - c['green'][1]) ** 2) ** 0.5 < 25
+    assert c['green'][1] < c['fairway_bunker'][1] < c['tee'][1]
+    for name in ['fairway', 'rough', 'water', 'trees', 'out_of_bounds']:
+        assert name in p.spots

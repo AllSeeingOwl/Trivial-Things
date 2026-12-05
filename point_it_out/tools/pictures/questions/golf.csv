@@ -1,0 +1,26 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Sport,Point to where you start the hole.,golf_hole.svg,1,tee,"You tee off from the teeing ground, between the two tee markers.",Golf
+Sport,Point to the only place on the hole where you may tee the ball up on a peg.,,1,tee,"A tee peg is only allowed for the first shot of each hole, from the teeing ground.",Golf
+Sport,Point to the fairway.,,1,fairway,The fairway is the closely mown strip between the tee and the green.,Golf
+Sport,Point to the 'short stuff'.,,1,fairway,"Golfers call the fairway the short stuff, and the rough the long stuff.",Golf
+Sport,Point to the rough.,,1,rough,The longer grass either side of the fairway makes the next shot harder to control.,Golf
+Sport,Point to the green.,,1,green,"The green has the shortest grass on the course, so the ball rolls true for putting.",Golf
+Sport,Point to the 'dance floor'.,,1,green,Golfers' slang for the green is the dance floor.,Golf
+Sport,Point to where you'd repair your pitch mark.,,1,green,"A ball landing on the soft green leaves a dent, which golfers are expected to repair.",Golf
+Sport,"On a par 4, a good player reaches this in two shots and takes two putts. Point to it.",,1,green,Par 4 allows two shots to reach the green and two putts.,Golf
+Sport,Point to the hole.,,1,flag,"The hole is 4¼ inches (108 mm) across, and the flagstick shows where it is.",Golf
+Sport,Point to a bunker.,,1,fairway_bunker; greenside_bunker,Bunkers are sandy hollows. You mustn't touch the sand with your club before your shot.,Golf
+Sport,Point to the 'beach'.,,1,fairway_bunker; greenside_bunker,Golfers call a bunker the beach. Americans call them sand traps.,Golf
+Sport,Point to the bunker where you'd most likely play a short 'splash' shot with a sand wedge.,,1,greenside_bunker,A greenside bunker shot splashes the ball out on a cushion of sand.,Golf
+Sport,Point to the fairway bunker.,,1,fairway_bunker,Fairway bunkers catch drives that run through the corner of a dogleg.,Golf
+Sport,Point to the water.,,1,water,Water is now part of a 'penalty area': going in usually costs a one-stroke penalty.,Golf
+Sport,Point to the area marked with red stakes.,,1,water,"Red (or yellow) stakes mark a penalty area, such as a pond or stream.",Golf
+Sport,Point to where the white posts mark trouble.,,1,out_of_bounds,"White posts mark out of bounds: hit it there and you play again from where you were, with a one-stroke penalty.",Golf
+Sport,A right-handed golfer's slice curves to the right. Point to the trouble a sliced drive from this tee would find.,,1,out_of_bounds,"Out of bounds runs down the right of this hole, punishing a slice.",Golf
+Sport,This hole is a dogleg left. Point to what a big hitter would have to carry to cut the corner.,,1,trees,"The trees guard the inside of the bend, so cutting the corner is risky.",Golf
+Sport,A hooked drive curves to the left. Point to what it would find on this hole.,,1,trees; rough,A hook from this tee heads for the rough and the trees on the left.,Golf
+Sport,An albatross is three under par. On this par 4 it means holing your first shot. Point to where you'd play it from.,,1,tee,"A hole in one on a par 4 is an albatross, one of the rarest shots in golf.",Golf
+Sport,An eagle on this par 4 means holing out in two. Point to where you'd hope to play your second shot from.,,1,fairway,A good drive leaves the second shot from the fairway.,Golf
+Sport,Point to the flagstick.,,1,flag,The flagstick (or pin) shows where the hole is. It can stay in while you putt.,Golf
+Sport,Point to where a dropped ball is most likely to be needed after a wet shot.,,1,water,"After going in a penalty area, you usually drop a ball outside it with a one-stroke penalty.",Golf
+Sport,Point to where you'd use a putter.,,1,green,"Putting is done on the green, where the grass is cut very short.",Golf
