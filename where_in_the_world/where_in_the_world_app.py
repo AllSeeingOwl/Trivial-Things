@@ -189,12 +189,50 @@ REGIONS = [
      'bounds': [[-48.0, 110.0], [0.0, 180.0]],
      'limits': [[-50.0, 110.0], [20.0, 180.0]]},
 ]
+for _r in REGIONS:
+    _r['group'] = 'area'
+
+# Cities zoom right in. A question counts for a city when its coordinates are
+# inside the city's box (so a "UK" question in Tottenham counts for London), or
+# when its "The Place..." column names the city.
+CITIES = [
+    {'id': 'london', 'name': 'London', 'places': ['london', 'greater london'],
+     'bounds': [[51.28, -0.51], [51.69, 0.33]]},
+    {'id': 'new-york', 'name': 'New York City',
+     'places': ['new york', 'new york city', 'nyc', 'manhattan'],
+     'bounds': [[40.49, -74.26], [40.92, -73.70]]},
+    {'id': 'paris', 'name': 'Paris', 'places': ['paris'],
+     'bounds': [[48.75, 2.15], [48.95, 2.55]]},
+    {'id': 'tokyo', 'name': 'Tokyo', 'places': ['tokyo'],
+     'bounds': [[35.50, 139.40], [35.90, 140.00]]},
+    {'id': 'los-angeles', 'name': 'Los Angeles',
+     'places': ['los angeles', 'la', 'hollywood'],
+     'bounds': [[33.70, -118.67], [34.34, -118.15]]},
+    {'id': 'washington-dc', 'name': 'Washington, D.C.',
+     'places': ['washington dc', 'washington, dc', 'washington d c', 'dc'],
+     'bounds': [[38.79, -77.12], [39.00, -76.91]]},
+    {'id': 'rome', 'name': 'Rome', 'places': ['rome', 'roma'],
+     'bounds': [[41.75, 12.35], [42.00, 12.65]]},
+    {'id': 'berlin', 'name': 'Berlin', 'places': ['berlin'],
+     'bounds': [[52.34, 13.09], [52.68, 13.76]]},
+    {'id': 'sydney', 'name': 'Sydney', 'places': ['sydney'],
+     'bounds': [[-34.10, 150.90], [-33.65, 151.35]]},
+    {'id': 'hong-kong', 'name': 'Hong Kong', 'places': ['hong kong'],
+     'bounds': [[22.15, 113.83], [22.57, 114.43]]},
+]
+for _r in CITIES:
+    _r['group'] = 'city'
+REGIONS.extend(CITIES)
+
 REGIONS_BY_ID = {r['id']: r for r in REGIONS}
 for _r in REGIONS:
     _r['place_set'] = frozenset(_r.get('places', ()))
     if 'bounds' in _r:
         _r.setdefault('limits', _r['bounds'])
-_KNOWN_PLACES = frozenset().union(*(r['place_set'] for r in REGIONS))
+# Country names. City names aren't in here, so a question placed in "London"
+# finds its country and continent by its coordinates instead.
+_KNOWN_PLACES = frozenset().union(
+    *(r['place_set'] for r in REGIONS if r['group'] == 'area'))
 
 
 def normalise_place(place):
@@ -215,6 +253,9 @@ def question_in_region(question, region):
     if 'bounds' not in region:
         return True  # The whole world.
     place = normalise_place(question.get('place'))
+    if region['group'] == 'city':
+        return (place in region['place_set']
+                or _in_box(question['lat'], question['lng'], region['limits']))
     if place in _KNOWN_PLACES:
         return place in region['place_set']
     return _in_box(question['lat'], question['lng'], region['limits'])
@@ -227,6 +268,7 @@ def region_summaries(questions):
         summaries.append({
             'id': region['id'],
             'name': region['name'],
+            'group': region['group'],
             'count': sum(1 for q in questions if question_in_region(q, region)),
             'bounds': region.get('bounds'),
             'limits': region.get('limits'),

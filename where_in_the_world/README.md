@@ -15,6 +15,11 @@ A Flask web application that presents a geography guessing game based on a CSV f
   A question's area comes from its "The Place..." column (e.g. `UK` counts
   for the UK and Europe); if that isn't a country the app knows, its
   coordinates decide. Areas with no questions are greyed out.
+- Or pick a **city** to zoom right in: London, New York City, Paris, Tokyo,
+  Los Angeles, Washington D.C., Rome, Berlin, Sydney or Hong Kong. A question
+  counts for a city when its coordinates are inside it (so a `UK` question in
+  Tottenham counts for London), or when its place column names the city.
+  To add a city, add an entry to `CITIES` in `where_in_the_world_app.py`.
 
 ## Requirements
 

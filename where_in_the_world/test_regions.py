@@ -66,3 +66,25 @@ def test_start_screen_lists_map_areas(client):
     assert 'Europe (2 places)' in html
     # Areas with no questions can't be picked.
     assert 'disabled>Asia (0 places)' in html
+
+
+def test_city_matches_by_coordinates_even_with_country_place():
+    # Place column says "UK", but it's in Tottenham, so it counts for London too.
+    assert question_in_region(MOCK[0], REGIONS_BY_ID['london'])
+    assert question_in_region(MOCK[2], REGIONS_BY_ID['new-york'])
+    assert not question_in_region(MOCK[1], REGIONS_BY_ID['london'])
+
+
+def test_city_place_name_counts_for_city_country_and_continent():
+    q = {"id": "9", "prompt": "Big Ben", "place": "London", "lat": 51.5007, "lng": -0.1246}
+    assert question_in_region(q, REGIONS_BY_ID['london'])
+    assert question_in_region(q, REGIONS_BY_ID['uk'])
+    assert question_in_region(q, REGIONS_BY_ID['europe'])
+    assert not question_in_region(q, REGIONS_BY_ID['paris'])
+
+
+def test_cities_listed_in_their_own_group(client):
+    html = client.get('/').get_data(as_text=True)
+    assert '<optgroup label="Cities">' in html
+    assert 'London (1 place)' in html
+    assert client.get('/api/questions?region=london&count=5').get_json()[0]['id'] == '1'
