@@ -1,0 +1,27 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Etiquette,"At a formal dinner, point to the piece of cutlery you pick up first.",dinner_setting.svg,1,soup_spoon,"Work from the outside in. Soup comes first, so the soup spoon is furthest out.",Dinner Table
+Etiquette,"In Britain you tip your soup spoon away from you, not towards you. Point to the spoon you'd do that with.",,1,soup_spoon,"The soup spoon sits on the outside on the right, because soup is the first course.",Dinner Table
+Etiquette,Point to the knife for the main course.,,1,dinner_knife,"The main course is the last course before pudding, so its cutlery sits closest to the plate.",Dinner Table
+Etiquette,Point to the fork for the main course.,,1,dinner_fork,"The main course is the last course before pudding, so its cutlery sits closest to the plate.",Dinner Table
+Etiquette,Point to the knife for the fish course.,,1,fish_knife,"A fish knife has a broad, blunt blade with a pointed tip, for lifting fish off the bone.",Dinner Table
+Etiquette,Point to the fork for the fish course.,,1,fish_fork,"Fish comes before the main course, so the fish fork sits outside the dinner fork.",Dinner Table
+Etiquette,Point to the knife that isn't really meant for cutting.,,1,fish_knife,A fish knife's broad blade separates flakes of fish rather than cutting them.,Dinner Table
+Etiquette,You've finished your soup. Point to the knife you'll use next.,,1,fish_knife,"Each course's cutlery is cleared away with its plate, so the next course's cutlery is now on the outside.",Dinner Table
+Etiquette,You've finished your fish. Point to the fork you'll use next.,,1,dinner_fork,"With the fish fork gone, the dinner fork is now on the outside.",Dinner Table
+Etiquette,Point to the spoon for pudding.,,1,dessert_spoon,"Pudding cutlery lies above the plate: the spoon with its handle to the right, and the fork with its handle to the left.",Dinner Table
+Etiquette,Point to the fork for pudding.,,1,dessert_fork,"Pudding cutlery lies above the plate: the fork with its handle to the left, ready for your left hand.",Dinner Table
+Etiquette,Point to the fork you'll use last of all.,,1,dessert_fork,"Pudding comes last, and its fork lies above the plate.",Dinner Table
+Etiquette,Point to where your bread roll goes.,,1,side_plate,"Bread goes on the side plate on your left. Remember BMW: Bread on the left, Meal in the middle, Water on the right.",Dinner Table
+Etiquette,Point to the plate that's smaller than the dinner plate.,,1,side_plate,"The side plate is for bread, and sits on your left.",Dinner Table
+Etiquette,Point to the knife for buttering your bread.,,1,butter_knife,"The butter knife lies on the side plate. Break off a piece of roll and butter that, not the whole roll.",Dinner Table
+Etiquette,Point to your water.,,1,water_glass,"BMW again: Bread on the left, Meal in the middle, Water on the right. The water goblet sits just above the knives.",Dinner Table
+Etiquette,Point to the plate for the main course.,,1,dinner_plate,"The dinner plate sits in the middle, with the cutlery laid around it in the order you'll use it.",Dinner Table
+Etiquette,Point to where the knife blades face.,,1,dinner_plate,"Knife blades face in towards the plate, never outwards towards your neighbour.",Dinner Table
+Etiquette,"Point to the napkin, a word Nancy Mitford said was posh, unlike 'serviette'.",,1,napkin,"In her 1955 essay on 'U and non-U' English, Nancy Mitford listed napkin as upper-class and serviette as not.",Dinner Table
+Etiquette,Point to the glass for champagne.,,1,champagne_glass,"A tall, narrow flute keeps the bubbles in for longer.",Dinner Table
+Etiquette,Point to the glass for Prosecco.,,1,champagne_glass,"Prosecco is sparkling, like champagne, so it goes in the flute.",Dinner Table
+Etiquette,Point to the glass for a toast at a wedding.,,1,champagne_glass,"Toasts are traditionally drunk with champagne or another sparkling wine, served in a flute.",Dinner Table
+Etiquette,Point to the glass for red wine.,,1,red_wine_glass,"Red wine glasses have a big, round bowl, giving the wine room to breathe.",Dinner Table
+Etiquette,A guest orders a Merlot. Point to the glass it goes in.,,1,red_wine_glass,"Merlot is a red wine, so it goes in the glass with the big, round bowl.",Dinner Table
+Etiquette,Point to the glass for white wine.,,1,white_wine_glass,"White wine glasses have a smaller bowl, so the wine stays cool.",Dinner Table
+Etiquette,A guest orders a Sauvignon Blanc. Point to the glass it goes in.,,1,white_wine_glass,"Sauvignon Blanc is a white wine, so it goes in the glass with the smaller bowl.",Dinner Table

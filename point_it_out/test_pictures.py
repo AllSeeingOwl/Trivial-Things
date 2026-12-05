@@ -229,3 +229,23 @@ def test_keypads_phone_and_calculator_rows_run_opposite_ways():
     for name in ['key_point', 'key_equals', 'key_plus', 'key_minus', 'key_times', 'key_divide', 'key_clear',
                  'key_percent']:
         assert name in calc.spots
+
+
+# --- dinner setting ----------------------------------------------------------
+
+def test_dinner_setting_follows_british_order():
+    from pictures import dinner
+    (p,) = dinner.pictures()
+    assert p.filename == 'dinner_setting.svg'
+    x = {name: centre(boxes[0])[0] for name, boxes in p.spots.items()}
+    y = {name: centre(boxes[0])[1] for name, boxes in p.spots.items()}
+    # Outside in, by course: soup, fish, main.
+    assert x['fish_fork'] < x['dinner_fork'] < x['dinner_plate'] < x['dinner_knife'] < x['fish_knife'] < x['soup_spoon']
+    # Pudding spoon and fork above the plate, spoon furthest from the diner.
+    assert y['dessert_spoon'] < y['dessert_fork'] < y['dinner_plate']
+    # Bread on the left, drinks on the right.
+    assert x['side_plate'] < x['dinner_plate'] < x['water_glass']
+    for glass in ['water_glass', 'red_wine_glass', 'white_wine_glass', 'champagne_glass']:
+        assert y[glass] < y['dinner_plate'] and x[glass] > x['dinner_plate']
+    assert set(p.containers) == {'dinner_plate', 'side_plate'}
+    assert {'napkin', 'butter_knife'} <= set(p.spots)
