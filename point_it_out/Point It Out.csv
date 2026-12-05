@@ -211,3 +211,111 @@ Shapes,Which of these shapes looks the same upside down but has no lines of symm
 Shapes,"Which of these shapes has both pairs of opposite sides parallel, but not all four sides equal?",shape_parallelogram.svg | shape_kite.svg | shape_rhombus.svg | shape_trapezium.svg,1,,"The parallelogram. The rhombus also has parallel sides, but all four are equal.",Quadrilaterals
 Shapes,Which of these shapes is named after its parallel lines?,shape_parallelogram.svg | shape_kite.svg | shape_rhombus.svg | shape_trapezium.svg,1,,Parallel + gram (Greek for a line or drawing).,Quadrilaterals
 Shapes,"Which of these shapes has both pairs of opposite angles equal, but sides that aren't all the same length?",shape_parallelogram.svg | shape_kite.svg | shape_rhombus.svg | shape_trapezium.svg,1,,Opposite angles in a parallelogram match.,Quadrilaterals
+Keyboards,Point to the key you press with Shift to type @ on a UK keyboard.,keyboard_uk.svg,1,"63.25, 52.34, 4.92, 13.74",On UK keyboards @ shares a key with the apostrophe. American keyboards put it on Shift+2.,Keyboard
+Keyboards,Point to the key that types the pound sign £ with Shift.,,1,"17.43, 23.1, 4.92, 13.74",Shift+3 gives £ on UK keyboards. American keyboards put # there instead.,Keyboard
+Keyboards,"Point to the key that types a double quote mark ("") with Shift.",,1,"12.2, 23.1, 4.92, 13.74","UK keyboards put "" on Shift+2, swapping places with @ compared with American keyboards.",Keyboard
+Keyboards,Touch typists rest their index fingers on two keys with little bumps on them. Point to either one.,,1,"26.6, 52.34, 4.92, 13.74; 42.3, 52.34, 4.92, 13.74",F and J have raised bumps so you can find your place on the keyboard without looking.,Keyboard
+Keyboards,Ctrl and which key undoes your last action?,,1,"13.51, 66.96, 4.92, 13.74","Ctrl+Z is undo in almost every program, and Ctrl+Y usually redoes it.",Keyboard
+Keyboards,Ctrl and which key copies?,,1,"23.98, 66.96, 4.92, 13.74",Ctrl+C copies. C for copy.,Keyboard
+Keyboards,Ctrl and which key pastes?,,1,"29.21, 66.96, 4.92, 13.74","Ctrl+V pastes. V sits right next to C, with X (cut) on the other side, so all three are under one hand.",Keyboard
+Keyboards,Point to the key that refreshes a web page.,,1,"35.76, 4.82, 4.92, 13.74",F5 reloads the page in most web browsers.,Keyboard
+Keyboards,Point to the key that opens Help in most programs.,,1,"12.2, 4.82, 4.92, 13.74",F1 has meant Help on PCs since the 1980s.,Keyboard
+Keyboards,Point to the only vowel on the middle row of letters.,,1,"10.89, 52.34, 4.92, 13.74",The row from A to L has just one vowel: A.,Keyboard
+Keyboards,One row of letters has no vowels at all. Point to any key on it.,,1,"13.51, 66.96, 4.92, 13.74; 18.74, 66.96, 4.92, 13.74; 23.98, 66.96, 4.92, 13.74; 29.21, 66.96, 4.92, 13.74; 34.45, 66.96, 4.92, 13.74; 39.69, 66.96, 4.92, 13.74; 44.92, 66.96, 4.92, 13.74",Z X C V B N M: not a vowel in sight (and no Y either).,Keyboard
+Keyboards,'TYPEWRITER' is famous as a long word you can type using only one row of letters. Point to the first key you'd press.,,1,"30.52, 37.72, 4.92, 13.74","Every letter of TYPEWRITER is on the top row of letters, starting with T.",Keyboard
+Keyboards,The keyboard layout is named after the first six letters on the top row. Point to the sixth.,,1,"35.76, 37.72, 4.92, 13.74","Q, W, E, R, T, Y: the sixth is Y.",Keyboard
+Keyboards,Point to the key that types a hashtag symbol on a UK keyboard.,,1,"68.48, 52.34, 4.92, 13.74",UK keyboards have their own # key next to Enter. On American keyboards it's Shift+3.,Keyboard
+Keyboards,Point to the key you press with Alt Gr to type the euro sign €.,,1,"22.67, 23.1, 4.92, 13.74","On UK keyboards Alt Gr+4 types €, on the same key as the dollar sign.",Keyboard
+Keyboards,Point to the key whose name is short for 'Alternate Graphic'.,,1,"54.08, 81.58, 6.23, 13.74","Alt Gr reaches extra characters, like € and accented letters such as é.",Keyboard
+Keyboards,Point to the key that makes every letter a capital until you press it again.,,1,"1.73, 52.34, 8.85, 13.74",Caps Lock stays on until you press it again; Shift only works while held down.,Keyboard
+Keyboards,Filling in a form online? Point to the key that jumps to the next box.,,1,"1.73, 37.72, 7.54, 13.74","Tab moves to the next box, and Shift+Tab goes back to the previous one.",Keyboard
+Keyboards,There's no Delete key on this keyboard. Point to the key that deletes the letter to the left of the cursor.,,1,"69.79, 23.1, 10.16, 13.74",Backspace rubs out the character before the cursor; Delete removes the one after it.,Keyboard
+Keyboards,Point to the key that closes a menu or gets you out of full-screen video.,,1,"1.73, 4.82, 4.92, 13.74",Esc is short for Escape.,Keyboard
+Keyboards,Point to the key with a vertical bar | on it (programmers call it a pipe).,,1,"8.27, 66.96, 4.92, 13.74","On UK keyboards the pipe shares a key with the backslash, next to the left Shift key.",Keyboard
+Keyboards,"Point to the key that types the not sign ¬, a symbol hardly anybody ever uses.",,1,"1.73, 23.1, 4.92, 13.74","Shift and the key below Esc gives ¬, a symbol from logic that survives on UK keyboards.",Keyboard
+Keyboards,"In lots of computer games you move with W, A, S and D. Point to the key that moves you backwards.",,1,"16.13, 52.34, 4.92, 13.74","W goes forward, A left, S back and D right: the keys sit in the same shape as the arrow keys.",Keyboard
+Keyboards,Point to the key that makes a question mark.,,1,"60.63, 66.96, 4.92, 13.74",The question mark is Shift and the forward slash key.,Keyboard
+Keyboards,:-) Point to the key that makes the smiley's eyes.,,1,"58.01, 52.34, 4.92, 13.74",The colon is Shift and the semicolon key.,Keyboard
+Keyboards,Point to the key that types an ampersand (&).,,1,"38.38, 23.1, 4.92, 13.74",& is Shift+7 on both UK and American keyboards.,Keyboard
+Keyboards,Point to the widest key on the keyboard.,,1,"21.36, 81.58, 32.41, 13.74","The space bar is the widest key, because both thumbs need to reach it.",Keyboard
+Keyboards,You need Shift to type a capital letter. Point to a Shift key.,,1,"1.73, 66.96, 6.23, 13.74; 65.86, 66.96, 14.08, 13.74","There's a Shift key on each side, so one hand can hold Shift while the other types the letter.",Keyboard
+Keyboards,Ctrl and which key turns text bold in most word processors?,,1,"34.45, 66.96, 4.92, 13.74","Ctrl+B for bold, Ctrl+I for italic and Ctrl+U for underline.",Keyboard
+Keypads,On which keypad is 1 at the top left?,keypad_phone.svg|keypad_calculator.svg,1,,"Phones put 1, 2, 3 along the top, a layout chosen for push-button telephones in the 1960s.",Keypads
+Keypads,On which keypad is 7 at the top left?,,2,,"Calculators put 7, 8, 9 along the top, a layout inherited from older adding machines.",Keypads
+Keypads,"On which keypad would you find the letters A, B and C?",,1,,"Phone keys carry letters for texting, and once upon a time for dialling exchange names.",Keypads
+Keypads,"On the phone, point to the key you'd press three times to text the letter C.",,1,"38, 47.08, 24, 10.42","On older phones you pressed 2 once for A, twice for B and three times for C.",Keypads
+Keypads,"On the phone, point to the only key you need to text the word CAB.",,1,"38, 47.08, 24, 10.42","C, A and B are all on the 2 key.",Keypads
+Keypads,"On the phone, point to the digit key that has the letter Z on it.",,1,"66, 72.08, 24, 10.42",9 is WXYZ.,Keypads
+Keypads,"On the phone, point to the key you'd press four times to text the letter S.",,1,"10, 72.08, 24, 10.42","7 is PQRS, so S is the fourth press.",Keypads
+Keypads,"The UK's emergency number is 999. On the phone, point to the key you'd press three times.",,1,"66, 72.08, 24, 10.42",999 has been the UK's emergency number since 1937.,Keypads
+Keypads,"Point to the key with a small raised dot, so you can find your place by touch.",,1,"38, 59.58, 24, 10.42","The dot on 5 marks the middle of the keypad, for blind and partially sighted people and for dialling without looking.",Keypads
+Keypads,Point to the key that starts a call.,,1,"10, 35.83, 33.33, 8.33","Green to start a call, red to end it.",Keypads
+Keypads,Point to the key that ends a call.,,1,"56.67, 35.83, 33.33, 8.33","Red to end a call, green to start it.",Keypads
+Keypads,"On a mobile, holding down one key types a + for international numbers. Point to it.",,1,"38, 84.58, 24, 10.42","The + stands in for the international dialling code, which is 00 from the UK.",Keypads
+Keypads,Point to the key that Americans call the pound sign.,,1,"66, 84.58, 24, 10.42",In the UK it's the hash key; in America it's the pound sign.,Keypads
+Keypads,"On the phone, point to the star key.",,1,"10, 84.58, 24, 10.42","The * key is properly called the star, though it's also known as an asterisk.",Keypads
+Keypads,"On old phones, GOOD and HOME were both typed 4-6-6-3, which confused predictive text. Point to the key you'd press twice.",,1,"66, 59.58, 24, 10.42","G and H are on 4, O and M are on 6, and D and E are on 3.",Keypads
+Keypads,"On the phone, point to the key directly below the 5.",,1,"38, 72.08, 24, 10.42","On a phone the numbers go up as you go down: 2, 5, 8, 0.",Keypads
+Keypads,"On the calculator, point to the key directly below the 5.",,2,"29.33, 71.25, 18, 11.25","On a calculator the numbers go down as you go down: 8, 5, 2.",Keypads
+Keypads,Point to the key that clears the calculator.,,2,"8.67, 31.25, 18, 11.25",C for clear.,Keypads
+Keypads,Point to what powers the calculator when there's enough light.,,2,"56.67, 4.58, 33.33, 5.42",Solar cells turn light into enough electricity to run a simple calculator.,Keypads
+Keypads,"Type 0.7734 into a calculator and turn it upside down, and it says hELLO. Point to the first key you'd press.",,2,"8.67, 84.58, 38.67, 11.25","Upside down, 0.7734 reads hELLO.",Keypads
+Keypads,Point to the calculator key for dividing.,,2,"50, 31.25, 18, 11.25",The ÷ sign is called an obelus.,Keypads
+Keypads,Point to the calculator key for multiplying.,,2,"70.67, 31.25, 18, 11.25",The × sign was first used by the mathematician William Oughtred in 1631.,Keypads
+Keypads,Point to the percent key.,,2,"29.33, 31.25, 18, 11.25",Per cent means 'out of a hundred'.,Keypads
+Keypads,Point to the calculator key that is twice as wide as the others.,,2,"8.67, 84.58, 38.67, 11.25","0 gets a big key because it's used so often, in numbers like 100 and 1,000.",Keypads
+Keypads,Point to the calculator key that is twice as tall as the others.,,2,"70.67, 71.25, 18, 24.58",The tall = key is easy to hit at the end of every sum.,Keypads
+Keypads,Point to where the calculator shows its answer.,,2,"10, 12.5, 80, 14.58","The display shows each number as you type it, and then the answer.",Keypads
+Keypads,"On the calculator, point to the key you'd use to type 2.5.",,2,"50, 84.58, 18, 11.25",The decimal point separates whole numbers from fractions.,Keypads
+Keypads,"On the calculator, point to the key you'd use to take one number away from another.",,2,"70.67, 44.58, 18, 11.25","The minus sign, for subtraction.",Keypads
+Etiquette,"At a formal dinner, point to the piece of cutlery you pick up first.",dinner_setting.svg,1,"74.75, 53.85, 4, 32.69","Work from the outside in. Soup comes first, so the soup spoon is furthest out.",Dinner Table
+Etiquette,"In Britain you tip your soup spoon away from you, not towards you. Point to the spoon you'd do that with.",,1,"74.75, 53.85, 4, 32.69","The soup spoon sits on the outside on the right, because soup is the first course.",Dinner Table
+Etiquette,Point to the knife for the main course.,,1,"64.5, 49.04, 3.25, 37.5","The main course is the last course before pudding, so its cutlery sits closest to the plate.",Dinner Table
+Etiquette,Point to the fork for the main course.,,1,"31.75, 49.04, 4, 37.5","The main course is the last course before pudding, so its cutlery sits closest to the plate.",Dinner Table
+Etiquette,Point to the knife for the fish course.,,1,"68.88, 52.88, 3.5, 33.65","A fish knife has a broad, blunt blade with a pointed tip, for lifting fish off the bone.",Dinner Table
+Etiquette,Point to the fork for the fish course.,,1,"27.12, 53.85, 3.75, 32.69","Fish comes before the main course, so the fish fork sits outside the dinner fork.",Dinner Table
+Etiquette,Point to the knife that isn't really meant for cutting.,,1,"68.88, 52.88, 3.5, 33.65",A fish knife's broad blade separates flakes of fish rather than cutting them.,Dinner Table
+Etiquette,You've finished your soup. Point to the knife you'll use next.,,1,"68.88, 52.88, 3.5, 33.65","Each course's cutlery is cleared away with its plate, so the next course's cutlery is now on the outside.",Dinner Table
+Etiquette,You've finished your fish. Point to the fork you'll use next.,,1,"31.75, 49.04, 4, 37.5","With the fish fork gone, the dinner fork is now on the outside.",Dinner Table
+Etiquette,Point to the spoon for pudding.,,1,"39.25, 36.15, 21.25, 5","Pudding cutlery lies above the plate: the spoon with its handle to the right, and the fork with its handle to the left.",Dinner Table
+Etiquette,Point to the fork for pudding.,,1,"39.5, 41.54, 21, 4.62","Pudding cutlery lies above the plate: the fork with its handle to the left, ready for your left hand.",Dinner Table
+Etiquette,Point to the fork you'll use last of all.,,1,"39.5, 41.54, 21, 4.62","Pudding comes last, and its fork lies above the plate.",Dinner Table
+Etiquette,Point to where your bread roll goes.,,1,"11.5, 20.58, 14.5, 22.31","Bread goes on the side plate on your left. Remember BMW: Bread on the left, Meal in the middle, Water on the right.",Dinner Table
+Etiquette,Point to the plate that's smaller than the dinner plate.,,1,"11.5, 20.58, 14.5, 22.31","The side plate is for bread, and sits on your left.",Dinner Table
+Etiquette,Point to the knife for buttering your bread.,,1,"21.12, 21.73, 2.75, 20","The butter knife lies on the side plate. Break off a piece of roll and butter that, not the whole roll.",Dinner Table
+Etiquette,Point to your water.,,1,"64.5, 22.88, 8, 20.38","BMW again: Bread on the left, Meal in the middle, Water on the right. The water goblet sits just above the knives.",Dinner Table
+Etiquette,Point to the plate for the main course.,,1,"37.5, 47.12, 25, 38.46","The dinner plate sits in the middle, with the cutlery laid around it in the order you'll use it.",Dinner Table
+Etiquette,Point to where the knife blades face.,,1,"37.5, 47.12, 25, 38.46","Knife blades face in towards the plate, never outwards towards your neighbour.",Dinner Table
+Etiquette,"Point to the napkin, a word Nancy Mitford said was posh, unlike 'serviette'.",,1,"44, 61.54, 12, 11.15","In her 1955 essay on 'U and non-U' English, Nancy Mitford listed napkin as upper-class and serviette as not.",Dinner Table
+Etiquette,Point to the glass for champagne.,,1,"91.5, 16.35, 4, 26.92","A tall, narrow flute keeps the bubbles in for longer.",Dinner Table
+Etiquette,Point to the glass for Prosecco.,,1,"91.5, 16.35, 4, 26.92","Prosecco is sparkling, like champagne, so it goes in the flute.",Dinner Table
+Etiquette,Point to the glass for a toast at a wedding.,,1,"91.5, 16.35, 4, 26.92","Toasts are traditionally drunk with champagne or another sparkling wine, served in a flute.",Dinner Table
+Etiquette,Point to the glass for red wine.,,1,"73.88, 20.58, 7.75, 22.69","Red wine glasses have a big, round bowl, giving the wine room to breathe.",Dinner Table
+Etiquette,A guest orders a Merlot. Point to the glass it goes in.,,1,"73.88, 20.58, 7.75, 22.69","Merlot is a red wine, so it goes in the glass with the big, round bowl.",Dinner Table
+Etiquette,Point to the glass for white wine.,,1,"83.5, 20.19, 5.5, 23.08","White wine glasses have a smaller bowl, so the wine stays cool.",Dinner Table
+Etiquette,A guest orders a Sauvignon Blanc. Point to the glass it goes in.,,1,"83.5, 20.19, 5.5, 23.08","Sauvignon Blanc is a white wine, so it goes in the glass with the smaller bowl.",Dinner Table
+Computers,Point to where the mains cable plugs in.,pc_back.svg,1,"12.38, 8, 14.29, 5.75","The PC's mains cable is nicknamed a kettle lead, though strictly a kettle's plug is slightly different, with a notch because it gets hot.",Back of a PC
+Computers,Point to the switch that cuts the power to the whole PC.,,1,"30.48, 8.25, 7.14, 5.25",The rocker switch on the power supply: the line means on and the circle means off.,Back of a PC
+Computers,Point to the box that turns mains electricity into the low voltages the PC runs on.,,1,"6.19, 3.25, 87.62, 16.75","The power supply (PSU) turns 230 volts from the wall into 12, 5 and 3.3 volts for the parts inside.",Back of a PC
+Computers,Point to the fan that cools the power supply.,,1,"58.1, 4.62, 26.67, 14","The power supply has its own fan, because turning mains into low voltages makes heat.",Back of a PC
+Computers,Point to the big fan that pushes warm air out of the case.,,1,"42.86, 24.25, 43.81, 23","Rear fans usually blow out, pushing warm air away, while fans at the front pull cool air in.",Back of a PC
+Computers,Point to where you'd plug in a wired internet cable.,,1,"16.19, 62.5, 8.1, 3.75","An Ethernet socket is wider than a phone socket, and its plug clicks in with a plastic clip.",Back of a PC
+Computers,Point to the socket whose plug has a little plastic clip to hold it in.,,1,"16.19, 62.5, 8.1, 3.75",Ethernet plugs (known as RJ45) click into place and need the clip pressed to come out.,Back of a PC
+Computers,Point to the socket for headphones or speakers.,,1,"13.57, 71.38, 5.24, 2.75","Green is for headphones and speakers, pink is for a microphone and blue is for line in.",Back of a PC
+Computers,Point to the socket for a microphone.,,1,"13.57, 74.62, 5.24, 2.75","Pink is for the microphone, green for headphones and blue for line in.",Back of a PC
+Computers,"Point to the line-in socket, for recording from a stereo or record player.",,1,"13.57, 68.12, 5.24, 2.75","Blue is line in, for sound coming into the computer from another machine.",Back of a PC
+Computers,"With surround sound, which socket carries the centre speaker and subwoofer?",,1,"21.67, 68.12, 5.24, 2.75","In 5.1 surround sound, orange carries the centre speaker and the subwoofer.",Back of a PC
+Computers,Point to the socket for the rear speakers in surround sound.,,1,"21.67, 71.38, 5.24, 2.75",Black carries the rear speakers in surround sound.,Back of a PC
+Computers,Point to the socket for the side speakers in 7.1 surround sound.,,1,"21.67, 74.62, 5.24, 2.75","Grey carries the side speakers, the extra pair in 7.1 surround sound.",Back of a PC
+Computers,"Point to the oldest kind of monitor connector here: blue, with 15 pins.",,1,"13.81, 36.25, 12.86, 3.25",VGA dates from 1987 and carries an analogue picture signal.,Back of a PC
+Computers,Point to the round port for an old-style keyboard or mouse.,,1,"16.9, 23.5, 6.67, 3.5",PS/2 ports were purple for keyboards and green for mice. A half-and-half port takes either.,Back of a PC
+Computers,Point to the port that works whichever way up you plug it in.,,1,"15.95, 50.25, 8.57, 2.5","USB-C plugs are reversible. Older USB-A plugs famously aren't, and always seem to take three tries.",Back of a PC
+Computers,"Point to a USB-A port, the kind on most memory sticks.",,1,"15.48, 28.5, 9.52, 2.5; 15.48, 31.75, 9.52, 2.5; 15.48, 54.75, 9.52, 2.5; 15.48, 58, 9.52, 2.5","USB-A is the flat, rectangular port that has been on computers since the late 1990s.",Back of a PC
+Computers,Point to where you'd most likely plug in a mouse today.,,1,"15.48, 28.5, 9.52, 2.5; 15.48, 31.75, 9.52, 2.5; 15.48, 54.75, 9.52, 2.5; 15.48, 58, 9.52, 2.5","Most mice now use USB, either with a cable or a small wireless receiver.",Back of a PC
+Computers,Point to the motherboard's HDMI port.,,1,"14.29, 41.5, 11.9, 2.5","HDMI is the same plug a TV uses, carrying pictures and sound together.",Back of a PC
+Computers,"Point to the motherboard's DisplayPort, the socket with one corner cut off.",,1,"14.76, 45.75, 10.95, 2.75","DisplayPort sockets have one bevelled corner, so the plug only goes in one way.",Back of a PC
+Computers,Which kind of port would you use to connect a TV? Point to one.,,1,"14.29, 41.5, 11.9, 2.5; 10.48, 83.75, 11.9, 2.5","HDMI carries pictures and sound together, which is why TVs use it.",Back of a PC
+Computers,Point to the graphics card.,,1,"6.19, 81.5, 87.62, 7.25","The graphics card fits into an expansion slot, so its ports appear lower down than the motherboard's.",Back of a PC
+Computers,"Your monitor should plug into the graphics card, not the motherboard. Point to an HDMI port on the graphics card.",,1,"10.48, 83.75, 11.9, 2.5","With a graphics card fitted, the motherboard's own video ports often aren't used.",Back of a PC
+Computers,Point to a DisplayPort on the graphics card.,,1,"26.67, 83.62, 10.95, 2.75; 41.9, 83.62, 10.95, 2.75","Graphics cards often have several DisplayPorts, for running more than one monitor.",Back of a PC
+Computers,Point to the blank covers you'd remove to add another card later.,,1,"6.19, 89.75, 87.62, 7.75","Each cover comes off so a new expansion card, such as a sound card or a network card, can fit in its slot.",Back of a PC

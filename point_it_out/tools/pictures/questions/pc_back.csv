@@ -1,0 +1,26 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Computers,Point to where the mains cable plugs in.,pc_back.svg,1,power_socket,"The PC's mains cable is nicknamed a kettle lead, though strictly a kettle's plug is slightly different, with a notch because it gets hot.",Back of a PC
+Computers,Point to the switch that cuts the power to the whole PC.,,1,power_switch,The rocker switch on the power supply: the line means on and the circle means off.,Back of a PC
+Computers,Point to the box that turns mains electricity into the low voltages the PC runs on.,,1,power_supply,"The power supply (PSU) turns 230 volts from the wall into 12, 5 and 3.3 volts for the parts inside.",Back of a PC
+Computers,Point to the fan that cools the power supply.,,1,psu_fan,"The power supply has its own fan, because turning mains into low voltages makes heat.",Back of a PC
+Computers,Point to the big fan that pushes warm air out of the case.,,1,case_fan,"Rear fans usually blow out, pushing warm air away, while fans at the front pull cool air in.",Back of a PC
+Computers,Point to where you'd plug in a wired internet cable.,,1,ethernet,"An Ethernet socket is wider than a phone socket, and its plug clicks in with a plastic clip.",Back of a PC
+Computers,Point to the socket whose plug has a little plastic clip to hold it in.,,1,ethernet,Ethernet plugs (known as RJ45) click into place and need the clip pressed to come out.,Back of a PC
+Computers,Point to the socket for headphones or speakers.,,1,audio_green,"Green is for headphones and speakers, pink is for a microphone and blue is for line in.",Back of a PC
+Computers,Point to the socket for a microphone.,,1,audio_pink,"Pink is for the microphone, green for headphones and blue for line in.",Back of a PC
+Computers,"Point to the line-in socket, for recording from a stereo or record player.",,1,audio_blue,"Blue is line in, for sound coming into the computer from another machine.",Back of a PC
+Computers,"With surround sound, which socket carries the centre speaker and subwoofer?",,1,audio_orange,"In 5.1 surround sound, orange carries the centre speaker and the subwoofer.",Back of a PC
+Computers,Point to the socket for the rear speakers in surround sound.,,1,audio_black,Black carries the rear speakers in surround sound.,Back of a PC
+Computers,Point to the socket for the side speakers in 7.1 surround sound.,,1,audio_grey,"Grey carries the side speakers, the extra pair in 7.1 surround sound.",Back of a PC
+Computers,"Point to the oldest kind of monitor connector here: blue, with 15 pins.",,1,vga,VGA dates from 1987 and carries an analogue picture signal.,Back of a PC
+Computers,Point to the round port for an old-style keyboard or mouse.,,1,ps2,PS/2 ports were purple for keyboards and green for mice. A half-and-half port takes either.,Back of a PC
+Computers,Point to the port that works whichever way up you plug it in.,,1,usb_c,"USB-C plugs are reversible. Older USB-A plugs famously aren't, and always seem to take three tries.",Back of a PC
+Computers,"Point to a USB-A port, the kind on most memory sticks.",,1,usb_a,"USB-A is the flat, rectangular port that has been on computers since the late 1990s.",Back of a PC
+Computers,Point to where you'd most likely plug in a mouse today.,,1,usb_a,"Most mice now use USB, either with a cable or a small wireless receiver.",Back of a PC
+Computers,Point to the motherboard's HDMI port.,,1,hdmi,"HDMI is the same plug a TV uses, carrying pictures and sound together.",Back of a PC
+Computers,"Point to the motherboard's DisplayPort, the socket with one corner cut off.",,1,displayport,"DisplayPort sockets have one bevelled corner, so the plug only goes in one way.",Back of a PC
+Computers,Which kind of port would you use to connect a TV? Point to one.,,1,hdmi; gpu_hdmi,"HDMI carries pictures and sound together, which is why TVs use it.",Back of a PC
+Computers,Point to the graphics card.,,1,graphics_card,"The graphics card fits into an expansion slot, so its ports appear lower down than the motherboard's.",Back of a PC
+Computers,"Your monitor should plug into the graphics card, not the motherboard. Point to an HDMI port on the graphics card.",,1,gpu_hdmi,"With a graphics card fitted, the motherboard's own video ports often aren't used.",Back of a PC
+Computers,Point to a DisplayPort on the graphics card.,,1,gpu_displayport,"Graphics cards often have several DisplayPorts, for running more than one monitor.",Back of a PC
+Computers,Point to the blank covers you'd remove to add another card later.,,1,slot_covers,"Each cover comes off so a new expansion card, such as a sound card or a network card, can fit in its slot.",Back of a PC

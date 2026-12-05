@@ -1,0 +1,268 @@
+"""Tests for the starter pictures drawn by code (tools/pictures)."""
+import csv
+import os
+import sys
+import xml.etree.ElementTree as ET
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, 'tools'))
+
+from pictures import build  # noqa: E402
+from pictures.svg import Canvas  # noqa: E402
+
+import point_it_out_app as app_module  # noqa: E402
+
+QUESTION_HEADER = ['Category', 'Question', 'Pictures', 'Correct Picture', 'Spot', 'Explanation', 'Set']
+
+
+# --- drawing helpers -------------------------------------------------------
+
+def test_text_is_escaped():
+    c = Canvas(10, 10)
+    c.text(1, 1, '<&>"')
+    root = ET.fromstring(c.picture('t.svg').svg)
+    assert root.find('{http://www.w3.org/2000/svg}text').text == '<&>"'
+
+
+def test_attribute_underscores_become_dashes():
+    c = Canvas(10, 10)
+    c.text(1, 1, 'A', font_size=3)
+    assert 'font-size="3"' in c.picture('t.svg').svg
+
+
+def test_text_font_can_be_overridden():
+    c = Canvas(10, 10)
+    c.text(1, 1, '0', font_family='monospace')
+    svg = c.picture('t.svg').svg
+    ET.fromstring(svg)
+    assert 'font-family="monospace"' in svg
+
+
+def test_spot_in_percent():
+    c = Canvas(200, 100)
+    c.spot('a', 20, 10, 40, 20)
+    assert c.picture('t.svg').spots['a'] == [(10.0, 10.0, 20.0, 20.0)]
+    c.spot('a', 0, 0, 2, 1)
+    assert c.picture('t.svg').spots['a'][1] == (0.0, 0.0, 1.0, 1.0)
+
+
+def test_area_text():
+    assert build.area_text([(10.0, 20.5, 5.0, 5.0), (1.25, 2.0, 3.0, 4.0)]) == '10, 20.5, 5, 5; 1.25, 2, 3, 4'
+
+
+# --- building rows ---------------------------------------------------------
+
+def two_pictures():
+    one = Canvas(100, 100)
+    one.spot('only_on_one', 10, 10, 10, 10)
+    two = Canvas(100, 100)
+    two.spot('on_two', 50, 50, 10, 10)
+    return [one.picture('one.svg'), two.picture('two.svg')]
+
+
+def write_questions(path, rows):
+    with open(path, 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(QUESTION_HEADER)
+        w.writerows(rows)
+
+
+def test_generated_rows_translate_spots(tmp_path):
+    write_questions(tmp_path / 'q.csv', [
+        ['Cat', 'Point to it.', 'one.svg|two.svg', '2', 'on_two', 'Because.', 'S'],
+        ['Cat', 'Which one?', '', '1', '', 'That one.', 'S'],
+    ])
+    svgs, rows = build.generated_rows([('S', 'q.csv', two_pictures)], str(tmp_path))
+    assert set(svgs) == {'one.svg', 'two.svg'}
+    assert rows == [
+        ['Cat', 'Point to it.', 'one.svg|two.svg', '2', '50, 50, 10, 10', 'Because.', 'S'],
+        ['Cat', 'Which one?', '', '1', '', 'That one.', 'S'],
+    ]
+
+
+def test_unknown_spot_names_file_and_line(tmp_path):
+    write_questions(tmp_path / 'q.csv', [
+        ['Cat', 'Fine.', 'one.svg|two.svg', '1', 'only_on_one', '', 'S'],
+        ['Cat', 'Typo.', '', '1', 'nope', '', 'S'],
+    ])
+    with pytest.raises(ValueError, match=r'q\.csv.*line 3'):
+        build.generated_rows([('S', 'q.csv', two_pictures)], str(tmp_path))
+
+
+def test_spot_looked_up_on_correct_picture(tmp_path):
+    write_questions(tmp_path / 'q.csv', [
+        ['Cat', 'Wrong picture.', 'one.svg|two.svg', '2', 'only_on_one', '', 'S'],
+    ])
+    with pytest.raises(ValueError, match='only_on_one'):
+        build.generated_rows([('S', 'q.csv', two_pictures)], str(tmp_path))
+
+
+def test_several_spots_combine_their_boxes(tmp_path):
+    c = Canvas(100, 100)
+    c.spot('a', 0, 0, 10, 10)
+    c.spot('b', 20, 20, 10, 10)
+    write_questions(tmp_path / 'q.csv', [['Cat', 'Either.', 'p.svg', '1', 'a; b', '', 'S']])
+    _, rows = build.generated_rows([('S', 'q.csv', lambda: [c.picture('p.svg')])], str(tmp_path))
+    assert rows[0][4] == '0, 0, 10, 10; 20, 20, 10, 10'
+
+
+def test_merge_keeps_other_rows():
+    header = ['Category', 'Question', 'Pictures', 'Correct Picture', 'Answer Area', 'Explanation', 'Set']
+    a = ['c', 'A', 'a.svg', '1', '', '', 'X']
+    b = ['c', 'B', 'b.svg', '1', '', '', 'Y']
+    c = ['c', 'C', 'c.svg', '1', '', '', '']
+    g = ['c', 'G', 'g.svg', '1', '', '', 'Y']
+    merged = build.merge([header, a, b, c], [g], {'Y'})
+    assert merged == [header, a, c, g]
+    assert build.merge(merged, [g], {'Y'}) == merged
+
+
+# --- the committed pictures and questions ----------------------------------
+
+ALL_SVGS, ALL_ROWS = build.generated_rows()
+ALL_PICTURES = [p for _, _, fn in build.SETS for p in fn()]
+
+
+def test_committed_files_match_build():
+    assert build.main(['--check']) == 0
+
+
+@pytest.mark.parametrize('name', sorted(ALL_SVGS))
+def test_every_svg_parses(name):
+    ET.fromstring(ALL_SVGS[name])
+
+
+@pytest.mark.parametrize('picture', ALL_PICTURES, ids=lambda p: p.filename)
+def test_boxes_fit_and_are_sensible(picture):
+    for name, boxes in picture.spots.items():
+        for left, top, width, height in boxes:
+            assert left >= 0 and top >= 0, name
+            assert left + width <= 100.01 and top + height <= 100.01, name
+            assert width >= 2.5 and height >= 2.5, f'{name} is too small to point at'
+            if name not in picture.containers:
+                assert width * height / 100 <= 15, f'{name} covers too much of the picture'
+
+
+def overlap(a, b):
+    w = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])
+    h = min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
+    return max(w, 0) * max(h, 0)
+
+
+@pytest.mark.parametrize('picture', ALL_PICTURES, ids=lambda p: p.filename)
+def test_spots_do_not_overlap(picture):
+    names = [n for n in picture.spots if n not in picture.containers]
+    for i, first in enumerate(names):
+        for second in names[i + 1:]:
+            for a in picture.spots[first]:
+                for b in picture.spots[second]:
+                    smaller = min(a[2] * a[3], b[2] * b[3])
+                    assert overlap(a, b) < 0.1 * smaller, f'{first} overlaps {second}'
+
+
+def test_generated_rows_load_in_app():
+    header = ['Category', 'Question', 'Pictures', 'Correct Picture', 'Answer Area', 'Explanation', 'Set']
+    set_pictures = {}
+    for i, values in enumerate(ALL_ROWS):
+        q = app_module.parse_row(dict(zip(header, values)), i, build.IMAGE_DIR, set_pictures)
+        if q['set']:
+            set_pictures.setdefault(q['set'], q['pictures'])
+
+
+@pytest.mark.parametrize('set_name', [s for s, _, _ in build.SETS])
+def test_each_set_has_enough_questions(set_name):
+    count = sum(1 for row in ALL_ROWS if row[6] == set_name)
+    assert 25 <= count <= 35
+
+
+def test_existing_rows_untouched():
+    owned = {s for s, _, _ in build.SETS}
+    with open(build.CSV_PATH, newline='', encoding='utf-8') as f:
+        rows = list(csv.reader(f))
+    with open(os.path.join(HERE, 'tools', 'pictures', 'testdata', 'original_rows.csv'),
+              newline='', encoding='utf-8') as f:
+        original = list(csv.reader(f))
+    assert [r for r in rows if r[6] not in owned] == original
+
+
+# --- keyboard --------------------------------------------------------------
+
+def keyboard_spots():
+    from pictures import keyboard
+    (picture,) = keyboard.pictures()
+    assert picture.filename == 'keyboard_uk.svg'
+    return picture.spots
+
+
+def centre(box):
+    return (box[0] + box[2] / 2, box[1] + box[3] / 2)
+
+
+def test_keyboard_uk_layout():
+    spots = keyboard_spots()
+    rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
+    for row in rows:
+        xs = [centre(spots[f'key_{k}'][0])[0] for k in row]
+        ys = {round(centre(spots[f'key_{k}'][0])[1], 1) for k in row}
+        assert xs == sorted(xs) and len(ys) == 1, row
+    # ISO: backslash between left Shift and Z, hash beside Enter, L-shaped Enter.
+    assert centre(spots['key_lshift'][0])[0] < centre(spots['key_backslash'][0])[0] < centre(spots['key_z'][0])[0]
+    assert centre(spots['key_hash'][0])[1] == centre(spots['key_a'][0])[1]
+    assert len(spots['key_enter']) == 2
+    for name in ['key_f1', 'key_f12', 'key_esc', 'key_space', 'key_altgr', 'key_up', 'key_left']:
+        assert name in spots
+    assert 'keyboard_uk.svg' in ALL_SVGS
+
+
+# --- keypads ---------------------------------------------------------------
+
+def test_keypads_phone_and_calculator_rows_run_opposite_ways():
+    from pictures import keypads
+    phone, calc = keypads.pictures()
+    assert (phone.filename, calc.filename) == ('keypad_phone.svg', 'keypad_calculator.svg')
+    assert centre(phone.spots['key_1'][0])[1] < centre(phone.spots['key_7'][0])[1]
+    assert centre(calc.spots['key_7'][0])[1] < centre(calc.spots['key_1'][0])[1]
+    for name in ['key_star', 'key_hash', 'key_0']:
+        assert name in phone.spots
+    for name in ['key_point', 'key_equals', 'key_plus', 'key_minus', 'key_times', 'key_divide', 'key_clear',
+                 'key_percent']:
+        assert name in calc.spots
+
+
+# --- dinner setting ----------------------------------------------------------
+
+def test_dinner_setting_follows_british_order():
+    from pictures import dinner
+    (p,) = dinner.pictures()
+    assert p.filename == 'dinner_setting.svg'
+    x = {name: centre(boxes[0])[0] for name, boxes in p.spots.items()}
+    y = {name: centre(boxes[0])[1] for name, boxes in p.spots.items()}
+    # Outside in, by course: soup, fish, main.
+    assert x['fish_fork'] < x['dinner_fork'] < x['dinner_plate'] < x['dinner_knife'] < x['fish_knife'] < x['soup_spoon']
+    # Pudding spoon and fork above the plate, spoon furthest from the diner.
+    assert y['dessert_spoon'] < y['dessert_fork'] < y['dinner_plate']
+    # Bread on the left, drinks on the right.
+    assert x['side_plate'] < x['dinner_plate'] < x['water_glass']
+    for glass in ['water_glass', 'red_wine_glass', 'white_wine_glass', 'champagne_glass']:
+        assert y[glass] < y['dinner_plate'] and x[glass] > x['dinner_plate']
+    assert set(p.containers) == {'dinner_plate', 'side_plate'}
+    assert {'napkin', 'butter_knife'} <= set(p.spots)
+
+
+# --- back of a PC --------------------------------------------------------------
+
+def test_pc_back_layout():
+    from pictures import pc_back
+    (p,) = pc_back.pictures()
+    assert p.filename == 'pc_back.svg'
+    y = {name: centre(boxes[0])[1] for name, boxes in p.spots.items()}
+    # Power supply at the top, motherboard ports in the middle, graphics card below.
+    assert y['power_socket'] < y['ethernet'] < y['gpu_hdmi'] < y['slot_covers']
+    for name in ['power_switch', 'psu_fan', 'case_fan', 'ps2', 'usb_a', 'usb_c', 'hdmi', 'displayport', 'vga',
+                 'audio_green', 'audio_pink', 'audio_blue', 'audio_orange', 'audio_black', 'audio_grey',
+                 'gpu_displayport']:
+        assert name in p.spots
+    assert len(p.spots['usb_a']) >= 2
+    assert set(p.containers) == {'power_supply', 'graphics_card'}
