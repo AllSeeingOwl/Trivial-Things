@@ -475,3 +475,27 @@ def test_golf_layout():
     assert c['green'][1] < c['fairway_bunker'][1] < c['tee'][1]
     for name in ['fairway', 'rough', 'water', 'trees', 'out_of_bounds']:
         assert name in p.spots
+
+
+# --- rugby ------------------------------------------------------------------------------
+
+def test_rugby_scale():
+    """Union pitch, try lines 100 m apart: 22s at 22 m, dashed 10 m lines at 40 m, halfway at 50 m."""
+    from pictures import rugby
+    (p,) = rugby.pictures()
+    assert p.filename == 'rugby_pitch.svg'
+    width = 2 * rugby.MARGIN + (rugby.FIELD + 2 * rugby.IN_GOAL) * rugby.SCALE
+
+    def xs(name):
+        return sorted(round(centre(b)[0], 1) for b in p.spots[name])
+
+    def at(metres):
+        return round((rugby.MARGIN + (rugby.IN_GOAL + metres) * rugby.SCALE) / width * 100, 1)
+
+    assert set(xs('try_line')) == {at(0), at(100)}
+    assert xs('twenty_two') == [at(22), at(78)]
+    assert xs('ten_metre_line') == [at(40), at(60)]
+    assert set(xs('halfway_line')) == {at(50)}
+    assert xs('five_metre_line') == [at(5), at(95)]
+    assert set(xs('goal_posts')) == {at(0), at(100)}
+    assert xs('in_goal')[0] < at(0) and xs('in_goal')[1] > at(100)

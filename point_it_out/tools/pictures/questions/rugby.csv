@@ -1,0 +1,28 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Sport,Point to a try line.,rugby_pitch.svg,1,try_line,A try is scored by grounding the ball on or over the try line. The line itself counts as part of the in-goal area.,Rugby
+Sport,Point to an in-goal area.,,1,in_goal,The in-goal area lies between the try line and the dead-ball line. Its depth can be anything from 6 to 22 metres.,Rugby
+Sport,Point to a dead-ball line.,,1,dead_ball_line,"When the ball reaches or crosses the dead-ball line, it is dead.",Rugby
+Sport,Point to the goalposts.,,1,goal_posts,The H-shaped posts stand on the try line. The uprights are 5.6 metres apart and the crossbar is 3 metres off the ground.,Rugby
+Sport,Point to a 22-metre line.,,1,twenty_two,"The 22-metre line is 22 metres from the try line. The area between them is called ""the 22"".",Rugby
+Sport,Point to a dashed 10-metre line.,,1,ten_metre_line,The dashed 10-metre lines are 10 metres either side of halfway.,Rugby
+Sport,Point to the halfway line.,,1,halfway_line,The halfway line is 50 metres from each try line on a full-size pitch.,Rugby
+Sport,Point to a touchline.,,1,touchline,"A ball that reaches or crosses the touchline is ""in touch"". Play restarts with a lineout.",Rugby
+Sport,In rugby union a try is worth five points. Point to the line the ball must be grounded on or over.,,1,try_line;in_goal,Grounding the ball on the try line or anywhere in the in-goal area scores the try.,Rugby
+Sport,"After a try, the conversion is worth two points. Point to what the kicker aims for.",,1,goal_posts,The kick must go over the crossbar and between the uprights. It is taken from a point in line with where the try was scored.,Rugby
+Sport,A penalty goal is worth three points. Point to what the kicker aims for.,,1,goal_posts,"Penalty goals, conversions and drop goals all have to go over the crossbar and between the posts.",Rugby
+Sport,A penalty try is worth seven points and needs no conversion. Point to where the referee awards it.,,1,goal_posts,The referee awards a penalty try between the posts when foul play stopped a probable try.,Rugby
+Sport,A kick-off must reach this line or the opponents can choose a scrum or another kick-off. Point to it.,,1,ten_metre_line,"The kick-off has to travel at least 10 metres, so it must reach the dashed 10-metre line in the opponents' half.",Rugby
+Sport,Kick-offs are taken from the centre of this line. Point to it.,,1,halfway_line,"Kick-offs start each half. After points are scored, the team that conceded them kicks off again from the centre of halfway.",Rugby
+Sport,"If the ball goes out over this line, play restarts with a lineout. Point to it.",,1,touchline,"The lineout is formed where the ball went into touch, at right angles to the touchline.",Rugby
+Sport,Players in a lineout stand between the 5-metre and 15-metre lines from touch. Point to a 15-metre line.,,1,fifteen_metre_line,The dashed lines 5 and 15 metres in from each touchline mark the ends of the lineout.,Rugby
+Sport,A scrum is never set closer than 5 metres to the try line. Point to the dashed 5-metre line.,,1,five_metre_line,"The dashed line 5 metres out from each try line marks the closest point for a scrum, and for some penalties and free kicks.",Rugby
+Sport,A 22 drop-out is kicked from anywhere on or behind this line. Point to it.,,1,twenty_two,"Defenders restart with a 22 drop-out when, for example, the attackers kick the ball dead through the in-goal area.",Rugby
+Sport,A player can only call a mark when catching a kick inside their own 22. Point to the line that marks the 22.,,1,twenty_two,"To call a mark the player catches the ball cleanly from an opponent's kick, standing in their 22 or in-goal, and shouts ""Mark!"".",Rugby
+Sport,"Kick the ball out on the full from behind this line and the lineout is where it went out; from in front of it, the lineout goes back level with the kick. Point to the line.",,1,twenty_two,The exception is when the ball was carried back behind the 22 before the kick. Then the lineout is level with the kick.,Rugby
+Sport,"The 50:22 kick has to start behind this line, in the kicker's own half. Point to it.",,1,halfway_line,"Kick from your own half, bounce the ball into touch inside the opponents' 22, and your team gets the throw at the lineout.",Rugby
+Sport,The 50:22 kick must bounce in the field and then go into touch beyond this line. Point to it.,,1,twenty_two,"Brought in during 2021, the 50:22 rewards a long kick to touch with your own lineout throw.",Rugby
+Sport,"If the attackers kick the ball through the in-goal and over this line, the defenders can choose a 22 drop-out. Point to the line.",,1,dead_ball_line,The defending team chooses either a 22 drop-out or a scrum at the place the ball was kicked.,Rugby
+Sport,The crossbar of the posts is 3 metres above the ground. Point to the posts.,,1,goal_posts,Rugby posts are usually padded at the bottom to protect players running into them.,Rugby
+Sport,Held up over the try line? Defenders restart with a goal-line drop-out from anywhere on this line. Point to it.,,1,try_line,Goal-line drop-outs came in during 2022. They are used when the ball is held up or the defenders ground it after an attacker took it into in-goal.,Rugby
+Sport,A full-size pitch is 70 metres wide between these two lines. Point to one.,,1,touchline,The field of play can be up to 70 metres wide and 100 metres long between the try lines.,Rugby
+Sport,A drop goal must be kicked off the bounce during open play. It is worth three points. Point to what it must pass through.,,1,goal_posts,A drop goal is worth three points in union. In rugby league it is worth one.,Rugby
