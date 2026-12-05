@@ -33,12 +33,16 @@
             <div class="settings">
                 <label for="region-select">Map Area:</label>
                 <select id="region-select">
-                    {% for r in regions %}
-                    <option value="{{ r.id }}"
-                        data-bounds="{{ r.bounds | tojson if r.bounds else '' }}"
-                        data-limits="{{ r.limits | tojson if r.limits else '' }}"
-                        data-country-codes="{{ r.country_codes }}"
-                        {% if r.count == 0 %}disabled{% endif %}>{{ r.name }} ({{ r.count }} {{ 'place' if r.count == 1 else 'places' }})</option>
+                    {% for group, label in [('area', 'Countries & Continents'), ('city', 'Cities')] %}
+                    <optgroup label="{{ label }}">
+                        {% for r in regions if r.group == group %}
+                        <option value="{{ r.id }}"
+                            data-bounds="{{ r.bounds | tojson if r.bounds else '' }}"
+                            data-limits="{{ r.limits | tojson if r.limits else '' }}"
+                            data-country-codes="{{ r.country_codes }}"
+                            {% if r.count == 0 %}disabled{% endif %}>{{ r.name }} ({{ r.count }} {{ 'place' if r.count == 1 else 'places' }})</option>
+                        {% endfor %}
+                    </optgroup>
                     {% endfor %}
                 </select>
             </div>
