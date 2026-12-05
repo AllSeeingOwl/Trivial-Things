@@ -631,6 +631,10 @@ Sport,"Kermit the Frog sings ""It's not easy being ___"". Point to that ball.",,
 Sport,"Chris de Burgh's 1986 hit is ""The Lady in ___"". Point to those balls.",,1,"73.25, 40.6, 9.37, 18.8","There are 15 reds, each worth one point.",Snooker
 Sport,"Procol Harum's 1967 hit is ""A Whiter Shade of Pale"". Point to the white ball.",,1,"19.28, 43.2, 2.67, 4.8",The cue ball is the only ball players hit with the cue.,Snooker
 Sport,Jack Black and Kyle Gass call their rock duo Tenacious ___. Point to the part of the table with that name.,,1,"17.26, 37.15, 7.14, 25.7",The D is the semicircle in the baulk area. The cue ball is placed inside it to break off.,Snooker
+Sport,Henry Mancini's theme tune is for a cartoon panther of this colour. Point to the ball.,,1,"70.48, 47.6, 2.67, 4.8","The Pink Panther was actually a diamond in the first film, in 1963.",Snooker
+Sport,Will Smith and Tommy Lee Jones were the Men in ___. Point to that ball.,,1,"84.37, 47.6, 2.67, 4.8","The black is worth seven points, the most on the table.",Snooker
+Sport,"Boney M sang ""___ Girl in the Ring"" in 1978. Point to that ball.",,1,"23.06, 47.6, 2.67, 4.8",The brown sits in the middle of the D on the baulk line.,Snooker
+Sport,Bryan Cranston played the dad in Malcolm in the ___ before Breaking Bad. Point to the pocket that shares that word.,,1,"48.56, 7.48, 2.89, 5.2; 48.56, 87.32, 2.89, 5.2","There are two middle pockets, one halfway along each long cushion.",Snooker
 Sport,Point to the bullseye.,dartboard.svg,1,"47.81, 47.81, 4.38, 4.38","The bullseye, or inner bull, scores 50 and counts as a double.",Darts
 Sport,Point to the outer bull.,,1,"48.67, 44.92, 2.66, 2.66; 52.42, 48.67, 2.66, 2.66; 48.67, 52.42, 2.66, 2.66; 44.92, 48.67, 2.66, 2.66",The green ring round the bullseye scores 25.,Darts
 Sport,Point to the highest score you can get with one dart.,,1,"48.59, 24.84, 2.81, 2.81; 46.52, 24.93, 2.81, 2.81; 50.66, 24.93, 2.81, 2.81","Treble 20 scores 60, more than the bullseye's 50.",Darts
@@ -663,6 +667,11 @@ Sport,John Hughes's 1984 film was Sixteen ___. Point to 16.,,1,"11.95, 73.06, 5.
 Sport,Adele named her first album after her age when she wrote it. Point to that number.,,1,"33.82, 88.95, 5.31, 5.31","Her later albums are 21, 25 and 30.",Darts
 Sport,"""Houston, we have a problem."" Point to the number of the Apollo mission in the 1995 film.",,1,"88.95, 33.82, 5.31, 5.31",Tom Hanks plays Jim Lovell in Apollo 13.,Darts
 Sport,"""Number ___ is alive!"" says Johnny, the robot in Short Circuit. Point to the number.",,1,"33.82, 5.74, 5.31, 5.31",The 1986 film's robot is struck by lightning and comes to life.,Darts
+Sport,"Dolly Parton works ""___ to 5"". Point to the first number.",,1,"11.95, 21.63, 5.31, 5.31","Dolly wrote the song for the 1980 film 9 to 5, in which she also starred.",Darts
+Sport,"""What's in the box?"" Brad Pitt asks at the end of this 1995 thriller. Point to the number in its title.",,1,"21.63, 82.74, 5.31, 5.31","In Seven, a killer bases his murders on the seven deadly sins.",Darts
+Sport,Henry Fonda holds out against the rest of the jury in 12 Angry Men (1957). Point to that number.,,1,"21.63, 11.95, 5.31, 5.31",The whole film takes place in one jury room.,Darts
+Sport,"In The Two Ronnies' famous sketch, Ronnie Barker asks for ""fork handles"" and is handed this many candles. Point to that number.",,1,"82.74, 21.63, 5.31, 5.31",The hardware shop sketch first aired in 1976.,Darts
+Sport,Robert De Niro won an Oscar for playing boxer Jake LaMotta in Raging ___. Point to it.,,1,"47.81, 47.81, 4.38, 4.38; 48.67, 44.92, 2.66, 2.66; 52.42, 48.67, 2.66, 2.66; 48.67, 52.42, 2.66, 2.66; 44.92, 48.67, 2.66, 2.66",The bull scores 50 and the outer bull 25.,Darts
 Sport,Point to where you start the hole.,golf_hole.svg,1,"56.54, 90, 13.85, 5.85","You tee off from the teeing ground, between the two tee markers.",Golf
 Sport,Point to the only place on the hole where you may tee the ball up on a peg.,,1,"56.54, 90, 13.85, 5.85","A tee peg is only allowed for the first shot of each hole, from the teeing ground.",Golf
 Sport,Point to the fairway.,,1,"52.31, 48.78, 22.31, 38.41; 30.77, 27.44, 28.85, 6.1",The fairway is the closely mown strip between the tee and the green.,Golf
