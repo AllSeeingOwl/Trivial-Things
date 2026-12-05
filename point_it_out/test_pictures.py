@@ -249,3 +249,20 @@ def test_dinner_setting_follows_british_order():
         assert y[glass] < y['dinner_plate'] and x[glass] > x['dinner_plate']
     assert set(p.containers) == {'dinner_plate', 'side_plate'}
     assert {'napkin', 'butter_knife'} <= set(p.spots)
+
+
+# --- back of a PC --------------------------------------------------------------
+
+def test_pc_back_layout():
+    from pictures import pc_back
+    (p,) = pc_back.pictures()
+    assert p.filename == 'pc_back.svg'
+    y = {name: centre(boxes[0])[1] for name, boxes in p.spots.items()}
+    # Power supply at the top, motherboard ports in the middle, graphics card below.
+    assert y['power_socket'] < y['ethernet'] < y['gpu_hdmi'] < y['slot_covers']
+    for name in ['power_switch', 'psu_fan', 'case_fan', 'ps2', 'usb_a', 'usb_c', 'hdmi', 'displayport', 'vga',
+                 'audio_green', 'audio_pink', 'audio_blue', 'audio_orange', 'audio_black', 'audio_grey',
+                 'gpu_displayport']:
+        assert name in p.spots
+    assert len(p.spots['usb_a']) >= 2
+    assert set(p.containers) == {'power_supply', 'graphics_card'}
