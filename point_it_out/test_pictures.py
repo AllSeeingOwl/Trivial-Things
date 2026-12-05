@@ -323,3 +323,31 @@ def test_compass_points_go_clockwise():
         # Percent units on a square picture: bearing measured clockwise from straight up.
         bearing = math.degrees(math.atan2(cx - 50, 50 - cy)) % 360
         assert abs(bearing - i * 22.5) < 1, name
+
+
+# --- music -------------------------------------------------------------------------
+
+def test_staves_order():
+    from pictures import music
+    staves, bar = music.pictures()
+    assert (staves.filename, bar.filename) == ('music_staves.svg', 'music_bar.svg')
+    y = {name: centre(boxes[0])[1] for name, boxes in staves.spots.items()}
+    treble = ['treble_line_e', 'treble_space_f', 'treble_line_g', 'treble_space_a', 'treble_line_b',
+              'treble_space_c', 'treble_line_d', 'treble_space_e', 'treble_line_f']
+    bass = ['bass_line_g', 'bass_space_a', 'bass_line_b', 'bass_space_c', 'bass_line_d', 'bass_space_e',
+            'bass_line_f', 'bass_space_g', 'bass_line_a']
+    for names in (treble, bass):
+        heights = [y[n] for n in names]
+        assert heights == sorted(heights, reverse=True), names   # each one higher up the page
+    assert y['treble_line_e'] < y['middle_c'] < y['bass_line_a']
+    assert {'treble_clef', 'bass_clef'} <= set(staves.spots)
+    for name in ['key_signature', 'time_signature', 'semibreve', 'minim', 'dotted_minim', 'crotchet',
+                 'crotchet_rest', 'quavers', 'semiquavers', 'minim_rest', 'barline', 'final_barline']:
+        assert name in bar.spots, name
+
+
+def test_bars_add_up():
+    from pictures import music
+    assert len(music.BARS) == 4
+    for bar in music.BARS:
+        assert sum(note[1] for note in bar) == 4

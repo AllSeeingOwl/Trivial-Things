@@ -404,3 +404,30 @@ Geography,Point to the direction you'd travel from London to Edinburgh.,,1,"44.1
 Geography,Point to the direction you'd travel from London to Bristol.,,1,"6.67, 44.17, 11.67, 11.67",Bristol is almost due west of London.,Compass
 Geography,Point to the direction you'd travel from London to Paris.,,1,"53.86, 64.5, 7.33, 7.33; 64.78, 64.78, 9.33, 9.33","Paris is south-south-east of London, about 340 km away.",Compass
 Geography,Point to the direction that's 180° from west.,,1,"81.67, 44.17, 11.67, 11.67",Half a turn from west is east.,Compass
+Music,"Which picture shows a 'grand staff', the kind used for piano music?",music_staves.svg|music_bar.svg,1,,"A grand staff joins a treble and a bass stave with a brace, one for each hand.",Music
+Music,'Every Good Boy Deserves Football.' Point to the treble line for B.,,1,"22.86, 25.5, 71.43, 3","The treble lines from the bottom up are E, G, B, D, F.",Music
+Music,Point to the treble line for E.,,1,"22.86, 37.5, 71.43, 3","E is the bottom line of the treble stave, two notes above middle C.",Music
+Music,The treble spaces spell a word. Point to the space for C.,,1,"22.86, 22.5, 71.43, 3",From the bottom up the treble spaces spell FACE.,Music
+Music,Point to the treble space for A.,,1,"22.86, 28.5, 71.43, 3","From the bottom up the treble spaces spell FACE, so A is the second space.",Music
+Music,Point to the treble line that the treble clef curls around.,,1,"22.86, 31.5, 71.43, 3",The treble clef is also called the G clef: its curl circles the G line.,Music
+Music,Point to the bass line that the bass clef's two dots sit either side of.,,1,"22.86, 55.5, 71.43, 3",The bass clef is also called the F clef: its dots sit either side of the F line.,Music
+Music,'Good Boys Deserve Fudge Always.' Point to the bass line for D.,,1,"22.86, 61.5, 71.43, 3","The bass lines from the bottom up are G, B, D, F, A.",Music
+Music,Point to the bass line for A.,,1,"22.86, 49.5, 71.43, 3","A is the top line of the bass stave, two notes below middle C.",Music
+Music,'All Cows Eat Grass.' Point to the bass space for E.,,1,"22.86, 58.5, 71.43, 3","The bass spaces from the bottom up are A, C, E, G.",Music
+Music,Point to the bass space for C.,,1,"22.86, 64.5, 71.43, 3","The bass spaces from the bottom up are A, C, E, G.",Music
+Music,Point to the bass space for G.,,1,"22.86, 52.5, 71.43, 3",G is the top space of the bass stave: the G in All Cows Eat Grass.,Music
+Music,Point to middle C.,,1,"52.29, 41.75, 6.86, 6.5","Middle C sits on its own short ledger line, halfway between the two staves.",Music
+Music,Point to the treble clef.,,1,"6.29, 3.5, 7.43, 47","The treble clef is for higher notes: the piano's right hand, the violin, the flute.",Music
+Music,Point to the clef a tuba player would read.,,1,"6.29, 49, 10.57, 23","Low instruments like the tuba, cello and bassoon read the bass clef.",Music
+Music,Point to the note that lasts four beats.,,2,"25.98, 50.4, 3.48, 12",A semibreve (a whole note in America) lasts four crotchet beats.,Music
+Music,Point to the minim.,,2,"38.7, 17.6, 3.48, 35.2",A minim (a half note in America) lasts two beats.,Music
+Music,Point to a crotchet.,,2,"45.22, 22.4, 3.48, 35.2; 92.39, 27.2, 3.48, 35.2",A crotchet (a quarter note in America) is one beat in 4/4.,Music
+Music,Point to the note that lasts three beats.,,2,"58.48, 36, 5, 33.6",A dot adds half the note's length again: a minim's two beats plus one makes three.,Music
+Music,Point to the pair of quavers.,,2,"66.96, 23.2, 6.74, 39.2","Quavers (eighth notes in America) are half a beat each, often joined by a beam.",Music
+Music,Point to the semiquavers.,,2,"77.39, 13.6, 10.22, 48.8","Semiquavers have two beams, and four of them make one beat.",Music
+Music,Point to the crotchet rest.,,2,"50.87, 35.2, 3.04, 24",A rest means silence. This squiggle is one beat long.,Music
+Music,Point to the minim rest.,,2,"88.04, 38.4, 4.35, 13.6","A minim rest sits on top of the middle line, like a hat; a semibreve rest hangs down from a line, like a hole.",Music
+Music,Point to the time signature.,,2,"13.91, 27.2, 3.91, 40",4/4 means four crotchet beats in every bar. It's so common it's called common time.,Music
+Music,Point to the key signature.,,2,"9.78, 19.2, 3.04, 17.6","One sharp, on F, means the music is in G major (or E minor).",Music
+Music,Point to a bar line.,,2,"34.57, 26.4, 2.61, 41.6; 55.22, 26.4, 2.61, 41.6; 74.78, 26.4, 2.61, 41.6","Bar lines divide music into bars, which Americans call measures.",Music
+Music,Point to the sign that shows the music has finished.,,2,"95.87, 26.4, 2.61, 41.6",A thin line followed by a thick one marks the end of a piece.,Music
