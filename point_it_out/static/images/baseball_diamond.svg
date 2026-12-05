@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640">
+<rect x="0" y="0" width="900" height="640" fill="#3d7a34"/>
+<path d="M450,585 L96.44660940672628,231.44660940672628 A500,500 0 0,1 803.5533905932737,231.44660940672628 Z" fill="#56943f"/>
+<path d="M96.44660940672628,231.44660940672628 A500,500 0 0,1 803.5533905932737,231.44660940672628" fill="none" stroke="#b07a4f" stroke-width="18"/>
+<path d="M90.44660940672628,225.44660940672628 A509,509 0 0,1 809.5533905932737,225.44660940672628" fill="none" stroke="#1e3d1a" stroke-width="6"/>
+<path d="M450,585 L195.4415587728429,330.4415587728429 A360.0,360.0 0 0,1 704.5584412271571,330.4415587728429 Z" fill="#c68b59"/>
+<polygon points="450,572 576.74,445.26 450,318.53 323.26,445.26" fill="#5d9b4b"/>
+<circle cx="450" cy="585" r="34" fill="#c68b59"/>
+<circle cx="450" cy="439.8" r="22" fill="#c68b59"/>
+<rect x="443" y="437.8" width="14" height="4" fill="#ffffff"/>
+<line x1="450" y1="585" x2="96.45" y2="231.45" stroke="#ffffff" stroke-width="3"/>
+<line x1="96.45" y1="231.45" x2="96.45" y2="205.45" stroke="#f1c40f" stroke-width="5"/>
+<line x1="450" y1="585" x2="803.55" y2="231.45" stroke="#ffffff" stroke-width="3"/>
+<line x1="803.55" y1="231.45" x2="803.55" y2="205.45" stroke="#f1c40f" stroke-width="5"/>
+<rect x="410" y="568" width="20" height="34" fill="none" stroke="#ffffff" stroke-width="2"/>
+<rect x="470" y="568" width="20" height="34" fill="none" stroke="#ffffff" stroke-width="2"/>
+<polygon points="442,577 458,577 458,587 450,594 442,587" fill="#ffffff" stroke="#2c3e50" stroke-width="1"/>
+<rect x="595.74" y="425.26" width="14" height="14" fill="#ffffff" stroke="#2c3e50" stroke-width="1" transform="rotate(45 602.7350647362942 432.26493526370575)"/>
+<rect x="443" y="272.53" width="14" height="14" fill="#ffffff" stroke="#2c3e50" stroke-width="1" transform="rotate(45 450 279.5298705274115)"/>
+<rect x="290.26" y="425.26" width="14" height="14" fill="#ffffff" stroke="#2c3e50" stroke-width="1" transform="rotate(45 297.26493526370575 432.26493526370575)"/>
+<rect x="170" y="588" width="100" height="26" fill="#7f8c8d" stroke="#2c3e50" stroke-width="2"/>
+<circle cx="330" cy="590" r="10" fill="#b07a4f" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="630" y="588" width="100" height="26" fill="#7f8c8d" stroke="#2c3e50" stroke-width="2"/>
+<circle cx="570" cy="590" r="10" fill="#b07a4f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="450" cy="439.8" r="8" fill="#2980b9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="450" cy="620" r="8" fill="#2980b9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="582" cy="382" r="8" fill="#2980b9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="522" cy="318" r="8" fill="#2980b9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="378" cy="318" r="8" fill="#2980b9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="318" cy="382" r="8" fill="#2980b9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="250" cy="200" r="8" fill="#2980b9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="450" cy="135" r="8" fill="#2980b9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="650" cy="200" r="8" fill="#2980b9" stroke="#ffffff" stroke-width="2"/>
+</svg>

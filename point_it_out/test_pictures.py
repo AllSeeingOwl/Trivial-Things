@@ -522,3 +522,31 @@ def test_basketball_scale():
     assert xs('basket') == [at(b.BASKET), at(b.LENGTH - b.BASKET)]
     assert set(xs('halfway_line')) == {at(b.LENGTH / 2)}
     assert len(p.spots['three_point_line']) == 10 and len(p.spots['elbow']) == 4
+
+
+# --- baseball ---------------------------------------------------------------------------
+
+def test_baseball_diamond():
+    """Seen from behind home plate: first base on the right, third on the left, second at the top.
+    The mound is between home and second, and fielders stand off their bases."""
+    from pictures import baseball
+    (p,) = baseball.pictures()
+    assert p.filename == 'baseball_diamond.svg'
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    home, first, second, third = c['home_plate'], c['first_base'], c['second_base'], c['third_base']
+    assert third[0] < home[0] < first[0]
+    assert abs(first[1] - third[1]) < 0.5 and abs(second[0] - home[0]) < 0.5
+    assert second[1] < first[1] < home[1]
+    mound = c['pitchers_mound']
+    assert abs(mound[0] - home[0]) < 0.5 and second[1] < mound[1] < home[1]
+    assert baseball.SCORER == {1: 'pitchers_mound', 2: 'catcher', 3: 'first_baseman', 4: 'second_baseman',
+                               5: 'third_baseman', 6: 'shortstop', 7: 'left_fielder', 8: 'centre_fielder',
+                               9: 'right_fielder'}
+    bases = [p.spots[n][0] for n in ('home_plate', 'first_base', 'second_base', 'third_base')]
+    for number in range(2, 10):
+        x, y = c[baseball.SCORER[number]]
+        for left, top, w, h in bases:
+            assert not (left <= x <= left + w and top <= y <= top + h), baseball.SCORER[number]
+    assert c['third_baseman'][0] < c['shortstop'][0] < second[0] < c['second_baseman'][0] < c['first_baseman'][0]
+    assert c['left_fielder'][0] < c['centre_fielder'][0] < c['right_fielder'][0]
+    assert c['catcher'][1] > home[1]

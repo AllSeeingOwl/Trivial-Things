@@ -1,0 +1,30 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Sport,Point to home plate.,baseball_diamond.svg,1,home_plate,"Home plate is a five-sided slab of white rubber, 17 inches wide. A run scores when a runner touches it after going round the other bases.",Baseball
+Sport,Point to first base.,,1,first_base,"Runners go round the bases anticlockwise, so first base is on the right as you look out from home plate.",Baseball
+Sport,Point to second base.,,1,second_base,"Second base is 127 feet 3⅜ inches from home plate, straight across the diamond.",Baseball
+Sport,Point to third base.,,1,third_base,Third base is the last stop before a runner heads for home.,Baseball
+Sport,Point to the pitcher's mound.,,1,pitchers_mound,In Major League Baseball the mound can be no more than 10 inches above home plate. It has been that way since 1969.,Baseball
+Sport,Point to a batter's box.,,1,batters_box,"The two batter's boxes are each 4 feet wide and 6 feet long, one for right-handed batters and one for left-handed batters.",Baseball
+Sport,Point to a foul line.,,1,foul_line,The foul lines themselves count as fair territory.,Baseball
+Sport,Point to a foul pole.,,1,foul_pole,"A ball that hits the foul pole on the fly is fair, so it's a home run, even though it's called the ""foul"" pole.",Baseball
+Sport,Point to a dugout.,,1,dugout,Each team's players and coaches sit in a dugout along the first-base or third-base line.,Baseball
+Sport,Point to an on-deck circle.,,1,on_deck_circle,The next batter waits and warms up in the on-deck circle.,Baseball
+Sport,Point to the outfield fence.,,1,fence,"Hit the ball over the fence in fair territory without it bouncing first, and it's a home run.",Baseball
+Sport,In the scorebook the catcher is position 2. Point to the catcher.,,1,catcher,Scorers number the positions 1 (pitcher) to 9 (right fielder).,Baseball
+Sport,Position 6 in the scorebook is the shortstop. Point to the shortstop.,,1,shortstop,"The shortstop covers the gap between second and third base. Oddly, number 6 stands between the third baseman (5) and the second baseman (4).",Baseball
+Sport,Position 3 in the scorebook. Point to that fielder.,,1,first_baseman,The first baseman is number 3. A ground ball fielded and thrown to first by the shortstop is scored 6-3.,Baseball
+Sport,Position 4 in the scorebook. Point to that fielder.,,1,second_baseman,The second baseman is number 4.,Baseball
+Sport,Position 5 in the scorebook. Point to that fielder.,,1,third_baseman,The third baseman is number 5.,Baseball
+Sport,Position 7 in the scorebook. Point to that fielder.,,1,left_fielder,The left fielder is number 7.,Baseball
+Sport,Position 8 in the scorebook. Point to that fielder.,,1,centre_fielder,The centre fielder is number 8. They usually cover the most ground of any outfielder.,Baseball
+Sport,Position 9 in the scorebook. Point to that fielder.,,1,right_fielder,"The right fielder is number 9. They often have the strongest throwing arm, because the long throw to third base starts from right field.",Baseball
+Sport,Position 1 in the scorebook is the pitcher. Point to where they stand.,,1,pitchers_mound,"The pitcher stands on the mound with one foot on the rubber, 60 feet 6 inches from the back point of home plate.",Baseball
+Sport,A 6-4-3 double play starts with this fielder. Point to them.,,1,shortstop,"6-4-3 means the shortstop fields the ball, throws to the second baseman covering second, who throws on to first base.",Baseball
+Sport,"Which base is known as ""the hot corner""? Point to it.",,1,third_base;third_baseman,"Right-handed batters often pull hard-hit balls towards third, giving the third baseman little time to react.",Baseball
+Sport,The bases are 90 feet apart. Point to the base a batter may run straight past without being tagged out.,,1,first_base,"A batter may overrun first base and turn back. At the other bases, a runner who loses touch with the bag can be tagged out.",Baseball
+Sport,Which base is stolen most often? Point to it.,,1,second_base,"Second is the base stolen most often, because the catcher has the longest throw to get there.",Baseball
+Sport,"Rickey Henderson holds the Major League record of 1,406 stolen bases. Point to the base a runner reaches with a steal of home.",,1,home_plate,"Stealing home is rare. Ty Cobb did it 54 times, more than anyone else.",Baseball
+Sport,"The strike zone is the area over this, from just below the batter's knees to about the middle of the chest. Point to it.",,1,home_plate,"A pitch through any part of the strike zone is a strike, whether or not the batter swings.",Baseball
+Sport,"Fenway Park's left-field ""Green Monster"" is an especially tall one of these. Point to one.",,1,fence,"The Green Monster is about 37 feet tall, so balls that would be home runs elsewhere often hit it and stay in play.",Baseball
+Sport,A ball that bounces in fair territory and then over this is a ground-rule double. Point to it.,,1,fence,"The batter and any runners get two bases. Despite the name, it's in the official rules, not a rule of that ground.",Baseball
+Sport,"The catcher's protective gear is nicknamed ""the tools of ignorance"". Point to the player who wears it.",,1,catcher,The nickname is ironic: catchers have to be among the smartest players on the field.,Baseball
