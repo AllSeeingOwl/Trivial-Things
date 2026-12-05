@@ -308,3 +308,18 @@ def test_body_sides():
     for name in ['skull', 'jaw', 'collarbone', 'breastbone', 'upper_arm', 'elbow', 'wrist', 'thigh', 'knee',
                  'shin', 'ankle', 'pancreas', 'small_intestine', 'large_intestine', 'thyroid']:
         assert name in p.spots
+
+
+# --- compass rose ----------------------------------------------------------------
+
+def test_compass_points_go_clockwise():
+    import math
+    from pictures import compass
+    (p,) = compass.pictures()
+    assert p.filename == 'compass_rose.svg'
+    names = ['n', 'nne', 'ne', 'ene', 'e', 'ese', 'se', 'sse', 's', 'ssw', 'sw', 'wsw', 'w', 'wnw', 'nw', 'nnw']
+    for i, name in enumerate(names):
+        cx, cy = centre(p.spots[f'dir_{name}'][0])
+        # Percent units on a square picture: bearing measured clockwise from straight up.
+        bearing = math.degrees(math.atan2(cx - 50, 50 - cy)) % 360
+        assert abs(bearing - i * 22.5) < 1, name
