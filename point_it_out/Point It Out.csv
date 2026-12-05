@@ -211,3 +211,32 @@ Shapes,Which of these shapes looks the same upside down but has no lines of symm
 Shapes,"Which of these shapes has both pairs of opposite sides parallel, but not all four sides equal?",shape_parallelogram.svg | shape_kite.svg | shape_rhombus.svg | shape_trapezium.svg,1,,"The parallelogram. The rhombus also has parallel sides, but all four are equal.",Quadrilaterals
 Shapes,Which of these shapes is named after its parallel lines?,shape_parallelogram.svg | shape_kite.svg | shape_rhombus.svg | shape_trapezium.svg,1,,Parallel + gram (Greek for a line or drawing).,Quadrilaterals
 Shapes,"Which of these shapes has both pairs of opposite angles equal, but sides that aren't all the same length?",shape_parallelogram.svg | shape_kite.svg | shape_rhombus.svg | shape_trapezium.svg,1,,Opposite angles in a parallelogram match.,Quadrilaterals
+Keyboards,Point to the key you press with Shift to type @ on a UK keyboard.,keyboard_uk.svg,1,"63.25, 52.34, 4.92, 13.74",On UK keyboards @ shares a key with the apostrophe. American keyboards put it on Shift+2.,Keyboard
+Keyboards,Point to the key that types the pound sign £ with Shift.,,1,"17.43, 23.1, 4.92, 13.74",Shift+3 gives £ on UK keyboards. American keyboards put # there instead.,Keyboard
+Keyboards,"Point to the key that types a double quote mark ("") with Shift.",,1,"12.2, 23.1, 4.92, 13.74","UK keyboards put "" on Shift+2, swapping places with @ compared with American keyboards.",Keyboard
+Keyboards,Touch typists rest their index fingers on two keys with little bumps on them. Point to either one.,,1,"26.6, 52.34, 4.92, 13.74; 42.3, 52.34, 4.92, 13.74",F and J have raised bumps so you can find your place on the keyboard without looking.,Keyboard
+Keyboards,Ctrl and which key undoes your last action?,,1,"13.51, 66.96, 4.92, 13.74","Ctrl+Z is undo in almost every program, and Ctrl+Y usually redoes it.",Keyboard
+Keyboards,Ctrl and which key copies?,,1,"23.98, 66.96, 4.92, 13.74",Ctrl+C copies. C for copy.,Keyboard
+Keyboards,Ctrl and which key pastes?,,1,"29.21, 66.96, 4.92, 13.74","Ctrl+V pastes. V sits right next to C, with X (cut) on the other side, so all three are under one hand.",Keyboard
+Keyboards,Point to the key that refreshes a web page.,,1,"35.76, 4.82, 4.92, 13.74",F5 reloads the page in most web browsers.,Keyboard
+Keyboards,Point to the key that opens Help in most programs.,,1,"12.2, 4.82, 4.92, 13.74",F1 has meant Help on PCs since the 1980s.,Keyboard
+Keyboards,Point to the only vowel on the middle row of letters.,,1,"10.89, 52.34, 4.92, 13.74",The row from A to L has just one vowel: A.,Keyboard
+Keyboards,One row of letters has no vowels at all. Point to any key on it.,,1,"13.51, 66.96, 4.92, 13.74; 18.74, 66.96, 4.92, 13.74; 23.98, 66.96, 4.92, 13.74; 29.21, 66.96, 4.92, 13.74; 34.45, 66.96, 4.92, 13.74; 39.69, 66.96, 4.92, 13.74; 44.92, 66.96, 4.92, 13.74",Z X C V B N M: not a vowel in sight (and no Y either).,Keyboard
+Keyboards,'TYPEWRITER' is famous as a long word you can type using only one row of letters. Point to the first key you'd press.,,1,"30.52, 37.72, 4.92, 13.74","Every letter of TYPEWRITER is on the top row of letters, starting with T.",Keyboard
+Keyboards,The keyboard layout is named after the first six letters on the top row. Point to the sixth.,,1,"35.76, 37.72, 4.92, 13.74","Q, W, E, R, T, Y: the sixth is Y.",Keyboard
+Keyboards,Point to the key that types a hashtag symbol on a UK keyboard.,,1,"68.48, 52.34, 4.92, 13.74",UK keyboards have their own # key next to Enter. On American keyboards it's Shift+3.,Keyboard
+Keyboards,Point to the key you press with Alt Gr to type the euro sign €.,,1,"22.67, 23.1, 4.92, 13.74","On UK keyboards Alt Gr+4 types €, on the same key as the dollar sign.",Keyboard
+Keyboards,Point to the key whose name is short for 'Alternate Graphic'.,,1,"54.08, 81.58, 6.23, 13.74","Alt Gr reaches extra characters, like € and accented letters such as é.",Keyboard
+Keyboards,Point to the key that makes every letter a capital until you press it again.,,1,"1.73, 52.34, 8.85, 13.74",Caps Lock stays on until you press it again; Shift only works while held down.,Keyboard
+Keyboards,Filling in a form online? Point to the key that jumps to the next box.,,1,"1.73, 37.72, 7.54, 13.74","Tab moves to the next box, and Shift+Tab goes back to the previous one.",Keyboard
+Keyboards,There's no Delete key on this keyboard. Point to the key that deletes the letter to the left of the cursor.,,1,"69.79, 23.1, 10.16, 13.74",Backspace rubs out the character before the cursor; Delete removes the one after it.,Keyboard
+Keyboards,Point to the key that closes a menu or gets you out of full-screen video.,,1,"1.73, 4.82, 4.92, 13.74",Esc is short for Escape.,Keyboard
+Keyboards,Point to the key with a vertical bar | on it (programmers call it a pipe).,,1,"8.27, 66.96, 4.92, 13.74","On UK keyboards the pipe shares a key with the backslash, next to the left Shift key.",Keyboard
+Keyboards,"Point to the key that types the not sign ¬, a symbol hardly anybody ever uses.",,1,"1.73, 23.1, 4.92, 13.74","Shift and the key below Esc gives ¬, a symbol from logic that survives on UK keyboards.",Keyboard
+Keyboards,"In lots of computer games you move with W, A, S and D. Point to the key that moves you backwards.",,1,"16.13, 52.34, 4.92, 13.74","W goes forward, A left, S back and D right: the keys sit in the same shape as the arrow keys.",Keyboard
+Keyboards,Point to the key that makes a question mark.,,1,"60.63, 66.96, 4.92, 13.74",The question mark is Shift and the forward slash key.,Keyboard
+Keyboards,:-) Point to the key that makes the smiley's eyes.,,1,"58.01, 52.34, 4.92, 13.74",The colon is Shift and the semicolon key.,Keyboard
+Keyboards,Point to the key that types an ampersand (&).,,1,"38.38, 23.1, 4.92, 13.74",& is Shift+7 on both UK and American keyboards.,Keyboard
+Keyboards,Point to the widest key on the keyboard.,,1,"21.36, 81.58, 32.41, 13.74","The space bar is the widest key, because both thumbs need to reach it.",Keyboard
+Keyboards,You need Shift to type a capital letter. Point to a Shift key.,,1,"1.73, 66.96, 6.23, 13.74; 65.86, 66.96, 14.08, 13.74","There's a Shift key on each side, so one hand can hold Shift while the other types the letter.",Keyboard
+Keyboards,Ctrl and which key turns text bold in most word processors?,,1,"34.45, 66.96, 4.92, 13.74","Ctrl+B for bold, Ctrl+I for italic and Ctrl+U for underline.",Keyboard

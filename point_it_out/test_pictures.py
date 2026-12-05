@@ -177,3 +177,32 @@ def test_existing_rows_untouched():
               newline='', encoding='utf-8') as f:
         original = list(csv.reader(f))
     assert [r for r in rows if r[6] not in owned] == original
+
+
+# --- keyboard --------------------------------------------------------------
+
+def keyboard_spots():
+    from pictures import keyboard
+    (picture,) = keyboard.pictures()
+    assert picture.filename == 'keyboard_uk.svg'
+    return picture.spots
+
+
+def centre(box):
+    return (box[0] + box[2] / 2, box[1] + box[3] / 2)
+
+
+def test_keyboard_uk_layout():
+    spots = keyboard_spots()
+    rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
+    for row in rows:
+        xs = [centre(spots[f'key_{k}'][0])[0] for k in row]
+        ys = {round(centre(spots[f'key_{k}'][0])[1], 1) for k in row}
+        assert xs == sorted(xs) and len(ys) == 1, row
+    # ISO: backslash between left Shift and Z, hash beside Enter, L-shaped Enter.
+    assert centre(spots['key_lshift'][0])[0] < centre(spots['key_backslash'][0])[0] < centre(spots['key_z'][0])[0]
+    assert centre(spots['key_hash'][0])[1] == centre(spots['key_a'][0])[1]
+    assert len(spots['key_enter']) == 2
+    for name in ['key_f1', 'key_f12', 'key_esc', 'key_space', 'key_altgr', 'key_up', 'key_left']:
+        assert name in spots
+    assert 'keyboard_uk.svg' in ALL_SVGS

@@ -23,7 +23,11 @@ IMAGE_DIR = os.path.join(APP_DIR, 'static', 'images')
 CSV_PATH = os.path.join(APP_DIR, 'Point It Out.csv')
 
 # (set name, questions file, function returning the set's pictures in order)
-SETS = []
+from . import keyboard  # noqa: E402
+
+SETS = [
+    ('Keyboard', 'keyboard.csv', keyboard.pictures),
+]
 
 
 def area_text(boxes):
