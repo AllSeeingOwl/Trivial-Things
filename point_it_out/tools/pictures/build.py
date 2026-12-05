@@ -23,7 +23,7 @@ IMAGE_DIR = os.path.join(APP_DIR, 'static', 'images')
 CSV_PATH = os.path.join(APP_DIR, 'Point It Out.csv')
 
 # (set name, questions file, function returning the set's pictures in order)
-from . import dinner, keyboard, keypads, pc_back, periodic_table, human_body, compass, music, cricket, football, tennis  # noqa: E402
+from . import dinner, keyboard, keypads, pc_back, periodic_table, human_body, compass, music, cricket, football, tennis, snooker  # noqa: E402
 
 SETS = [
     ('Keyboard', 'keyboard.csv', keyboard.pictures),
@@ -37,6 +37,7 @@ SETS = [
     ('Cricket', 'cricket.csv', cricket.pictures),
     ('Football', 'football.csv', football.pictures),
     ('Tennis', 'tennis.csv', tennis.pictures),
+    ('Snooker', 'snooker.csv', snooker.pictures),
 ]
 
 

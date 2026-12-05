@@ -422,3 +422,21 @@ def test_tennis_boxes():
                         ('no_mans_land', 2), ('centre_service_line', 2), ('net_post', 2)]:
         assert len(p.spots[name]) == count, name
     assert 'umpire_chair' in p.spots
+
+
+# --- snooker -------------------------------------------------------------------------
+
+def test_snooker_spots():
+    """Baulk end on the left. Seen from there, the D runs green, brown, yellow from left to right,
+    which is top to bottom in the picture."""
+    from pictures import snooker
+    (p,) = snooker.pictures()
+    assert p.filename == 'snooker_table.svg'
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    assert c['green'][1] < c['brown'][1] < c['yellow'][1]
+    assert abs(c['green'][0] - c['brown'][0]) < 0.5 and abs(c['yellow'][0] - c['brown'][0]) < 0.5
+    assert abs(c['blue'][0] - 50) < 0.5 and abs(c['blue'][1] - 50) < 0.5
+    assert c['blue'][0] < c['pink'][0] < c['reds'][0] < c['black'][0] < c['top_cushion'][0]
+    assert c['baulk_cushion'][0] < c['brown'][0] < c['blue'][0]
+    assert len(snooker.red_positions()) == 15
+    assert len(p.spots['corner_pocket']) == 4 and len(p.spots['middle_pocket']) == 2

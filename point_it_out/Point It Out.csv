@@ -507,3 +507,29 @@ Sport,The player at the bottom is serving at advantage. Point to where the serve
 Sport,Point to the deuce court of the player at the top.,,1,"25.03, 29.68, 19.79, 18.74",The deuce court is each player's right-hand side. Deuce is always served from it.,Tennis
 Sport,Point to the ad court of the player at the bottom.,,1,"25.03, 51.58, 19.79, 18.74","The ad court is each player's left-hand side, where advantage points are played.",Tennis
 Sport,Point to the posts that hold up the net.,,1,"10.85, 48.42, 4.68, 3.16; 79.2, 48.42, 4.68, 3.16",In doubles the posts stand 0.914 metres outside the doubles sidelines.,Tennis
+Sport,Point to the balls worth one point each.,snooker_table.svg,1,"73.25, 40.6, 9.37, 18.8","Each red is worth one point, and there are 15 of them.",Snooker
+Sport,Point to the ball worth two points.,,1,"23.06, 60.45, 2.67, 4.8","Yellow 2, green 3, brown 4, blue 5, pink 6, black 7.",Snooker
+Sport,Point to the ball worth three points.,,1,"23.06, 34.75, 2.67, 4.8","Yellow 2, green 3, brown 4, blue 5, pink 6, black 7.",Snooker
+Sport,Point to the ball worth four points.,,1,"23.06, 47.6, 2.67, 4.8","Yellow 2, green 3, brown 4, blue 5, pink 6, black 7.",Snooker
+Sport,Point to the ball worth five points.,,1,"48.67, 47.6, 2.67, 4.8","Yellow 2, green 3, brown 4, blue 5, pink 6, black 7.",Snooker
+Sport,Point to the ball worth six points.,,1,"70.48, 47.6, 2.67, 4.8","Yellow 2, green 3, brown 4, blue 5, pink 6, black 7.",Snooker
+Sport,Point to the ball worth seven points.,,1,"84.37, 47.6, 2.67, 4.8","The black is the most valuable ball, worth seven.",Snooker
+Sport,Point to the cue ball.,,1,"19.28, 43.2, 2.67, 4.8",The white cue ball is the only ball players strike with the cue.,Snooker
+Sport,Point to the D.,,1,"17.26, 37.15, 7.14, 25.7",The cue ball must be played from inside the D at the start of a frame and after it has been potted.,Snooker
+Sport,Point to the baulk line.,,1,"23.06, 14.08, 2.67, 20.27; 23.06, 65.65, 2.67, 20.27",The baulk line crosses the table 29 inches from the baulk cushion; the D sits on it.,Snooker
+Sport,Point to a middle pocket.,,1,"48.56, 7.48, 2.89, 5.2; 48.56, 87.32, 2.89, 5.2",A snooker table has six pockets: four in the corners and two in the middle of the long sides.,Snooker
+Sport,Point to a corner pocket.,,1,"4.93, 8.28, 2.89, 5.2; 92.18, 8.28, 2.89, 5.2; 4.93, 86.52, 2.89, 5.2; 92.18, 86.52, 2.89, 5.2",Four of the six pockets are in the corners.,Snooker
+Sport,"In a maximum 147 break, one ball is potted sixteen times. Point to it.",,1,"84.37, 47.6, 2.67, 4.8","15 reds each followed by the black makes 120, then the colours add 27 more: 147.",Snooker
+Sport,Point to the ball that sits on the exact centre of the table.,,1,"48.67, 47.6, 2.67, 4.8",The blue spot is the centre point of the table.,Snooker
+Sport,Point to the last ball potted in a frame when every ball is cleared.,,1,"84.37, 47.6, 2.67, 4.8","Once the reds are gone the colours are potted in order of value, finishing with the black.",Snooker
+Sport,"Once all the reds are gone, point to the first colour that must be potted.",,1,"23.06, 60.45, 2.67, 4.8","The colours go in order of value: yellow first, then green, brown, blue, pink and black.",Snooker
+Sport,The colours along the D are remembered as 'God Bless You'. Point to the ball for 'G'.,,1,"23.06, 34.75, 2.67, 4.8","Seen from the baulk end, the D runs green, brown, yellow from left to right.",Snooker
+Sport,"Seen from the baulk end, point to the colour on the right-hand end of the D.",,1,"23.06, 60.45, 2.67, 4.8","God Bless You: green on the left, brown in the middle, yellow on the right.",Snooker
+Sport,Point to the highest-value ball on the baulk line.,,1,"23.06, 47.6, 2.67, 4.8","Yellow, brown and green all sit on the baulk line; the brown, worth 4, is in the middle.",Snooker
+Sport,Point to the cushion at the end where every frame starts.,,1,"3.49, 16.88, 2.67, 66.23","Players break off from the D, at the baulk end of the table.",Snooker
+Sport,Point to the cushion nearest the black.,,1,"93.84, 16.88, 2.67, 66.23",The black spot is 12¾ inches (324 mm) from the top cushion.,Snooker
+Sport,Point to the ball between the blue and the reds.,,1,"70.48, 47.6, 2.67, 4.8","The pink spot is halfway between the blue and the top cushion, right in front of the reds.",Snooker
+Sport,The 1985 world final between Dennis Taylor and Steve Davis was decided on the very last ball. Point to it.,,1,"84.37, 47.6, 2.67, 4.8","Dennis Taylor potted the final black to win, watched by more than 18 million people on BBC Two.",Snooker
+Sport,Point to the pocket a player aims the blue at with the classic 'blue into the middle'.,,1,"48.56, 7.48, 2.89, 5.2; 48.56, 87.32, 2.89, 5.2","The blue sits level with the middle pockets, so potting it there is a common shot.",Snooker
+Sport,Point to the triangle of balls at the start of a frame.,,1,"73.25, 40.6, 9.37, 18.8","The 15 reds are racked in a triangle, the front red just behind the pink.",Snooker
+Sport,Point to where the cue ball goes after a foul in-off.,,1,"17.26, 37.15, 7.14, 25.7","After the cue ball goes in a pocket, the next player places it anywhere in the D.",Snooker

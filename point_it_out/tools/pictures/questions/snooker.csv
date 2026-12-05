@@ -1,0 +1,27 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Sport,Point to the balls worth one point each.,snooker_table.svg,1,reds,"Each red is worth one point, and there are 15 of them.",Snooker
+Sport,Point to the ball worth two points.,,1,yellow,"Yellow 2, green 3, brown 4, blue 5, pink 6, black 7.",Snooker
+Sport,Point to the ball worth three points.,,1,green,"Yellow 2, green 3, brown 4, blue 5, pink 6, black 7.",Snooker
+Sport,Point to the ball worth four points.,,1,brown,"Yellow 2, green 3, brown 4, blue 5, pink 6, black 7.",Snooker
+Sport,Point to the ball worth five points.,,1,blue,"Yellow 2, green 3, brown 4, blue 5, pink 6, black 7.",Snooker
+Sport,Point to the ball worth six points.,,1,pink,"Yellow 2, green 3, brown 4, blue 5, pink 6, black 7.",Snooker
+Sport,Point to the ball worth seven points.,,1,black,"The black is the most valuable ball, worth seven.",Snooker
+Sport,Point to the cue ball.,,1,cue_ball,The white cue ball is the only ball players strike with the cue.,Snooker
+Sport,Point to the D.,,1,the_d,The cue ball must be played from inside the D at the start of a frame and after it has been potted.,Snooker
+Sport,Point to the baulk line.,,1,baulk_line,The baulk line crosses the table 29 inches from the baulk cushion; the D sits on it.,Snooker
+Sport,Point to a middle pocket.,,1,middle_pocket,A snooker table has six pockets: four in the corners and two in the middle of the long sides.,Snooker
+Sport,Point to a corner pocket.,,1,corner_pocket,Four of the six pockets are in the corners.,Snooker
+Sport,"In a maximum 147 break, one ball is potted sixteen times. Point to it.",,1,black,"15 reds each followed by the black makes 120, then the colours add 27 more: 147.",Snooker
+Sport,Point to the ball that sits on the exact centre of the table.,,1,blue,The blue spot is the centre point of the table.,Snooker
+Sport,Point to the last ball potted in a frame when every ball is cleared.,,1,black,"Once the reds are gone the colours are potted in order of value, finishing with the black.",Snooker
+Sport,"Once all the reds are gone, point to the first colour that must be potted.",,1,yellow,"The colours go in order of value: yellow first, then green, brown, blue, pink and black.",Snooker
+Sport,The colours along the D are remembered as 'God Bless You'. Point to the ball for 'G'.,,1,green,"Seen from the baulk end, the D runs green, brown, yellow from left to right.",Snooker
+Sport,"Seen from the baulk end, point to the colour on the right-hand end of the D.",,1,yellow,"God Bless You: green on the left, brown in the middle, yellow on the right.",Snooker
+Sport,Point to the highest-value ball on the baulk line.,,1,brown,"Yellow, brown and green all sit on the baulk line; the brown, worth 4, is in the middle.",Snooker
+Sport,Point to the cushion at the end where every frame starts.,,1,baulk_cushion,"Players break off from the D, at the baulk end of the table.",Snooker
+Sport,Point to the cushion nearest the black.,,1,top_cushion,The black spot is 12¾ inches (324 mm) from the top cushion.,Snooker
+Sport,Point to the ball between the blue and the reds.,,1,pink,"The pink spot is halfway between the blue and the top cushion, right in front of the reds.",Snooker
+Sport,The 1985 world final between Dennis Taylor and Steve Davis was decided on the very last ball. Point to it.,,1,black,"Dennis Taylor potted the final black to win, watched by more than 18 million people on BBC Two.",Snooker
+Sport,Point to the pocket a player aims the blue at with the classic 'blue into the middle'.,,1,middle_pocket,"The blue sits level with the middle pockets, so potting it there is a common shot.",Snooker
+Sport,Point to the triangle of balls at the start of a frame.,,1,reds,"The 15 reds are racked in a triangle, the front red just behind the pink.",Snooker
+Sport,Point to where the cue ball goes after a foul in-off.,,1,the_d,"After the cue ball goes in a pocket, the next player places it anywhere in the D.",Snooker
