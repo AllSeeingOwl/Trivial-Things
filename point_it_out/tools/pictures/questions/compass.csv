@@ -26,3 +26,26 @@ Geography,Point to the direction you'd travel from London to Edinburgh.,,1,dir_n
 Geography,Point to the direction you'd travel from London to Bristol.,,1,dir_w,Bristol is almost due west of London.,Compass
 Geography,Point to the direction you'd travel from London to Paris.,,1,dir_sse; dir_se,"Paris is south-south-east of London, about 340 km away.",Compass
 Geography,Point to the direction that's 180° from west.,,1,dir_e,Half a turn from west is east.,Compass
+Geography,"Hitchcock's 1959 film North by Northwest is named after a direction that doesn't really exist. Point to the nearest real point on this compass, north-north-west.",,1,dir_nnw,Cary Grant is chased by a crop-duster plane in its most famous scene.,Compass
+Geography,Kim Kardashian and Kanye West named their first child after this direction. Point to it.,,1,dir_nw,North West was born in 2013.,Compass
+Geography,"The Pet Shop Boys took the Village People's ""Go ___"" back into the charts in 1993. Point to that direction.",,1,dir_w,The Village People's original came out in 1979.,Compass
+Geography,"Cartman, Kyle, Stan and Kenny live in ___ Park, Colorado. Point to that direction.",,1,dir_s,South Park has been running since 1997.,Compass
+Geography,"In Game of Thrones, Robb Stark and later Jon Snow are hailed as ""the King in the ___"". Point to that direction.",,1,dir_n,"""The North remembers"" became one of the show's catchphrases.",Compass
+Geography,"The boy band East 17 named themselves after the postcode of Walthamstow, where they came from. Point to that direction.",,1,dir_e,Their album Walthamstow came out in 1993.,Compass
+Geography,Leonard Bernstein's 1957 musical West ___ Story moved Romeo and Juliet to New York. Point to that direction.,,1,dir_w,The Sharks and the Jets are rival gangs.,Compass
+Geography,The Queen Vic is the pub in this BBC soap. Point to the direction in its name.,,1,dir_e,"EastEnders began in 1985, set in the fictional Albert Square, Walford.",Compass
+Geography,Rodgers and Hammerstein's 1949 musical ___ Pacific is set during the Second World War. Point to that direction.,,1,dir_s,"Its songs include ""Some Enchanted Evening"" and ""I'm Gonna Wash That Man Right Outta My Hair"".",Compass
+Geography,Philip Pullman's first His Dark Materials book is called ___ Lights in Britain. Point to that direction.,,1,dir_n,In America it was called The Golden Compass.,Compass
+Geography,Will Smith starred in the 1999 western Wild Wild ___. Point to that direction.,,1,dir_w,"Will Smith also sang the theme song, which was a number one in the US.",Compass
+Geography,The Only Way Is Essex: Essex was the kingdom of the ___ Saxons. Point to that direction.,,1,dir_e,Sussex was the South Saxons and Middlesex the Middle Saxons.,Compass
+Geography,Jake Gyllenhaal plays a boxer in ___paw (2015). Point to that direction.,,1,dir_s,A southpaw is a left-handed boxer.,Compass
+Geography,"""Do you feel lucky, punk?"" Point to the direction that starts this actor's surname.",,1,dir_e,Clint Eastwood plays Dirty Harry.,Compass
+Geography,Ronan Keating and Shane Filan's band shares its name with this direction. Point to it.,,1,dir_w,Westlife had 14 UK number ones.,Compass
+Geography,MTV's Geordie Shore is set in this corner of England. Point to it.,,1,dir_ne,The show is set in Newcastle upon Tyne.,Compass
+Geography,Doc Martin is set in a Cornish fishing village. Point to the corner of England it's in.,,1,dir_sw,The real village is Port Isaac.,Compass
+Geography,Viggo Mortensen joins the Russian mob in London in ___ Promises (2007). Point to that direction.,,1,dir_e,The film is famous for its fight in a Turkish bath.,Compass
+Geography,Melvyn Bragg presented ITV's arts programme The ___ Bank Show. Point to that direction.,,1,dir_s,The show is named after London's South Bank arts centre.,Compass
+Geography,"Melanie C's 1999 hit is ""___ Star"". Point to that direction.",,1,dir_n,"The North Star, Polaris, sits almost exactly above the North Pole.",Compass
+Geography,Martin Sheen plays the US President in The ___ Wing. Point to that direction.,,1,dir_w,The West Wing is where the President's office is in the White House.,Compass
+Geography,Coronation Street is set in this corner of England. Point to it.,,1,dir_nw,The fictional town of Weatherfield is in Greater Manchester.,Compass
+Geography,James Dean starred in ___ of Eden (1955). Point to that direction.,,1,dir_e,It was the only one of his three big films released while he was alive.,Compass

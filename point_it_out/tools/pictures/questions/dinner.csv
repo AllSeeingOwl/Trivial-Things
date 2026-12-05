@@ -25,3 +25,27 @@ Etiquette,Point to the glass for red wine.,,1,red_wine_glass,"Red wine glasses h
 Etiquette,A guest orders a Merlot. Point to the glass it goes in.,,1,red_wine_glass,"Merlot is a red wine, so it goes in the glass with the big, round bowl.",Dinner Table
 Etiquette,Point to the glass for white wine.,,1,white_wine_glass,"White wine glasses have a smaller bowl, so the wine stays cool.",Dinner Table
 Etiquette,A guest orders a Sauvignon Blanc. Point to the glass it goes in.,,1,white_wine_glass,"Sauvignon Blanc is a white wine, so it goes in the glass with the smaller bowl.",Dinner Table
+Etiquette,"In Pretty Woman, Vivian panics over which fork to use at a posh dinner. Point to the dinner fork.",,1,dinner_fork,The hotel manager gives Vivian a crash course in table manners before the dinner.,Dinner Table
+Etiquette,"In Titanic, Molly Brown tells Jack to ""start from the outside and work your way in"". Point to the first piece of cutlery he'd pick up.",,1,soup_spoon,"Soup comes first, so its spoon sits on the far outside.",Dinner Table
+Etiquette,"Patsy and Edina in Absolutely Fabulous are rarely without a glass of ""Bolly"". Point to the glass it goes in.",,1,champagne_glass,"""Bolly"" is Bollinger champagne. ""Sweetie, darling!""",Dinner Table
+Etiquette,"Hannibal Lecter ate a census taker's liver ""with some fava beans and a nice Chianti"". Point to the glass for the Chianti.",,1,red_wine_glass,Chianti is a red wine from Tuscany. The line comes from The Silence of the Lambs (1991).,Dinner Table
+Etiquette,"In The Little Mermaid, Ariel combs her hair with a ""dinglehopper"". Point to one.",,1,dinner_fork;fish_fork;dessert_fork,Scuttle the seagull tells her it's a dinglehopper. It's really a fork.,Dinner Table
+Etiquette,"""There is no spoon,"" a boy tells Neo in The Matrix. There are two here, though. Point to one.",,1,soup_spoon;dessert_spoon,"The boy bends the spoon with his mind, which is meant to show Neo that the Matrix isn't real.",Dinner Table
+Etiquette,Uri Geller became famous in the 1970s for bending these on TV. Point to one.,,1,soup_spoon;dessert_spoon,Geller said he did it with his mind. Magicians showed it could be done with a trick.,Dinner Table
+Etiquette,"In Downton Abbey, Mr Carson measures the place settings with a ruler. Point to the piece everything else is laid around.",,1,dinner_plate,Real butlers do it too: every place at a formal table is laid out the same way.,Dinner Table
+Etiquette,"Bobby Darin had a 1959 hit with ""Mack the ___"". Point to one on the table.",,1,dinner_knife;fish_knife;butter_knife,"The song comes from The Threepenny Opera, a 1928 German musical.",Dinner Table
+Etiquette,Toy Story 4's Forky is made from a spork. Point to the thing that gives him half his name.,,1,dinner_fork;fish_fork;dessert_fork,"A spork is half spoon, half fork. Forky insists he's rubbish.",Dinner Table
+Etiquette,"""Just a spoonful of sugar helps the medicine go down,"" sings Mary Poppins. Point to a spoon.",,1,soup_spoon;dessert_spoon,The Sherman Brothers wrote the songs for the 1964 Disney film.,Dinner Table
+Etiquette,"""No soup for you!"" shouts the Soup Nazi in Seinfeld. Point to what you'd need if you got some.",,1,soup_spoon,The episode aired in 1995 and was based on a real New York soup seller.,Dinner Table
+Etiquette,"UB40 sang ""Red Red ___"" in 1983. Point to the glass for it.",,1,red_wine_glass,It was a Neil Diamond song before UB40 took it to number one.,Dinner Table
+Etiquette,"BTS had a 2021 hit called ""___"". Point to the knife for it.",,1,butter_knife,The butter knife sits on the side plate.,Dinner Table
+Etiquette,Rian Johnson's 2022 Knives Out mystery is Glass ___. Point to a glass on the table.,,1,water_glass;red_wine_glass;white_wine_glass;champagne_glass,Daniel Craig returns as the detective Benoit Blanc.,Dinner Table
+Etiquette,"Tim Minchin's Christmas song is ""White Wine in the Sun"". Point to the glass for it.",,1,white_wine_glass,"The white wine glass is smaller than the red, which keeps the wine cool.",Dinner Table
+Etiquette,"Oasis sang about a ""___ Supernova"" in 1995. Point to the glass for it.",,1,champagne_glass,The song closes the album (What's the Story) Morning Glory?,Dinner Table
+Etiquette,John Cleese and Jamie Lee Curtis star in A ___ Called Wanda (1988). Point to the cutlery for that course.,,1,fish_knife;fish_fork,Kevin Kline won an Oscar for playing Otto.,Dinner Table
+Etiquette,Victoria Wood's sitcom about a works canteen was dinner___. Point to the plate with that word.,,1,dinner_plate,The show ran from 1998 to 2000.,Dinner Table
+Etiquette,Lady and the Tramp share a famous kiss over spaghetti on one of these. Point to it.,,1,dinner_plate,The 1955 Disney film's spaghetti scene has been copied many times since.,Dinner Table
+Etiquette,"In Sideways (2004), Miles loves Pinot Noir and can't stand Merlot. Point to the glass for both.",,1,red_wine_glass,Red wine glasses have wide bowls to let the wine breathe.,Dinner Table
+Etiquette,"Simon & Garfunkel's 1970 hit is ""Bridge over Troubled ___"". Point to the glass for it.",,1,water_glass,The water glass is usually the biggest glass at the place setting.,Dinner Table
+Etiquette,Daniel Craig investigates a family murder in ___ Out (2019). Point to one on the table.,,1,dinner_knife;fish_knife;butter_knife,Knives Out was written and directed by Rian Johnson.,Dinner Table
+Etiquette,"Taylor Swift sang about ""___ Problems"" in 2020. Point to the glass for it.",,1,champagne_glass,The song is on her album evermore.,Dinner Table

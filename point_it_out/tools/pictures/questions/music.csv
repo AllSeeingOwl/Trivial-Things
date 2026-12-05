@@ -26,3 +26,26 @@ Music,Point to the time signature.,,2,time_signature,4/4 means four crotchet bea
 Music,Point to the key signature.,,2,key_signature,"One sharp, on F, means the music is in G major (or E minor).",Music
 Music,Point to a bar line.,,2,barline,"Bar lines divide music into bars, which Americans call measures.",Music
 Music,Point to the sign that shows the music has finished.,,2,final_barline,A thin line followed by a thick one marks the end of a piece.,Music
+Music,"In The Sound of Music, ""Do-Re-Mi"" starts on ""do"". In the key of C, that's this note. Point to middle C.",,1,middle_c,Maria teaches the von Trapp children to sing with the song.,Music
+Music,"The Jaws theme is just two notes, E and F, going back and forth. Point to the treble space for F.",,1,treble_space_f,John Williams's two notes get faster and faster as the shark gets closer.,Music
+Music,"Beethoven's Fifth Symphony starts ""da-da-da-DUM"". Its first three notes are this kind. Point to them.",,2,quavers,"The fourth note is longer and held, which makes the famous ""DUM"".",Music
+Music,"John Cage's 4′33″ is four and a half minutes of the performer playing nothing. Point to a symbol that means ""play nothing here"".",,2,crotchet_rest;minim_rest,"The ""music"" is whatever sounds the audience hears in the hall.",Music
+Music,"Meghan Trainor's 2014 hit is ""All About That ___"". Point to the clef with that name.",,1,bass_clef,"The bass clef is also called the F clef, because its two dots sit either side of the line for F.",Music
+Music,"Dave Brubeck's ""Take Five"" has five beats in a bar. Point to the symbol that tells you how many beats there are.",,2,time_signature,"Most pop music is in 4/4. ""Take Five"" is in 5/4.",Music
+Music,"A waltz like ""The Blue Danube"" has three beats in a bar. Point to the note that fills a whole bar of three by itself.",,2,dotted_minim,A dotted minim is worth three crotchets.,Music
+Music,"Europe's 1986 hit ""The Final Countdown"" has a name that fits this symbol. Point to it.",,2,final_barline,"The final barline, a thin line then a thick one, marks the end of a piece.",Music
+Music,"In Cheers, ""everybody knows your name"" in this. Point to the line in the music with that name.",,2,barline,A barline divides music into bars. Cheers is set in a Boston bar.,Music
+Music,Despicable Me's little yellow helpers sound a bit like this note. Point to it.,,2,minim,"A minim lasts two crotchet beats. The Minions are named after a different word: ""minion"" means a servant.",Music
+Music,Walkers crisps that melt in your mouth share their name with these notes. Point to them.,,2,quavers,A quaver lasts half a crotchet beat.,Music
+Music,"Cyndi Lauper's 1984 ballad is ""___ After ___"". Point to the symbol with that word in its name.",,2,time_signature,The time signature tells you how many beats there are in each bar.,Music
+Music,Fugees member ___ Jean shares his name with this symbol. Point to one.,,1,treble_clef;bass_clef,The clef at the start of a stave tells you which notes the lines and spaces stand for.,Music
+Music,"The band behind ""Take On Me"" shares its name with this note and a laugh. Point to the treble space for that note.",,1,treble_space_a,A-ha are from Norway.,Music
+Music,Bruce Springsteen's backing band is the ___ Street Band. Point to a treble line or space for that note.,,1,treble_line_e;treble_space_e,The E Street Band are named after a street in New Jersey.,Music
+Music,Saxophonist Kenny ___ shares his name with this note. Point to a G.,,1,treble_line_g;bass_line_g;bass_space_g,"Kenny G's ""Songbird"" made him one of the bestselling instrumentalists ever.",Music
+Music,Tom Holland and Dominic Sandbrook's history podcast is The ___ Is History. Point to the symbol with that name.,,2,crotchet_rest;minim_rest,A rest tells the player to be silent for a set number of beats.,Music
+Music,EastEnders' chain-smoking Dot Cotton shares a word with this note. Point to it.,,2,dotted_minim,A dot after a note makes it half as long again.,Music
+Music,"The rapper behind ""She Said"" calls himself Plan ___. Point to a line for that note.",,1,treble_line_b;bass_line_b,Plan B's real name is Ben Drew.,Music
+Music,"""I love it when a plan comes together,"" says Hannibal in The ___-Team. Point to a space or line for that note.",,1,treble_space_a;bass_line_a;bass_space_a,The A-Team ran from 1983 to 1987.,Music
+Music,"In 1999 Manchester United won the ""___"": the league, the FA Cup and the Champions League. Point to the clef with that name.",,1,treble_clef,"The treble clef is also called the G clef, because it curls round the line for G.",Music
+Music,"Beethoven's ""Für Elise"" begins on E. Point to a treble line or space for that note.",,1,treble_line_e;treble_space_e,"It starts E, D sharp, E, D sharp, E, B, D, C, A.",Music
+Music,"Deep Purple's ""Smoke on the Water"" riff starts on G. Point to a G.",,1,treble_line_g;bass_line_g;bass_space_g,The riff is one of the first many guitarists learn.,Music

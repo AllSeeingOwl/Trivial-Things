@@ -27,3 +27,25 @@ Keypads,Point to the calculator key that is twice as tall as the others.,,2,key_
 Keypads,Point to where the calculator shows its answer.,,2,display,"The display shows each number as you type it, and then the answer.",Keypads
 Keypads,"On the calculator, point to the key you'd use to type 2.5.",,2,key_point,The decimal point separates whole numbers from fractions.,Keypads
 Keypads,"On the calculator, point to the key you'd use to take one number away from another.",,2,key_minus,"The minus sign, for subtraction.",Keypads
+Keypads,Tommy Tutone's 1981 hit gave Jenny's phone number as 867-5309. Point to the first digit on the phone keypad.,,1,key_8,Thousands of people with that number in the US were plagued with calls asking for Jenny.,Keypads
+Keypads,Hitchcock's 1954 thriller is called Dial M for Murder. Point to the phone key you'd press for M.,,1,key_6,"The 6 key carries the letters M, N and O.",Keypads
+Keypads,Blondie's 1980 number one tells you to do this. Point to the key you'd press.,,1,call_key,"""Call Me"" was written for the film American Gigolo.",Keypads
+Keypads,"Type 0.7734 into a calculator and turn it upside down: it says hELLO. Point to the key that becomes the ""h"".",,2,key_4,"Upside down, 4 looks like h, 3 like E, 7 like L and 0 like O.",Keypads
+Keypads,"In Orwell's Nineteen Eighty-Four, the Party makes Winston believe two plus two makes this. Point to it on the calculator.",,2,key_5,Room 101 and Big Brother also come from the same book.,Keypads
+Keypads,"In The Hitchhiker's Guide to the Galaxy, the answer to life, the universe and everything is 42. Point to its first digit on the phone.",,1,key_4,A supercomputer called Deep Thought takes seven and a half million years to work it out.,Keypads
+Keypads,Jim Carrey's 2007 thriller is called The Number 23. Point to its first digit on the phone.,,1,key_2,The film is about a man who becomes obsessed with the number 23.,Keypads
+Keypads,Prince's 1982 party anthem is named after a year. Point to the calculator key you'd press three times to type it.,,2,key_9,"""1999"" told everyone to party like it was that year.",Keypads
+Keypads,"David Bowie's last album, released two days before he died in 2016, was named after a black version of this symbol. Point to it on the phone.",,1,key_star,The album is called Blackstar and its title is written as ★.,Keypads
+Keypads,"James Bond's code number is 007. Point to the digit he has two of, on the phone.",,1,key_0,"The ""00"" means a licence to kill.",Keypads
+Keypads,Avengers: ___game (2019) brought the Marvel story to a close. Point to the phone key that starts the title.,,1,end_key,"Endgame became the highest-grossing film ever for a while, until Avatar took the title back.",Keypads
+Keypads,Ed Sheeran's 2017 album is named after this maths symbol. Point to it on the calculator.,,2,key_divide,"His albums include + (plus), × (multiply), ÷ (divide), = (equals) and − (subtract).",Keypads
+Keypads,Twitter users started marking topics with this symbol in 2007. Point to it on the phone.,,1,key_hash,Chris Messina suggested it. Now everyone calls it a hashtag.,Keypads
+Keypads,Harrison Ford's 1994 Jack Ryan film was ___ and Present Danger. Point to the calculator key with that word.,,2,key_clear,The Clear key wipes whatever is on the display.,Keypads
+Keypads,"Bob Dylan sang ""The ___ They Are a-Changin'"" in 1964. Point to the calculator key with that word.",,2,key_times,"The times key, ×, multiplies.",Keypads
+Keypads,"""I see dead people,"" whispers the boy in The ___ Sense (1999). Point to the phone key with that number.",,1,key_6,Bruce Willis plays the psychologist who tries to help him.,Keypads
+Keypads,"Tom Selleck, Steve Guttenberg and Ted Danson starred in ___ Men and a Baby (1987). Point to that number on the phone.",,1,key_3,It was the biggest film of 1987 in the US.,Keypads
+Keypads,Seven Brides for ___ Brothers (1954). Point to that number on the phone.,,1,key_7,The film is famous for its barn-raising dance.,Keypads
+Keypads,"Julian, Dick, Anne, George and Timmy the dog are Enid Blyton's Famous ___. Point to that number on the phone.",,1,key_5,The first Famous Five book came out in 1942.,Keypads
+Keypads,Jack Nicholson won an Oscar for ___ Flew Over the Cuckoo's Nest. Point to that number on the phone.,,1,key_1,The 1975 film won all five main Oscars.,Keypads
+Keypads,Ed Sheeran's 2021 album is named after this symbol. Point to it on the calculator.,,2,key_equals,The equals key shows the answer.,Keypads
+Keypads,"Reed Richards, Sue Storm, Johnny Storm and Ben Grimm are the Fantastic ___. Point to that number on the phone.",,1,key_4,Marvel's first family appeared in 1961.,Keypads

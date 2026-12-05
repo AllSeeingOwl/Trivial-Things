@@ -28,3 +28,24 @@ Keyboards,Point to the key that types an ampersand (&).,,1,key_7,& is Shift+7 on
 Keyboards,Point to the widest key on the keyboard.,,1,key_space,"The space bar is the widest key, because both thumbs need to reach it.",Keyboard
 Keyboards,You need Shift to type a capital letter. Point to a Shift key.,,1,key_lshift; key_rshift,"There's a Shift key on each side, so one hand can hold Shift while the other types the letter.",Keyboard
 Keyboards,Ctrl and which key turns text bold in most word processors?,,1,key_b,"Ctrl+B for bold, Ctrl+I for italic and Ctrl+U for underline.",Keyboard
+Keyboards,"""Press F to pay respects"" became a meme after a funeral scene in a 2014 Call of Duty game. Point to the key.",,1,key_f,"In Call of Duty: Advanced Warfare the game asks you to press a key to pay respects at a funeral, and the internet never let it go.",Keyboard
+Keyboards,The famous Konami Code cheat begins by pressing this arrow twice. Point to it.,,1,key_up,"Up, up, down, down, left, right, left, right, B, A. It first gave players extra lives in Gradius and Contra.",Keyboard
+Keyboards,"PC gamers move with W, A, S and D. Point to the key that walks you backwards.",,1,key_s,"W is forwards, S is backwards, and A and D step left and right.",Keyboard
+Keyboards,James Bond's gadget-maker is known only by this letter. Point to it.,,1,key_q,"Q runs Q Branch, where Bond collects his exploding pens and trick cars.",Keyboard
+Keyboards,James Bond's boss is known only by this letter. Point to it.,,1,key_m,"M has been played by Bernard Lee, Robert Brown, Judi Dench and Ralph Fiennes.",Keyboard
+Keyboards,Snake Plissken's 1981 film begins with the word on this key. Point to it.,,1,key_esc,Kurt Russell plays Snake in John Carpenter's Escape from New York.,Keyboard
+Keyboards,"The tagline of Alien (1979) is ""In ___, no one can hear you scream"". Point to the key with that word.",,1,key_space,The Space bar is the widest key on the keyboard.,Keyboard
+Keyboards,Bruce Lee's 1973 film: ___ the Dragon. Point to the key.,,1,key_enter,Enter the Dragon came out just after Bruce Lee died in July 1973.,Keyboard
+Keyboards,Janet Jackson's 1986 album took charge with this word as its title. Point to a key with that name.,,1,key_lctrl;key_rctrl,"Janet's album Control was her breakthrough, made after she took charge of her own career.",Keyboard
+Keyboards,"The band alt-J is named after the keys you press on a Mac to type a triangle, Δ. Point to the first key.",,1,key_lalt,"Δ is the Greek letter delta, used in maths to mean ""change"".",Keyboard
+Keyboards,"""The truth is out there,"" say Mulder and Scully in The ___-Files. Point to that letter.",,1,key_x,The X-Files first aired in 1993.,Keyboard
+Keyboards,Shawn Carter raps under the name Jay-___. Point to that letter.,,1,key_z,Jay-Z married Beyoncé in 2008.,Keyboard
+Keyboards,"The singer of ""So What"" spells her name with an exclamation mark in place of the ""i"". Point to the letter it starts with.",,1,key_p,P!nk was born Alecia Moore.,Keyboard
+Keyboards,Bono's band is a letter and a number. Point to the letter.,,1,key_u,U2 formed in Dublin in 1976.,Keyboard
+Keyboards,"Spielberg's 1982 alien wants to ""phone home"". Point to the first letter of his name.",,1,key_e,"E.T. stands for ""the Extra-Terrestrial"".",Keyboard
+Keyboards,Harry Styles's boy band was ___ Direction. Point to the key with that number.,,1,key_1,One Direction were put together on The X Factor in 2010.,Keyboard
+Keyboards,Natalie Portman shaves her head in ___ for Vendetta (2005). Point to that letter.,,1,key_v,The film made the Guy Fawkes mask a worldwide symbol of protest.,Keyboard
+Keyboards,Tommy Lee Jones is Agent ___ in Men in Black. Point to that letter.,,1,key_k,"Will Smith is Agent J, the letter next to it.",Keyboard
+Keyboards,The Village People spell out their 1978 hit with their arms. Point to the first letter.,,1,key_y,"""YMCA"" stands for the Young Men's Christian Association.",Keyboard
+Keyboards,Aliens are stranded in Johannesburg in District ___ (2009). Point to that number.,,1,key_9,Peter Jackson produced the film.,Keyboard
+Keyboards,Kathryn Bigelow's 2012 film about the hunt for Bin Laden is ___ Dark Thirty. Point to the key for that number.,,1,key_0,"""Zero dark thirty"" is military slang for half past midnight.",Keyboard

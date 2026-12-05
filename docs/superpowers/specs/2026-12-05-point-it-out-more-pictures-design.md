@@ -152,3 +152,10 @@ pointing; the golf hole is invented, not a real course.
 | Basketball | `basketball_court.svg` | A FIBA court to scale: baskets, keys, free-throw lines and circles, three-point arcs and corners, no-charge semicircles, centre circle, halfway line, baselines and sidelines. |
 | Baseball | `baseball_diamond.svg` | A diamond from above: home plate, the three bases, pitcher's mound, batter's boxes, foul lines and poles, dugouts, the fence, and all nine fielders as dots (so their scorer's numbers can be asked). British spelling (centre field). |
 | Chess | `chessboard.svg` | The starting position with a-h and 1-8 labels; pieces drawn as simple shapes, not font characters. Every square is a spot (`sq_e4`), so pieces are pointed at by their square. |
+
+## Pop-culture questions (design update)
+
+Each drawn picture also gets 4-8 questions that sound out of place until you spot the film, TV,
+music or game reference (for example, Breaking Bad's Br and Ba on the periodic table, or the Konami
+Code on the keyboard). They are mixed into the picture's existing set under its usual category, so
+the twist isn't given away. A set may now hold up to 50 questions.

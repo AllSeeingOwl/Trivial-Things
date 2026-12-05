@@ -24,3 +24,17 @@ Sport,You need 36 to win. Point to the double you'd aim for.,,1,double_18,36 is 
 Sport,You need 16 to win. Point to the double you'd aim for.,,1,double_8,16 is double 8.,Darts
 Sport,You need 6 to win. Point to the double you'd aim for.,,1,double_3,6 is double 3.,Darts
 Sport,"The highest checkout is 170: treble 20, treble 20, then where?",,1,bull,"60 + 60 + 50 = 170, finishing on the bullseye, which counts as a double.",Darts
+Sport,"In the TV darts quiz Bullseye, the mascot Bully is named after this. Point to it.",,1,bull,"Host Jim Bowen's catchphrases included ""Super, smashing, great!""",Darts
+Sport,"""One hundred and eighty!"" To score it, all three darts go in here. Point to it.",,1,treble_20,"The treble 20 is worth 60, so three darts in it make 180, the most you can score with three.",Darts
+Sport,"In Ted Lasso, Ted wins a pub darts match by hitting two treble 20s and then this. Point to it.",,1,bull,"""Be curious, not judgmental,"" Ted tells Rupert first. 60 + 60 + 50 = 170, the highest finish in darts.",Darts
+Sport,"Phil Taylor won this many world titles, more than anyone. Point to that number.",,1,number_16,"""The Power"" walked on to the Snap! song of the same name.",Darts
+Sport,Luke Littler became world darts champion in 2025 at this age. Point to it.,,1,number_17,A year earlier he had reached the final at 16.,Darts
+Sport,"The classic nine-dart finish is six treble 20s, then treble 20, treble 19 and this double. Point to it.",,1,double_12,Nine darts is the fewest possible for a 501 leg. It's darts' equivalent of a 147.,Darts
+Sport,"Before a match, players often ""bull up"": one dart each, nearest to this throws first. Point to it.",,1,bull,The bull is worth 50 and the outer bull 25.,Darts
+Sport,"When the treble 20 is blocked by darts already in it, players often switch to this treble instead. Point to it.",,1,treble_19,"Three treble 19s make 171, the next best score after 180.",Darts
+Sport,The pub game called Cricket uses only the numbers 15 to 20 and the bull. Point to the lowest number in play.,,1,number_15,"Each player tries to ""close"" a number by hitting it three times, then score on it while it's still open to them.",Darts
+Sport,"In the simplest form of the pub game Round the Clock, you hit 1 to 20 in order. Point to where you finish.",,1,number_20,Some versions end with a dart at the bull.,Darts
+Sport,"Darts players love finishing on double 16, because a single 16 leaves double 8, then 4, then 2. Point to double 16.",,1,double_16,"Missing into the single leaves another even double, so the finish can keep going.",Darts
+Sport,"The classic ""ton"" finish is treble 20 then this double. Point to it.",,1,double_20,Treble 20 (60) plus double 20 (40) makes 100.,Darts
+Sport,"A ""Shanghai"" is a single, double and treble of the same number in one visit. Point to the number for a Shanghai of 120.",,1,number_20,The game Shanghai goes round the numbers in order. A Shanghai wins the game outright.,Darts
+Sport,"In Bullseye's final, contestants had six darts to score 101 or more to win the star prize. Point to where you'd aim.",,1,treble_20,"Contestants who lost got to see the prize anyway: ""Let's have a look at what you could have won.""",Darts
