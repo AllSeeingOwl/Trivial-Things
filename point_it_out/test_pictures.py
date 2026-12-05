@@ -475,3 +475,99 @@ def test_golf_layout():
     assert c['green'][1] < c['fairway_bunker'][1] < c['tee'][1]
     for name in ['fairway', 'rough', 'water', 'trees', 'out_of_bounds']:
         assert name in p.spots
+
+
+# --- rugby ------------------------------------------------------------------------------
+
+def test_rugby_scale():
+    """Union pitch, try lines 100 m apart: 22s at 22 m, dashed 10 m lines at 40 m, halfway at 50 m."""
+    from pictures import rugby
+    (p,) = rugby.pictures()
+    assert p.filename == 'rugby_pitch.svg'
+    width = 2 * rugby.MARGIN + (rugby.FIELD + 2 * rugby.IN_GOAL) * rugby.SCALE
+
+    def xs(name):
+        return sorted(round(centre(b)[0], 1) for b in p.spots[name])
+
+    def at(metres):
+        return round((rugby.MARGIN + (rugby.IN_GOAL + metres) * rugby.SCALE) / width * 100, 1)
+
+    assert set(xs('try_line')) == {at(0), at(100)}
+    assert xs('twenty_two') == [at(22), at(78)]
+    assert xs('ten_metre_line') == [at(40), at(60)]
+    assert set(xs('halfway_line')) == {at(50)}
+    assert xs('five_metre_line') == [at(5), at(95)]
+    assert set(xs('goal_posts')) == {at(0), at(100)}
+    assert xs('in_goal')[0] < at(0) and xs('in_goal')[1] > at(100)
+
+
+# --- basketball -------------------------------------------------------------------------
+
+def test_basketball_scale():
+    """FIBA court: free-throw line 5.8 m from the baseline, three-point arc 6.75 m from the basket."""
+    from pictures import basketball as b
+    (p,) = b.pictures()
+    assert p.filename == 'basketball_court.svg'
+    width = 2 * b.MARGIN + b.LENGTH * b.SCALE
+
+    def at(metres):
+        return round((b.MARGIN + metres * b.SCALE) / width * 100, 1)
+
+    def xs(name):
+        return sorted(round(centre(box)[0], 1) for box in p.spots[name])
+
+    assert xs('free_throw_line') == [at(5.8), at(b.LENGTH - 5.8)]
+    tops = [box for box in p.spots['three_point_line'] if abs(centre(box)[1] - 50) < 0.5]
+    assert sorted(round(centre(box)[0], 1) for box in tops) == [at(b.BASKET + 6.75), at(b.LENGTH - b.BASKET - 6.75)]
+    assert xs('basket') == [at(b.BASKET), at(b.LENGTH - b.BASKET)]
+    assert set(xs('halfway_line')) == {at(b.LENGTH / 2)}
+    assert len(p.spots['three_point_line']) == 10 and len(p.spots['elbow']) == 4
+
+
+# --- baseball ---------------------------------------------------------------------------
+
+def test_baseball_diamond():
+    """Seen from behind home plate: first base on the right, third on the left, second at the top.
+    The mound is between home and second, and fielders stand off their bases."""
+    from pictures import baseball
+    (p,) = baseball.pictures()
+    assert p.filename == 'baseball_diamond.svg'
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    home, first, second, third = c['home_plate'], c['first_base'], c['second_base'], c['third_base']
+    assert third[0] < home[0] < first[0]
+    assert abs(first[1] - third[1]) < 0.5 and abs(second[0] - home[0]) < 0.5
+    assert second[1] < first[1] < home[1]
+    mound = c['pitchers_mound']
+    assert abs(mound[0] - home[0]) < 0.5 and second[1] < mound[1] < home[1]
+    assert baseball.SCORER == {1: 'pitchers_mound', 2: 'catcher', 3: 'first_baseman', 4: 'second_baseman',
+                               5: 'third_baseman', 6: 'shortstop', 7: 'left_fielder', 8: 'centre_fielder',
+                               9: 'right_fielder'}
+    bases = [p.spots[n][0] for n in ('home_plate', 'first_base', 'second_base', 'third_base')]
+    for number in range(2, 10):
+        x, y = c[baseball.SCORER[number]]
+        for left, top, w, h in bases:
+            assert not (left <= x <= left + w and top <= y <= top + h), baseball.SCORER[number]
+    assert c['third_baseman'][0] < c['shortstop'][0] < second[0] < c['second_baseman'][0] < c['first_baseman'][0]
+    assert c['left_fielder'][0] < c['centre_fielder'][0] < c['right_fielder'][0]
+    assert c['catcher'][1] > home[1]
+
+
+# --- chess ------------------------------------------------------------------------------
+
+def test_chessboard_start():
+    """White at the bottom: a1 bottom-left and dark, h1 light ("light on the right"),
+    queens on their own colour, kings on the e-file."""
+    from pictures import chess
+    (p,) = chess.pictures()
+    assert p.filename == 'chessboard.svg'
+    assert len(p.spots) == 64
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    assert c['sq_a1'][0] < c['sq_h1'][0] and c['sq_a8'][1] < c['sq_a1'][1]
+    assert c['sq_a1'][0] < 15 and c['sq_a1'][1] > 85
+    assert chess.is_dark('a1') and not chess.is_dark('h1') and chess.is_dark('h8')
+    assert chess.START['d1'] == 'Q' and not chess.is_dark('d1')
+    assert chess.START['d8'] == 'q' and chess.is_dark('d8')
+    assert chess.START['e1'] == 'K' and chess.START['e8'] == 'k'
+    assert ''.join(chess.START[f + '1'] for f in 'abcdefgh') == 'RNBQKBNR'
+    assert all(chess.START[f + '2'] == 'P' and chess.START[f + '7'] == 'p' for f in 'abcdefgh')
+    assert len(chess.START) == 32

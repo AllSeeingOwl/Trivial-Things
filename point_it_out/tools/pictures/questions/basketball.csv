@@ -1,0 +1,28 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Sport,Point to a basket.,basketball_court.svg,1,basket,The ring is 3.05 metres (10 feet) above the floor. It hangs from a backboard 1.2 metres in from the baseline.,Basketball
+Sport,"Point to a key, also called ""the paint"".",,1,key,The key is the painted rectangle under each basket. FIBA changed it from a trapezium to a rectangle in 2010.,Basketball
+Sport,Point to a free-throw line.,,1,free_throw_line,The free-throw line is 5.8 metres from the baseline.,Basketball
+Sport,Point to the three-point line.,,1,three_point_line,On a FIBA court the arc is 6.75 metres from the centre of the basket.,Basketball
+Sport,Point to the centre circle.,,1,centre_circle,The centre circle has a radius of 1.8 metres.,Basketball
+Sport,Point to the halfway line.,,1,halfway_line,The halfway line divides each team's backcourt from its frontcourt.,Basketball
+Sport,"Point to a baseline, also called the end line.",,1,baseline,"The baselines run along the ends of the court, behind the baskets.",Basketball
+Sport,Point to a sideline.,,1,sideline,A FIBA court is 28 metres long and 15 metres wide between its boundary lines.,Basketball
+Sport,Point to a no-charge semicircle.,,1,no_charge_semicircle,"A defender standing inside this arc, 1.25 metres from the basket, can't draw a charging foul from a driving attacker.",Basketball
+Sport,Point to an elbow.,,1,elbow,"The ""elbows"" are the corners where the free-throw line meets the sides of the key, a favourite spot for mid-range jump shots.",Basketball
+Sport,Point to a free-throw circle.,,1,free_throw_circle,The half inside the key is dashed and the half outside is solid. It has the same 1.8-metre radius as the centre circle.,Basketball
+Sport,Every game begins with a jump ball here. Point to it.,,1,centre_circle,"After the opening jump, FIBA uses an arrow to alternate possession instead of more jump balls.",Basketball
+Sport,A shot from beyond this line scores three points. Point to it.,,1,three_point_line,Shots from inside it are worth two points. A free throw is worth one.,Basketball
+Sport,Where is the shortest three-pointer on the court? Point to it.,,1,three_point_line,"In the corners the line is straight and only 6.6 metres from the basket, closer than the 6.75-metre arc.",Basketball
+Sport,A free throw is worth one point. Point to the line it is taken from.,,1,free_throw_line,The shooter must not touch the line or step into the key until the ball touches the ring.,Basketball
+Sport,An attacker may not stay in here for more than three seconds while their team has the ball. Point to it.,,1,key,This is the three-second rule. It stops tall players from just waiting under the basket.,Basketball
+Sport,Players lining up for a free-throw rebound stand along the sides of this. Point to it.,,1,key,The players line up in marked places down each side of the key and may move in once the ball leaves the shooter's hands.,Basketball
+Sport,"After a basket is scored, the other team throws the ball back in from behind this line. Point to it.",,1,baseline,The player taking that throw-in is allowed to run along the baseline before passing.,Basketball
+Sport,A team has eight seconds to get the ball across this line. Point to it.,,1,halfway_line,"Once the ball is in the frontcourt, taking it back over halfway is a backcourt violation.",Basketball
+Sport,"The ring is 45 centimetres across, roughly twice the width of the ball. Point to a ring.",,1,basket,A size 7 men's ball is about 24 centimetres across.,Basketball
+Sport,Touching the ball on its way down to the ring is called goaltending. Point to where it can happen.,,1,basket,"Blocking a shot once it has started to fall towards the basket is goaltending, and the basket counts anyway.",Basketball
+Sport,"Basketball was invented in 1891 by James Naismith, using peach baskets. Point to what replaced them.",,1,basket,"Early baskets had bottoms, so someone had to fetch the ball out after every score.",Basketball
+Sport,The NBA's line is 7.24 metres (23 feet 9 inches) at the top and 6.71 metres (22 feet) in the corners. Point to the FIBA three-point line.,,1,three_point_line,FIBA moved its line out from 6.25 to 6.75 metres in 2010.,Basketball
+Sport,"After a shot hits the ring and the attackers get the rebound, the shot clock resets to 14 seconds. Point to the ring.",,1,basket,"Each possession has a 24-second shot clock. FIBA brought in the 14-second reset in 2014, and the NBA followed in 2018.",Basketball
+Sport,These two lines are 28 metres apart on a FIBA court. Point to one.,,1,baseline,"An NBA court is a little bigger, 94 feet by 50 feet (about 28.7 by 15.2 metres).",Basketball
+Sport,Step on this line with the ball and you are out of bounds. Point to the longer boundary line.,,1,sideline,"The lines are part of out of bounds, so a foot touching the line counts as out.",Basketball
+Sport,Point to the arc under the basket where a defender cannot draw a charge.,,1,no_charge_semicircle,The arc was added to stop defenders sliding under airborne attackers just to win a charge.,Basketball
