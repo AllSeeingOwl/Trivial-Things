@@ -431,3 +431,29 @@ Music,Point to the time signature.,,2,"13.91, 27.2, 3.91, 40",4/4 means four cro
 Music,Point to the key signature.,,2,"9.78, 19.2, 3.04, 17.6","One sharp, on F, means the music is in G major (or E minor).",Music
 Music,Point to a bar line.,,2,"34.57, 26.4, 2.61, 41.6; 55.22, 26.4, 2.61, 41.6; 74.78, 26.4, 2.61, 41.6","Bar lines divide music into bars, which Americans call measures.",Music
 Music,Point to the sign that shows the music has finished.,,2,"95.87, 26.4, 2.61, 41.6",A thin line followed by a thick one marks the end of a piece.,Music
+Sport,Point to the batter on strike.,cricket_field.svg,1,"47.86, 58.55, 4.29, 5.26",The striker faces the bowling; the other batter waits at the bowler's end.,Cricket
+Sport,Point to the bowler.,,1,"47.86, 28.55, 4.29, 3.95",The bowler runs in from the far end and bowls six balls an over.,Cricket
+Sport,Point to the 22-yard strip the ball is bowled on.,,1,"48, 32.89, 4, 30.92","The pitch is 22 yards long, which is one chain, an old unit of measurement.",Cricket
+Sport,Point to either umpire.,,1,"47.86, 24.34, 4.29, 3.95; 26.43, 59.61, 4.29, 3.95",One umpire stands behind the stumps at the bowler's end and the other stands out at square leg.,Cricket
+Sport,Point to the wicketkeeper.,,1,"47.86, 65.79, 4.29, 3.95",The wicketkeeper is the only fielder allowed to wear gloves and leg pads.,Cricket
+Sport,Point to the slips.,,1,"53.86, 66.97, 4.29, 3.95; 58.86, 66.58, 4.29, 3.95; 63.86, 65.66, 4.29, 3.95","The slips stand beside the keeper on the off side, waiting for edges. First slip is closest to the keeper.",Cricket
+Sport,Point to gully.,,1,"70, 63.16, 4.29, 3.95",Gully is named after a narrow channel: it fills the gap between the slips and point.,Cricket
+Sport,Point to point.,,1,"77.86, 59.61, 4.29, 3.95",Point stands square of the batter on the off side. The name comes from 'the point of the bat'.,Cricket
+Sport,Point to cover.,,1,"75.71, 43.42, 4.29, 3.95","Cover stands on the off side in front of square, 'covering' point and mid-off.",Cricket
+Sport,Point to extra cover.,,1,"65, 35.53, 4.29, 3.95",Extra cover stands between cover and mid-off.,Cricket
+Sport,Point to mid-off.,,1,"57.86, 26.32, 4.29, 3.95","Mid-off stands on the off side, not far from the bowler.",Cricket
+Sport,Point to mid-on.,,1,"37.86, 26.32, 4.29, 3.95","Mid-on mirrors mid-off on the leg side, not far from the bowler.",Cricket
+Sport,Point to midwicket.,,1,"20.71, 43.42, 4.29, 3.95","Midwicket stands on the leg side, about halfway between square leg and mid-on.",Cricket
+Sport,Point to square leg.,,1,"17.86, 59.61, 4.29, 3.95","Square leg stands level with the batter on the leg side, near the square-leg umpire.",Cricket
+Sport,Point to fine leg.,,1,"29.29, 90.13, 4.29, 3.95",'Fine' means close to the line of the pitch. Fine leg guards the boundary behind the batter on the leg side.,Cricket
+Sport,Point to third man.,,1,"66.43, 90.13, 4.29, 3.95","Third man guards the boundary behind the slips, collecting edges that fly past them.",Cricket
+Sport,Point to long off.,,1,"60.71, 6.18, 4.29, 3.95","Long off guards the boundary in front of the batter on the off side, behind the bowler.",Cricket
+Sport,Point to long on.,,1,"35, 6.18, 4.29, 3.95",Long on guards the boundary in front of the batter on the leg side.,Cricket
+Sport,Point to deep cover.,,1,"89.29, 33.55, 4.29, 3.95","Deep cover patrols the off-side boundary, saving fours from cover drives.",Cricket
+Sport,Point to deep midwicket.,,1,"6.43, 33.55, 4.29, 3.95",Deep midwicket waits on the leg-side boundary for big pulls and slogs.,Cricket
+Sport,Point to deep square leg.,,1,"4.29, 61.18, 4.29, 3.95","Deep square leg guards the boundary square of the batter on the leg side, ready for hook shots.",Cricket
+Sport,Point to short leg.,,1,"40.71, 58.82, 4.29, 3.95","Short leg crouches right next to the batter on the leg side, so fielders there wear a helmet and shin pads.",Cricket
+Sport,Point to silly mid-off.,,1,"54.57, 53.03, 4.29, 3.95",'Silly' positions are so close to the batter that standing there seems silly.,Cricket
+Sport,Point to leg slip.,,1,"40.71, 67.11, 4.29, 3.95","Leg slip is a slip on the leg side, for catches off the batter's glove or thigh.",Cricket
+Sport,The off side is the side the batter faces. Point to any fielder on the off side.,,1,"53.86, 66.97, 4.29, 3.95; 58.86, 66.58, 4.29, 3.95; 63.86, 65.66, 4.29, 3.95; 70, 63.16, 4.29, 3.95; 77.86, 59.61, 4.29, 3.95; 75.71, 43.42, 4.29, 3.95; 65, 35.53, 4.29, 3.95; 57.86, 26.32, 4.29, 3.95; 54.57, 53.03, 4.29, 3.95; 66.43, 90.13, 4.29, 3.95; 89.29, 33.55, 4.29, 3.95; 60.71, 6.18, 4.29, 3.95",For a right-handed batter the off side is on their right as they face the bowler.,Cricket
+Sport,The leg side is also called the on side. Point to any fielder on the leg side.,,1,"40.71, 67.11, 4.29, 3.95; 40.71, 58.82, 4.29, 3.95; 17.86, 59.61, 4.29, 3.95; 20.71, 43.42, 4.29, 3.95; 37.86, 26.32, 4.29, 3.95; 29.29, 90.13, 4.29, 3.95; 4.29, 61.18, 4.29, 3.95; 6.43, 33.55, 4.29, 3.95; 35, 6.18, 4.29, 3.95","For a right-handed batter the leg side is behind their legs, on their left as they face the bowler.",Cricket

@@ -351,3 +351,31 @@ def test_bars_add_up():
     assert len(music.BARS) == 4
     for bar in music.BARS:
         assert sum(note[1] for note in bar) == 4
+
+
+# --- cricket ------------------------------------------------------------------------
+
+def test_cricket_sides():
+    """Right-handed batter facing up the picture: off side on the right, leg side on the left."""
+    from pictures import cricket
+    (p,) = cricket.pictures()
+    assert p.filename == 'cricket_field.svg'
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    bx, by = c['batter']
+    for name in ['slips', 'gully', 'point', 'cover', 'extra_cover', 'mid_off', 'silly_mid_off', 'third_man',
+                 'deep_cover', 'long_off']:
+        assert c[name][0] > bx, name
+    for name in ['leg_slip', 'short_leg', 'square_leg', 'midwicket', 'mid_on', 'fine_leg', 'deep_square_leg',
+                 'deep_midwicket', 'long_on']:
+        assert c[name][0] < bx, name
+    for name in ['wicketkeeper', 'slips', 'gully', 'leg_slip', 'third_man', 'fine_leg']:
+        assert c[name][1] > by, f'{name} should be behind the batter'
+    for name in ['bowler', 'mid_off', 'mid_on', 'long_off', 'long_on', 'cover', 'midwicket']:
+        assert c[name][1] < by, f'{name} should be in front of the batter'
+
+    def dist(name):
+        return ((c[name][0] - bx) ** 2 + (c[name][1] - by) ** 2) ** 0.5
+    for close, deep in [('mid_off', 'long_off'), ('mid_on', 'long_on'), ('square_leg', 'deep_square_leg'),
+                        ('cover', 'deep_cover'), ('midwicket', 'deep_midwicket'), ('slips', 'third_man')]:
+        assert dist(close) < dist(deep), deep
+    assert len(p.spots['slips']) == 3 and len(p.spots['umpire']) == 2

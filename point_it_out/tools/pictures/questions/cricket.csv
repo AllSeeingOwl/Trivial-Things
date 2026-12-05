@@ -1,0 +1,27 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Sport,Point to the batter on strike.,cricket_field.svg,1,batter,The striker faces the bowling; the other batter waits at the bowler's end.,Cricket
+Sport,Point to the bowler.,,1,bowler,The bowler runs in from the far end and bowls six balls an over.,Cricket
+Sport,Point to the 22-yard strip the ball is bowled on.,,1,pitch,"The pitch is 22 yards long, which is one chain, an old unit of measurement.",Cricket
+Sport,Point to either umpire.,,1,umpire,One umpire stands behind the stumps at the bowler's end and the other stands out at square leg.,Cricket
+Sport,Point to the wicketkeeper.,,1,wicketkeeper,The wicketkeeper is the only fielder allowed to wear gloves and leg pads.,Cricket
+Sport,Point to the slips.,,1,slips,"The slips stand beside the keeper on the off side, waiting for edges. First slip is closest to the keeper.",Cricket
+Sport,Point to gully.,,1,gully,Gully is named after a narrow channel: it fills the gap between the slips and point.,Cricket
+Sport,Point to point.,,1,point,Point stands square of the batter on the off side. The name comes from 'the point of the bat'.,Cricket
+Sport,Point to cover.,,1,cover,"Cover stands on the off side in front of square, 'covering' point and mid-off.",Cricket
+Sport,Point to extra cover.,,1,extra_cover,Extra cover stands between cover and mid-off.,Cricket
+Sport,Point to mid-off.,,1,mid_off,"Mid-off stands on the off side, not far from the bowler.",Cricket
+Sport,Point to mid-on.,,1,mid_on,"Mid-on mirrors mid-off on the leg side, not far from the bowler.",Cricket
+Sport,Point to midwicket.,,1,midwicket,"Midwicket stands on the leg side, about halfway between square leg and mid-on.",Cricket
+Sport,Point to square leg.,,1,square_leg,"Square leg stands level with the batter on the leg side, near the square-leg umpire.",Cricket
+Sport,Point to fine leg.,,1,fine_leg,'Fine' means close to the line of the pitch. Fine leg guards the boundary behind the batter on the leg side.,Cricket
+Sport,Point to third man.,,1,third_man,"Third man guards the boundary behind the slips, collecting edges that fly past them.",Cricket
+Sport,Point to long off.,,1,long_off,"Long off guards the boundary in front of the batter on the off side, behind the bowler.",Cricket
+Sport,Point to long on.,,1,long_on,Long on guards the boundary in front of the batter on the leg side.,Cricket
+Sport,Point to deep cover.,,1,deep_cover,"Deep cover patrols the off-side boundary, saving fours from cover drives.",Cricket
+Sport,Point to deep midwicket.,,1,deep_midwicket,Deep midwicket waits on the leg-side boundary for big pulls and slogs.,Cricket
+Sport,Point to deep square leg.,,1,deep_square_leg,"Deep square leg guards the boundary square of the batter on the leg side, ready for hook shots.",Cricket
+Sport,Point to short leg.,,1,short_leg,"Short leg crouches right next to the batter on the leg side, so fielders there wear a helmet and shin pads.",Cricket
+Sport,Point to silly mid-off.,,1,silly_mid_off,'Silly' positions are so close to the batter that standing there seems silly.,Cricket
+Sport,Point to leg slip.,,1,leg_slip,"Leg slip is a slip on the leg side, for catches off the batter's glove or thigh.",Cricket
+Sport,The off side is the side the batter faces. Point to any fielder on the off side.,,1,slips; gully; point; cover; extra_cover; mid_off; silly_mid_off; third_man; deep_cover; long_off,For a right-handed batter the off side is on their right as they face the bowler.,Cricket
+Sport,The leg side is also called the on side. Point to any fielder on the leg side.,,1,leg_slip; short_leg; square_leg; midwicket; mid_on; fine_leg; deep_square_leg; deep_midwicket; long_on,"For a right-handed batter the leg side is behind their legs, on their left as they face the bowler.",Cricket

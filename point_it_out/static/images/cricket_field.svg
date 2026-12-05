@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 760" width="700" height="760">
+<rect x="0" y="0" width="700" height="760" fill="#dfe9d8"/>
+<ellipse cx="350" cy="380" rx="330" ry="360" fill="#7cb26a" stroke="#ffffff" stroke-width="5"/>
+<ellipse cx="350" cy="370" rx="205" ry="215" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="8 8"/>
+<rect x="336" y="250" width="28" height="235" fill="#e3cf9b" stroke="#b59b5a" stroke-width="1.5"/>
+<line x1="330" y1="262" x2="370" y2="262" stroke="#ffffff" stroke-width="2"/>
+<rect x="346" y="260" width="8" height="4" fill="#6e4b2a"/>
+<line x1="330" y1="473" x2="370" y2="473" stroke="#ffffff" stroke-width="2"/>
+<rect x="346" y="471" width="8" height="4" fill="#6e4b2a"/>
+<circle cx="350" cy="465" r="11" fill="#f4d03f" stroke="#2c3e50" stroke-width="2.5"/>
+<line x1="354" y1="470" x2="366" y2="478" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/>
+<circle cx="372" cy="262" r="11" fill="#f4d03f" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="350" cy="232" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="350" cy="200" r="11" fill="#34495e" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="200" cy="468" r="11" fill="#34495e" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="350" cy="515" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="392" cy="524" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="427" cy="521" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="462" cy="514" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="505" cy="495" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="300" cy="525" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="300" cy="462" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="397" cy="418" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="560" cy="468" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="545" cy="345" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="470" cy="285" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="420" cy="215" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="280" cy="215" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="160" cy="345" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="140" cy="468" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="440" cy="62" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="260" cy="62" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="640" cy="270" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="60" cy="270" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="45" cy="480" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="480" cy="700" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<circle cx="220" cy="700" r="11" fill="#ffffff" stroke="#2c3e50" stroke-width="2.5"/>
+<text x="12" y="748" font-family="sans-serif" font-size="15" fill="#2c3e50">Right-handed batter</text>
+</svg>
