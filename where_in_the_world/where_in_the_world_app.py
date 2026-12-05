@@ -43,6 +43,19 @@ def parse_coordinates(location_text):
     return None, None
 
 
+W3W_REGEX = re.compile(r'///\s*([a-z]+\.[a-z]+\.[a-z]+)', re.I)
+
+
+def parse_location_details(location_text):
+    """The extra lines of the location column, shown once a guess is in:
+    the what3words address and the degrees/minutes/seconds coordinates."""
+    w3w = W3W_REGEX.search(location_text or '')
+    lines = [line.strip() for line in (location_text or '').splitlines() if line.strip()]
+    # The most precise degrees line is the last one with a ° in it.
+    dms = next((line for line in reversed(lines) if '°' in line), '')
+    return {'what3words': w3w.group(1).lower() if w3w else '', 'dms': dms}
+
+
 def load_data():
     data = []
     try:
@@ -73,6 +86,7 @@ def load_data():
                         'prompt': prompt,
                         'lat': lat,
                         'lng': lng,
+                        'details': parse_location_details(location_text),
                         'safe_dict': safe_dict
                     })
     except Exception as e:
@@ -339,7 +353,12 @@ def calculate_score():
         'distance_miles': distance,
         'score': score,
         'target_lat': target['lat'],
-        'target_lng': target['lng']
+        'target_lng': target['lng'],
+        # Revealed with the answer, so players can see exactly where it is.
+        'place': target.get('place', ''),
+        'prompt': target.get('prompt', ''),
+        'what3words': target.get('details', {}).get('what3words', ''),
+        'dms': target.get('details', {}).get('dms', ''),
     })
 
 

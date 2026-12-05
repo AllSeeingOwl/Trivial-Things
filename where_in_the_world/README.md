@@ -46,3 +46,8 @@ Then open your browser and go to:
 - The game will present a location to find.
 - Click on the interactive map to make your guess.
 - The app will calculate your score based on how close your guess was to the actual location.
+- After each guess the map stays up with both pins, next to the answer's
+  details: its street address (looked up online), its coordinates, and its
+  what3words address, with links to OpenStreetMap and what3words. "Next Round"
+  unlocks after 10 seconds so everyone can read it, and the answer stays up
+  until it's pressed.

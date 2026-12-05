@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const screens = {
         start: document.getElementById('start-screen'),
         game: document.getElementById('game-screen'),
-        result: document.getElementById('result-screen'),
         end: document.getElementById('end-screen')
     };
 
@@ -22,6 +21,17 @@ document.addEventListener('DOMContentLoaded', () => {
         resultDistance: document.getElementById('result-distance'),
         resultPoints: document.getElementById('result-points'),
         nextRoundBtn: document.getElementById('next-round-btn'),
+        mapArea: document.getElementById('map-area'),
+        reveal: document.getElementById('reveal'),
+        guessInputRow: document.getElementById('guess-input-row'),
+        guessControls: document.getElementById('guess-controls'),
+        answerName: document.getElementById('answer-name'),
+        answerAddress: document.getElementById('answer-address'),
+        answerCoords: document.getElementById('answer-coords'),
+        answerW3wLabel: document.getElementById('answer-w3w-label'),
+        answerW3w: document.getElementById('answer-w3w'),
+        answerOsmLink: document.getElementById('answer-osm-link'),
+        zoomAnswerBtn: document.getElementById('zoom-answer-btn'),
         finalScore: document.getElementById('final-score'),
         playAgainBtn: document.getElementById('play-again-btn')
     };
@@ -39,7 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
         currentGuessLat: null,
         currentGuessLng: null,
         region: null, // The chosen map area: { id, name, bounds, limits, countryCodes }
-        searchCache: new Map() // ⚡ Bolt Optimization: Cache external rate-limited API calls
+        searchCache: new Map(), // ⚡ Bolt Optimization: Cache external rate-limited API calls
+        addressCache: new Map(),
+        answer: null, // { lat, lng } of the answer being shown
+        countdownTimer: null
     };
 
     // --- Map Initialization ---
@@ -54,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }).addTo(state.map);
 
             state.map.on('click', function(e) {
+                if (state.answer) return; // The answer is showing; guessing is over.
                 placeGuessMarker(e.latlng.lat, e.latlng.lng);
             });
         }
@@ -260,6 +274,134 @@ document.addEventListener('DOMContentLoaded', () => {
         ui.submitGuessBtn.disabled = false;
     }
 
+    // --- Revealing the answer ---
+    // How long the answer stays up before "Next Round" can be pressed, so
+    // everyone in the room has time to read it. It then stays until pressed.
+    const REVEAL_SECONDS = 10;
+
+    function nextButtonLabel() {
+        return state.currentQuestionIndex + 1 >= state.totalRounds ? 'See Final Score' : 'Next Round';
+    }
+
+    function startNextCountdown() {
+        clearInterval(state.countdownTimer);
+        let remaining = REVEAL_SECONDS;
+        const label = nextButtonLabel();
+        ui.nextRoundBtn.disabled = true;
+        ui.nextRoundBtn.textContent = `${label} (${remaining})`;
+        ui.nextRoundBtn.setAttribute('aria-label', `${label}, available in ${REVEAL_SECONDS} seconds`);
+        state.countdownTimer = setInterval(() => {
+            remaining -= 1;
+            if (remaining > 0) {
+                ui.nextRoundBtn.textContent = `${label} (${remaining})`;
+                return;
+            }
+            clearInterval(state.countdownTimer);
+            state.countdownTimer = null;
+            ui.nextRoundBtn.disabled = false;
+            ui.nextRoundBtn.textContent = label;
+            ui.nextRoundBtn.removeAttribute('aria-label');
+        }, 1000);
+    }
+
+    function formatDecimal(lat, lng) {
+        return `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+    }
+
+    // Look up the street address of the answer (needs an internet connection).
+    async function lookupAddress(lat, lng) {
+        const key = `${lat},${lng}`;
+        if (state.addressCache.has(key)) return state.addressCache.get(key);
+        if (!navigator.onLine) return null;
+        try {
+            const response = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&zoom=18&addressdetails=1`);
+            const data = await response.json();
+            const address = (data && data.display_name) || null;
+            state.addressCache.set(key, address);
+            return address;
+        } catch (error) {
+            console.error('Address lookup error:', error);
+            return null;
+        }
+    }
+
+    function answerPopup(data) {
+        const el = document.createElement('div');
+        const name = document.createElement('strong');
+        name.textContent = data.prompt || 'The answer';
+        el.appendChild(name);
+        if (data.place) {
+            el.appendChild(document.createElement('br'));
+            el.appendChild(document.createTextNode(data.place));
+        }
+        return el;
+    }
+
+    function showReveal(data) {
+        const lat = data.target_lat;
+        const lng = data.target_lng;
+        state.answer = { lat, lng };
+
+        ui.answerName.textContent = data.prompt || '';
+        ui.answerCoords.textContent = data.dms
+            ? `${formatDecimal(lat, lng)} (${data.dms})`
+            : formatDecimal(lat, lng);
+
+        const hasW3w = Boolean(data.what3words);
+        ui.answerW3wLabel.hidden = !hasW3w;
+        ui.answerW3w.hidden = !hasW3w;
+        ui.answerW3w.textContent = '';
+        if (hasW3w) {
+            const link = document.createElement('a');
+            link.href = `https://what3words.com/${encodeURIComponent(data.what3words)}`;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = `///${data.what3words}`;
+            ui.answerW3w.appendChild(link);
+        }
+        ui.answerOsmLink.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`;
+
+        ui.answerAddress.textContent = 'Looking up the address…';
+        const round = state.currentQuestionIndex;
+        lookupAddress(lat, lng).then((address) => {
+            if (state.currentQuestionIndex !== round) return; // Moved on already.
+            ui.answerAddress.textContent = address || 'Not available (needs an internet connection).';
+        });
+
+        ui.guessInputRow.hidden = true;
+        ui.guessControls.hidden = true;
+        ui.mapArea.classList.add('revealing');
+        ui.reveal.hidden = false;
+        startNextCountdown();
+
+        // The map changed size when the answer panel appeared.
+        state.map.invalidateSize();
+        state.map.fitBounds(L.latLngBounds(
+            [state.currentGuessLat, state.currentGuessLng], [lat, lng]
+        ), { padding: [50, 50], maxZoom: 15 });
+
+        const heading = ui.resultTitle;
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+        ui.reveal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideReveal() {
+        clearInterval(state.countdownTimer);
+        state.countdownTimer = null;
+        state.answer = null;
+        ui.reveal.hidden = true;
+        ui.mapArea.classList.remove('revealing');
+        ui.guessInputRow.hidden = false;
+        ui.guessControls.hidden = false;
+    }
+
+    function zoomToAnswer() {
+        if (!state.answer) return;
+        state.map.setView([state.answer.lat, state.answer.lng], 16);
+        if (state.targetMarker) state.targetMarker.openPopup();
+    }
+
     // --- Game Flow ---
     function showScreen(screenId) {
         Object.values(screens).forEach(s => s.classList.remove('active'));
@@ -341,6 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
             state.polyline = null;
         }
 
+        hideReveal();
         showFeedback(null);
         state.currentGuessLat = null;
         state.currentGuessLng = null;
@@ -396,20 +539,13 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             state.targetMarker = L.marker([data.target_lat, data.target_lng], {icon: redIcon})
-                .bindPopup("Target Location")
+                .bindPopup(answerPopup(data))
                 .addTo(state.map);
 
             state.polyline = L.polyline([
                 [state.currentGuessLat, state.currentGuessLng],
                 [data.target_lat, data.target_lng]
             ], {color: 'red', dashArray: '5, 10'}).addTo(state.map);
-
-            // Fit bounds to show both markers
-            const bounds = L.latLngBounds(
-                [state.currentGuessLat, state.currentGuessLng],
-                [data.target_lat, data.target_lng]
-            );
-            state.map.fitBounds(bounds, {padding: [50, 50]});
 
             // Update Score and Show Result
             state.score += data.score;
@@ -426,13 +562,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 ui.resultTitle.innerHTML = "Far Away! <span aria-hidden=\"true\">❄️</span>";
             }
 
-            setTimeout(() => {
-                showScreen('result');
-                updateStats();
-                // We keep the button disabled but reset text/busy state
-                ui.submitGuessBtn.setAttribute('aria-busy', 'false');
-                ui.submitGuessBtn.textContent = 'Submit Guess';
-            }, 2500); // 2.5 second delay to see the map line
+            updateStats();
+            ui.submitGuessBtn.setAttribute('aria-busy', 'false');
+            ui.submitGuessBtn.textContent = 'Submit Guess';
+            // The map stays up with the answer and its details until "Next Round".
+            showReveal(data);
 
         } catch (error) {
             console.error("Submit error:", error);
@@ -453,6 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function endGame() {
+        hideReveal();
         ui.finalScore.textContent = state.score;
         showScreen('end');
     }
@@ -465,6 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     ui.submitGuessBtn.addEventListener('click', submitGuess);
     ui.nextRoundBtn.addEventListener('click', nextRound);
+    ui.zoomAnswerBtn.addEventListener('click', zoomToAnswer);
     ui.playAgainBtn.addEventListener('click', () => {
         ui.startBtn.disabled = false;
         ui.startBtn.textContent = 'Start Game';

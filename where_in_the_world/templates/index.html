@@ -59,27 +59,48 @@
                 <h2 id="current-prompt" class="prompt-text"></h2>
             </div>
 
-            <div class="input-container">
+            <div class="input-container" id="guess-input-row">
                 <label for="location-input" class="sr-only">Enter a location</label>
                 <input type="text" id="location-input" autocomplete="off" placeholder="Type a place name, coordinates (lat, lng), Plus Code, or Geohash...">
                 <button id="search-btn" class="btn secondary qn-skip">Locate</button>
             </div>
             <div id="search-feedback" role="status" aria-live="polite" class="feedback-msg"></div>
 
-            <div id="map"></div>
+            <div class="map-area" id="map-area">
+                <div id="map"></div>
 
-            <div class="controls">
+                <!-- Shown once a guess is in: the score and exactly where the answer is. -->
+                <section id="reveal" class="reveal" hidden aria-labelledby="result-title">
+                    <h2 id="result-title"></h2>
+                    <div class="result-stats">
+                        <p>Distance: <strong id="result-distance"></strong> miles</p>
+                        <p>Points Earned: <strong id="result-points"></strong></p>
+                    </div>
+                    <div class="answer-details">
+                        <h3 class="answer-heading">The Answer</h3>
+                        <p id="answer-name" class="answer-name"></p>
+                        <dl>
+                            <dt>Address</dt>
+                            <dd id="answer-address"></dd>
+                            <dt>Coordinates</dt>
+                            <dd id="answer-coords"></dd>
+                            <dt id="answer-w3w-label">what3words</dt>
+                            <dd id="answer-w3w"></dd>
+                        </dl>
+                        <p class="answer-links">
+                            <a id="answer-osm-link" href="#" target="_blank" rel="noopener noreferrer">View on OpenStreetMap</a>
+                        </p>
+                    </div>
+                    <div class="reveal-actions">
+                        <button id="zoom-answer-btn" class="btn secondary qn-skip">Zoom To Answer</button>
+                        <button id="next-round-btn" class="btn primary qn-go" disabled>Next Round</button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="controls" id="guess-controls">
                 <button id="submit-guess-btn" class="btn primary qn-go" disabled>Submit Guess</button>
             </div>
-        </div>
-
-        <div id="result-screen" class="screen">
-            <h2 id="result-title"></h2>
-            <div class="result-stats">
-                <p>Distance: <strong id="result-distance"></strong> miles</p>
-                <p>Points Earned: <strong id="result-points"></strong></p>
-            </div>
-            <button id="next-round-btn" class="btn primary qn-go">Next Round</button>
         </div>
 
         <div id="end-screen" class="screen">

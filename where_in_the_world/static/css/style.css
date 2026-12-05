@@ -133,6 +133,56 @@ header {
 #final-score { color: var(--qn-accent); font-size: var(--qn-step-2); }
 #result-title { font-size: var(--qn-step-3); }
 
+/* --- The answer, revealed after a guess --- */
+.map-area.revealing {
+    display: grid;
+    gap: 1.2em;
+    margin-bottom: 1.2em;
+}
+.map-area.revealing #map { margin-bottom: 0; }
+
+@media (min-width: 900px) {
+    /* Map and answer side by side, so the pins and the details are both on screen. */
+    .map-area.revealing { grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr); }
+    .map-area.revealing #map { height: clamp(360px, 62vh, 760px); }
+}
+
+.reveal {
+    background: var(--qn-surface-2);
+    border-radius: var(--border-radius);
+    border-left: 6px solid var(--qn-accent);
+    padding: 1em 1.2em;
+    text-align: left;
+}
+/* Hide the guess box and Submit button while the answer is showing. */
+.reveal[hidden], #guess-input-row[hidden], #guess-controls[hidden] { display: none; }
+.reveal #result-title { font-size: var(--qn-step-2); margin-bottom: 0.2em; }
+.reveal .result-stats { margin: 0.4em 0 0.9em; padding: 0; background: none; max-width: none; }
+
+.answer-details { border-top: 1px solid var(--qn-line); padding-top: 0.8em; }
+.quiz-night .answer-heading {
+    color: var(--qn-muted);
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.answer-name { font-size: var(--qn-step-1); font-weight: 700; margin: 0.1em 0 0.6em; }
+.answer-details dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3em 0.9em; }
+.answer-details dt { color: var(--qn-muted); font-weight: 700; }
+.answer-details dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.answer-details a { color: var(--qn-accent); }
+.answer-links { margin-top: 0.7em; }
+
+.reveal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.6em;
+    margin-top: 1em;
+}
+.reveal-actions .btn { font-size: var(--qn-step-1); }
+#next-round-btn { font-variant-numeric: tabular-nums; }
+
 .settings { margin: 1.2em 0; }
 
 /* Screen reader only */
