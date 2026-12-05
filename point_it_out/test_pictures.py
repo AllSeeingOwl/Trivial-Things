@@ -550,3 +550,24 @@ def test_baseball_diamond():
     assert c['third_baseman'][0] < c['shortstop'][0] < second[0] < c['second_baseman'][0] < c['first_baseman'][0]
     assert c['left_fielder'][0] < c['centre_fielder'][0] < c['right_fielder'][0]
     assert c['catcher'][1] > home[1]
+
+
+# --- chess ------------------------------------------------------------------------------
+
+def test_chessboard_start():
+    """White at the bottom: a1 bottom-left and dark, h1 light ("light on the right"),
+    queens on their own colour, kings on the e-file."""
+    from pictures import chess
+    (p,) = chess.pictures()
+    assert p.filename == 'chessboard.svg'
+    assert len(p.spots) == 64
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    assert c['sq_a1'][0] < c['sq_h1'][0] and c['sq_a8'][1] < c['sq_a1'][1]
+    assert c['sq_a1'][0] < 15 and c['sq_a1'][1] > 85
+    assert chess.is_dark('a1') and not chess.is_dark('h1') and chess.is_dark('h8')
+    assert chess.START['d1'] == 'Q' and not chess.is_dark('d1')
+    assert chess.START['d8'] == 'q' and chess.is_dark('d8')
+    assert chess.START['e1'] == 'K' and chess.START['e8'] == 'k'
+    assert ''.join(chess.START[f + '1'] for f in 'abcdefgh') == 'RNBQKBNR'
+    assert all(chess.START[f + '2'] == 'P' and chess.START[f + '7'] == 'p' for f in 'abcdefgh')
+    assert len(chess.START) == 32

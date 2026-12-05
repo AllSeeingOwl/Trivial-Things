@@ -1,0 +1,30 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Games,Point to the white king.,chessboard.svg,1,sq_e1,"Both kings start on the e-file: White's on e1, Black's on e8.",Chess
+Games,Point to the black queen.,,1,sq_d8,"""Queen on her own colour"": the black queen starts on the dark square d8 and the white queen on the light square d1.",Chess
+Games,Point to the white queen.,,1,sq_d1,"The white queen starts on d1, a light square, next to her king.",Chess
+Games,Point to square a1.,,1,sq_a1,"Files run a to h from White's left, and ranks run 1 to 8 from White's side. So a1 is White's bottom-left corner.",Chess
+Games,"""Light on the right"": point to the corner square that must be light.",,1,sq_h1,"The board is set up so each player has a light square in their right-hand corner: h1 for White, a8 for Black.",Chess
+Games,Point to the black king.,,1,sq_e8,"The black king starts on e8, facing the white king on e1.",Chess
+Games,Point to one of White's knights.,,1,sq_b1;sq_g1,"The knights start between the rooks and the bishops, on b1 and g1. They are the only pieces that can jump over others.",Chess
+Games,Point to one of Black's bishops.,,1,sq_c8;sq_f8,Black's bishops start on c8 and f8. One moves only on light squares and the other only on dark squares.,Chess
+Games,Point to one of Black's rooks.,,1,sq_a8;sq_h8,The rooks start in the corners.,Chess
+Games,"The most popular first move is 1.e4, the king's pawn two squares forward. Point to where it lands.",,1,sq_e4,1.e4 opens lines for both the queen and the king's bishop.,Chess
+Games,1.d4 pushes the queen's pawn two squares. Point to where it lands.,,1,sq_d4,"1.d4 leads to ""closed"" openings such as the Queen's Gambit.",Chess
+Games,"After 1.d4 d5, the Queen's Gambit offers a pawn with 2.c4. Point to where that pawn goes.",,1,sq_c4,"The c-pawn is ""offered"" to Black. It isn't a true gambit, because White can usually win the pawn back.",Chess
+Games,The King's Gambit is 1.e4 e5 2.f4. Point to the square White's pawn moves to on move 2.,,1,sq_f4,The King's Gambit was the height of fashion in the 1800s.,Chess
+Games,The Sicilian Defence begins 1.e4 c5. Point to where Black's pawn goes.,,1,sq_c5,The Sicilian is the most popular reply to 1.e4 at top level.,Chess
+Games,The French Defence begins 1.e4 e6. Point to where Black's pawn goes.,,1,sq_e6,Black prepares to challenge White's centre with ...d5 next.,Chess
+Games,The Caro-Kann Defence begins 1.e4 c6. Point to where Black's pawn goes.,,1,sq_c6,"It's named after Horatio Caro and Marcus Kann, who analysed it in the 1880s.",Chess
+Games,The Ruy Lopez goes 1.e4 e5 2.Nf3 Nc6 3.Bb5. Point to where White's bishop lands.,,1,sq_b5,"The opening is named after Ruy López de Segura, a 16th-century Spanish priest who wrote about it.",Chess
+Games,The Italian Game goes 1.e4 e5 2.Nf3 Nc6 3.Bc4. Point to where White's bishop lands.,,1,sq_c4,"From c4 the bishop aims at f7, the weakest point near Black's king.",Chess
+Games,Scholar's Mate ends with the white queen taking a pawn and giving checkmate. Point to that pawn.,,1,sq_f7,"At the start f7 is guarded only by the black king, which makes it a target for early attacks.",Chess
+Games,"Fool's Mate, the quickest checkmate, ends with 2...Qh4#. Point to the square the black queen lands on.",,1,sq_h4,1.f3 e5 2.g4 Qh4# is checkmate after just two moves each.,Chess
+Games,"When White castles kingside, the king moves two squares. Point to the square it lands on.",,1,sq_g1,"The king goes from e1 to g1, and the rook jumps from h1 to f1.",Chess
+Games,"When White castles kingside, where does the rook end up? Point to it.",,1,sq_f1,"The rook moves from h1 to f1, on the other side of the king.",Chess
+Games,"When White castles queenside, where does the king end up? Point to it.",,1,sq_c1,The king goes from e1 to c1 and the rook from a1 to d1. In notation this is O-O-O.,Chess
+Games,"A white pawn on e5 can capture a black pawn that has just moved from d7 to d5 ""en passant"". Point to where the white pawn lands.",,1,sq_d6,"It captures as though the black pawn had only moved one square, landing on d6 and removing the pawn on d5.",Chess
+Games,"If White's e-pawn reaches the far end of the board, it is promoted. Point to that square.",,1,sq_e8,"A pawn reaching the eighth rank must become a queen, rook, bishop or knight. Most players choose a queen.",Chess
+Games,1.Nf3 is the Réti Opening. Point to the square the knight goes to.,,1,sq_f3,Richard Réti championed it in the 1920s. The idea was to control the centre from a distance instead of occupying it with pawns.,Chess
+Games,Point to one of the four centre squares.,,1,sq_d4;sq_e4;sq_d5;sq_e5,"Controlling d4, e4, d5 and e5 is a basic opening principle.",Chess
+Games,On its first move a pawn may go two squares. Point to where White's a-pawn could get to.,,1,sq_a4,"From a2 it can go to a3 or a4. After that, a pawn moves only one square at a time.",Chess
+Games,A fianchetto puts White's kingside bishop on the long diagonal after the g-pawn moves. Point to where the bishop goes.,,1,sq_g2,"""Fianchetto"" is Italian for ""little flank"". The bishop on g2 looks all the way along the diagonal to a8.",Chess
