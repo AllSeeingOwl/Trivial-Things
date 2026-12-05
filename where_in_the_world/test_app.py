@@ -40,3 +40,23 @@ def test_index_accessibility(client):
     html = response.get_data(as_text=True)
     assert '</span>All apps</a>' in html
     assert '<span aria-hidden="true">← </span>' in html
+
+
+def test_parse_location_details():
+    text = ("///event.jacket.tribune\n51.605582, -0.068164\n51°36.3349'N, 0°4.0898'W\n"
+            "51°36'20.0952\"N, 0°4'5.3904\"W")
+    details = app_module.parse_location_details(text)
+    assert details['what3words'] == 'event.jacket.tribune'
+    assert details['dms'] == "51°36'20.0952\"N, 0°4'5.3904\"W"
+    assert app_module.parse_location_details('51.6, -0.07') == {'what3words': '', 'dms': ''}
+
+
+def test_score_reveals_answer_details(client, monkeypatch):
+    target = {'id': '0', 'place': 'UK', 'prompt': 'Adele', 'lat': 51.6, 'lng': -0.07,
+              'details': {'what3words': 'event.jacket.tribune', 'dms': "51°36'N, 0°4'W"}}
+    monkeypatch.setattr(app_module, 'QUESTIONS_BY_ID', {'0': target})
+    response = client.post('/api/score', json={'id': target['id'], 'lat': 0.0, 'lng': 0.0})
+    data = response.get_json()
+    assert data['prompt'] == target['prompt']
+    assert data['what3words'] == target['details']['what3words']
+    assert data['dms'] == target['details']['dms']

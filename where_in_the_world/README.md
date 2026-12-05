@@ -8,6 +8,13 @@ A Flask web application that presents a geography guessing game based on a CSV f
 - Presents random locations for the user to guess.
 - Calculates the score based on the distance between the guessed location and the actual target.
 - Interactive map interface (powered by Leaflet/OpenStreetMap).
+- Pick a **Map Area** (the whole world, the UK, Europe, the USA, North or South
+  America, Africa, Asia, or Australia & Oceania) so you're not searching the
+  whole globe. Only questions from that area are asked, the map opens zoomed
+  in on it and stays there, and place-name searches only look inside it.
+  A question's area comes from its "The Place..." column (e.g. `UK` counts
+  for the UK and Europe); if that isn't a country the app knows, its
+  coordinates decide. Areas with no questions are greyed out.
 
 ## Requirements
 
@@ -39,3 +46,8 @@ Then open your browser and go to:
 - The game will present a location to find.
 - Click on the interactive map to make your guess.
 - The app will calculate your score based on how close your guess was to the actual location.
+- After each guess the map stays up with both pins, next to the answer's
+  details: its street address (looked up online), its coordinates, and its
+  what3words address, with links to OpenStreetMap and what3words. "Next Round"
+  unlocks after 10 seconds so everyone can read it, and the answer stays up
+  until it's pressed.
