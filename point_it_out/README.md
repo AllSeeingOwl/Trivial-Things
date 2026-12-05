@@ -73,6 +73,25 @@ over the answer, and copy the finished CSV line.
 Rows with a missing picture or a bad answer area are skipped, and the server
 prints which CSV line was skipped and why.
 
+### Starter pictures drawn by code
+
+Some starter sets (the UK keyboard, phone and calculator keypads, a formal
+dinner setting and the back of a PC) are drawn by small Python scripts in
+`tools/pictures/`. Each script draws its picture and names the spots on it
+("key_g", "fish_knife"), so the questions in `tools/pictures/questions/` say
+which spot is the answer instead of giving coordinates. Their **Spot** column
+takes one or more spot names separated by `;`; the other columns are as above.
+
+After changing a picture or its questions, rebuild:
+
+```bash
+python3 tools/pictures/build.py
+```
+
+It rewrites those pictures in `static/images/` and those sets' rows in
+`Point It Out.csv`, and leaves every other row alone. Use `--check` to see
+whether anything is out of date without writing; the tests run it too.
+
 ### Using your own private pictures
 
 Pictures you can't share (photos found online, for example) don't belong in
