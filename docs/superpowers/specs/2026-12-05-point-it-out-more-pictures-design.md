@@ -143,3 +143,12 @@ Same approach as batches 1 and 2. Generic grounds only: no stadium, club, sponso
 Calls for batch 3 (Claude's, open to change): fielding positions are for a
 right-handed batter; scoring rings on the dartboard are widened for
 pointing; the golf hole is invented, not a real course.
+
+## Batch 4: the rest (design update)
+
+| Set | Picture | Notes |
+| --- | --- | --- |
+| Rugby | `rugby_pitch.svg` | A rugby union pitch to scale: try lines, 22-metre lines, 10-metre lines, halfway line, in-goal areas, dead-ball lines, touchlines and H-shaped posts. |
+| Basketball | `basketball_court.svg` | A FIBA court to scale: baskets, keys, free-throw lines and circles, three-point arcs and corners, no-charge semicircles, centre circle, halfway line, baselines and sidelines. |
+| Baseball | `baseball_diamond.svg` | A diamond from above: home plate, the three bases, pitcher's mound, batter's boxes, foul lines and poles, dugouts, the fence, and all nine fielders as dots (so their scorer's numbers can be asked). British spelling (centre field). |
+| Chess | `chessboard.svg` | The starting position with a-h and 1-8 labels; pieces drawn as simple shapes, not font characters. Every square is a spot (`sq_e4`), so pieces are pointed at by their square. |
