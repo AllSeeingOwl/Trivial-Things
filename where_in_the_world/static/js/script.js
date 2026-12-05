@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ui = {
         startBtn: document.getElementById('start-btn'),
         roundSelect: document.getElementById('round-select'),
+        regionSelect: document.getElementById('region-select'),
         currentPlace: document.getElementById('current-place'),
         currentPrompt: document.getElementById('current-prompt'),
         locationInput: document.getElementById('location-input'),
@@ -37,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
         polyline: null,
         currentGuessLat: null,
         currentGuessLng: null,
+        region: null, // The chosen map area: { id, name, bounds, limits, countryCodes }
         searchCache: new Map() // ⚡ Bolt Optimization: Cache external rate-limited API calls
     };
 
@@ -54,6 +56,41 @@ document.addEventListener('DOMContentLoaded', () => {
             state.map.on('click', function(e) {
                 placeGuessMarker(e.latlng.lat, e.latlng.lng);
             });
+        }
+    }
+
+    // --- Map Area (region) ---
+    function readRegion() {
+        const opt = ui.regionSelect && ui.regionSelect.selectedOptions[0];
+        if (!opt) return { id: 'world', name: 'The Whole World', bounds: null, limits: null, countryCodes: '' };
+        const parseBox = (text) => (text ? L.latLngBounds(JSON.parse(text)) : null);
+        return {
+            id: opt.value,
+            name: opt.textContent.replace(/\s*\(.*\)\s*$/, '').trim(),
+            bounds: parseBox(opt.dataset.bounds),
+            limits: parseBox(opt.dataset.limits),
+            countryCodes: opt.dataset.countryCodes || ''
+        };
+    }
+
+    // Keep the map on the chosen area: you can't pan or zoom far away from it.
+    function applyRegionLimits() {
+        const region = state.region;
+        state.map.setMinZoom(0);
+        state.map.setMaxBounds(null);
+        if (!region || !region.limits) return;
+        const padded = region.limits.pad(0.15);
+        state.map.setMaxBounds(padded);
+        state.map.options.maxBoundsViscosity = 0.8;
+        // One zoom level of slack so the whole area always fits on screen.
+        state.map.setMinZoom(Math.max(0, state.map.getBoundsZoom(padded) - 1));
+    }
+
+    function resetMapView() {
+        if (state.region && state.region.bounds) {
+            state.map.fitBounds(state.region.bounds);
+        } else {
+            state.map.setView([20, 0], 2);
         }
     }
 
@@ -99,6 +136,14 @@ document.addEventListener('DOMContentLoaded', () => {
             return [coords.lat, coords.lng];
         }
         return null;
+    }
+
+    function notFoundMessage() {
+        const region = state.region;
+        if (region && region.bounds) {
+            return `Could not find that in ${region.name}. Try a different format or name.`;
+        }
+        return 'Could not find location. Try a different format or name.';
     }
 
     async function handleSearch() {
@@ -149,28 +194,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // ⚡ Bolt Optimization: Caching External API Responses
             // Check cache before fetching to prevent rate limiting and reduce UI latency on repeated queries.
-            if (state.searchCache.has(query)) {
-                const cachedData = state.searchCache.get(query);
+            const region = state.region;
+            const cacheKey = `${region ? region.id : 'world'}|${query}`;
+            if (state.searchCache.has(cacheKey)) {
+                const cachedData = state.searchCache.get(cacheKey);
                 if (cachedData) {
                     placeGuessMarker(cachedData.lat, cachedData.lon, true);
                 } else {
-                    showFeedback('Could not find location. Try a different format or name.', 'error');
+                    showFeedback(notFoundMessage(), 'error');
                 }
                 return;
             }
 
             try {
-                const response = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`);
+                // Only look for places inside the chosen map area.
+                let url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`;
+                if (region && region.countryCodes) {
+                    url += `&countrycodes=${encodeURIComponent(region.countryCodes)}`;
+                } else if (region && region.limits) {
+                    const b = region.limits;
+                    url += `&viewbox=${b.getWest()},${b.getNorth()},${b.getEast()},${b.getSouth()}&bounded=1`;
+                }
+                const response = await fetch(url);
                 const data = await response.json();
 
                 if (data && data.length > 0) {
                     const lat = parseFloat(data[0].lat);
                     const lon = parseFloat(data[0].lon);
-                    state.searchCache.set(query, { lat, lon });
+                    state.searchCache.set(cacheKey, { lat, lon });
                     placeGuessMarker(lat, lon, true);
                 } else {
-                    state.searchCache.set(query, null);
-                    showFeedback('Could not find location. Try a different format or name.', 'error');
+                    state.searchCache.set(cacheKey, null);
+                    showFeedback(notFoundMessage(), 'error');
                 }
             } catch (fetchError) {
                 console.error('Fetch error:', fetchError);
@@ -233,6 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function startGame() {
         state.totalRounds = parseInt(ui.roundSelect.value);
+        state.region = readRegion();
         state.score = 0;
         state.currentQuestionIndex = 0;
 
@@ -241,16 +297,19 @@ document.addEventListener('DOMContentLoaded', () => {
         ui.startBtn.textContent = 'Loading...';
 
         try {
-            const response = await fetch(`/api/questions?count=${state.totalRounds}`);
+            const response = await fetch(`/api/questions?count=${state.totalRounds}&region=${encodeURIComponent(state.region.id)}`);
             state.questions = await response.json();
 
-            if (state.questions.length === 0) {
+            if (!Array.isArray(state.questions) || state.questions.length === 0) {
                 showFeedback("Error: No questions loaded from server.", 'error');
                 ui.startBtn.disabled = false;
                 ui.startBtn.setAttribute('aria-busy', 'false');
                 ui.startBtn.textContent = 'Start Game';
                 return;
             }
+
+            // A small map area may have fewer places than rounds asked for.
+            state.totalRounds = Math.min(state.totalRounds, state.questions.length);
 
             initMap();
             loadQuestion();
@@ -288,11 +347,14 @@ document.addEventListener('DOMContentLoaded', () => {
         ui.submitGuessBtn.disabled = true;
         ui.locationInput.value = '';
 
-        // Reset view to world level
-        state.map.setView([20, 0], 2);
-
         updateStats();
         showScreen('game');
+
+        // Zoom to the chosen map area (or the whole world). Done once the map
+        // is on screen, so Leaflet knows its real size when it picks the zoom.
+        state.map.invalidateSize();
+        applyRegionLimits();
+        resetMapView();
     }
 
     async function submitGuess() {

@@ -31,6 +31,18 @@
             <h2>Welcome to Where In The World!</h2>
             <p>Find the mystery locations on the map. You can place your guess by clicking on the map, or by typing coordinates, a Plus Code, a Geohash, or a place name.</p>
             <div class="settings">
+                <label for="region-select">Map Area:</label>
+                <select id="region-select">
+                    {% for r in regions %}
+                    <option value="{{ r.id }}"
+                        data-bounds="{{ r.bounds | tojson if r.bounds else '' }}"
+                        data-limits="{{ r.limits | tojson if r.limits else '' }}"
+                        data-country-codes="{{ r.country_codes }}"
+                        {% if r.count == 0 %}disabled{% endif %}>{{ r.name }} ({{ r.count }} {{ 'place' if r.count == 1 else 'places' }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="settings">
                 <label for="round-select">Number of Rounds:</label>
                 <select id="round-select">
                     <option value="3">Best of 3</option>

@@ -80,6 +80,147 @@ def load_data():
     return data
 
 
+# --- Map areas -------------------------------------------------------------
+# Each area narrows the game to one part of the world: only questions from
+# that area are asked, the map opens zoomed in on it, and place-name searches
+# stay inside it.
+#
+# A question belongs to an area when its "The Place..." column names a country
+# listed for that area (so "UK" counts for both the UK and Europe). A question
+# whose place isn't a country we know falls back to its coordinates: it belongs
+# to every area whose map box contains it.
+#
+# Boxes are [[south, west], [north, east]] in decimal degrees. "bounds" is the
+# view the map opens on; "limits" (defaults to bounds) is how far you can pan.
+
+_UK = ['uk', 'united kingdom', 'great britain', 'britain', 'gb', 'england',
+       'scotland', 'wales', 'northern ireland']
+_USA = ['usa', 'us', 'united states', 'united states of america', 'america']
+_EUROPE = _UK + [
+    'ireland', 'republic of ireland', 'eire', 'france', 'germany', 'spain',
+    'portugal', 'italy', 'netherlands', 'holland', 'belgium', 'luxembourg',
+    'switzerland', 'austria', 'denmark', 'norway', 'sweden', 'finland',
+    'iceland', 'poland', 'czech republic', 'czechia', 'slovakia', 'hungary',
+    'romania', 'bulgaria', 'greece', 'croatia', 'slovenia', 'serbia',
+    'bosnia', 'bosnia and herzegovina', 'montenegro', 'north macedonia',
+    'macedonia', 'albania', 'kosovo', 'estonia', 'latvia', 'lithuania',
+    'belarus', 'ukraine', 'moldova', 'russia', 'turkey', 'malta', 'cyprus',
+    'monaco', 'andorra', 'liechtenstein', 'san marino', 'vatican',
+    'vatican city', 'channel islands', 'jersey', 'guernsey', 'isle of man',
+    'gibraltar', 'faroe islands',
+]
+_NORTH_AMERICA = _USA + [
+    'canada', 'mexico', 'greenland', 'cuba', 'jamaica', 'bahamas', 'haiti',
+    'dominican republic', 'puerto rico', 'costa rica', 'panama', 'guatemala',
+    'honduras', 'el salvador', 'nicaragua', 'belize', 'barbados',
+    'trinidad and tobago', 'bermuda',
+]
+_SOUTH_AMERICA = [
+    'brazil', 'argentina', 'chile', 'peru', 'colombia', 'venezuela',
+    'ecuador', 'bolivia', 'paraguay', 'uruguay', 'guyana', 'suriname',
+    'french guiana', 'falkland islands',
+]
+_AFRICA = [
+    'egypt', 'morocco', 'algeria', 'tunisia', 'libya', 'sudan', 'south sudan',
+    'ethiopia', 'eritrea', 'somalia', 'djibouti', 'kenya', 'uganda',
+    'tanzania', 'rwanda', 'burundi', 'dr congo', 'drc',
+    'democratic republic of the congo', 'congo', 'republic of the congo',
+    'nigeria', 'ghana', 'senegal', 'gambia', 'mali', 'niger', 'chad',
+    'cameroon', 'gabon', 'angola', 'zambia', 'zimbabwe', 'botswana',
+    'namibia', 'south africa', 'lesotho', 'eswatini', 'swaziland',
+    'mozambique', 'malawi', 'madagascar', 'mauritius', 'seychelles',
+    'cape verde', 'ivory coast', "cote d'ivoire", "côte d'ivoire", 'liberia',
+    'sierra leone', 'guinea', 'guinea-bissau', 'burkina faso', 'benin',
+    'togo', 'mauritania', 'central african republic', 'equatorial guinea',
+    'sao tome and principe', 'comoros', 'western sahara',
+]
+_ASIA = [
+    'china', 'japan', 'india', 'pakistan', 'bangladesh', 'sri lanka', 'nepal',
+    'bhutan', 'maldives', 'afghanistan', 'iran', 'iraq', 'syria', 'lebanon',
+    'israel', 'palestine', 'jordan', 'saudi arabia', 'uae',
+    'united arab emirates', 'qatar', 'bahrain', 'kuwait', 'oman', 'yemen',
+    'turkey', 'russia', 'kazakhstan', 'uzbekistan', 'turkmenistan',
+    'kyrgyzstan', 'tajikistan', 'mongolia', 'north korea', 'south korea',
+    'korea', 'taiwan', 'hong kong', 'macau', 'vietnam', 'thailand',
+    'cambodia', 'laos', 'myanmar', 'burma', 'malaysia', 'singapore',
+    'indonesia', 'philippines', 'brunei', 'east timor', 'timor-leste',
+    'georgia', 'armenia', 'azerbaijan',
+]
+_OCEANIA = [
+    'australia', 'new zealand', 'fiji', 'papua new guinea', 'samoa', 'tonga',
+    'vanuatu', 'solomon islands', 'kiribati', 'tuvalu', 'nauru', 'palau',
+    'micronesia', 'marshall islands', 'new caledonia', 'guam',
+]
+
+REGIONS = [
+    {'id': 'world', 'name': 'The Whole World'},
+    {'id': 'uk', 'name': 'The UK', 'places': _UK, 'country_codes': 'gb',
+     'bounds': [[49.8, -8.7], [60.9, 1.8]]},
+    {'id': 'europe', 'name': 'Europe', 'places': _EUROPE,
+     'bounds': [[34.5, -25.0], [71.5, 45.0]]},
+    {'id': 'usa', 'name': 'The USA', 'places': _USA, 'country_codes': 'us',
+     'bounds': [[24.4, -125.0], [49.4, -66.9]],
+     # Pan as far as Alaska and Hawaii.
+     'limits': [[18.5, -179.9], [71.5, -66.0]]},
+    {'id': 'north-america', 'name': 'North America', 'places': _NORTH_AMERICA,
+     'bounds': [[7.0, -170.0], [83.0, -52.0]]},
+    {'id': 'south-america', 'name': 'South America', 'places': _SOUTH_AMERICA,
+     'bounds': [[-56.0, -82.0], [13.0, -34.0]]},
+    {'id': 'africa', 'name': 'Africa', 'places': _AFRICA,
+     'bounds': [[-35.0, -26.0], [37.5, 58.0]]},
+    {'id': 'asia', 'name': 'Asia', 'places': _ASIA,
+     'bounds': [[-11.0, 25.0], [78.0, 150.0]],
+     'limits': [[-11.0, 25.0], [78.0, 180.0]]},
+    {'id': 'oceania', 'name': 'Australia & Oceania', 'places': _OCEANIA,
+     'bounds': [[-48.0, 110.0], [0.0, 180.0]],
+     'limits': [[-50.0, 110.0], [20.0, 180.0]]},
+]
+REGIONS_BY_ID = {r['id']: r for r in REGIONS}
+for _r in REGIONS:
+    _r['place_set'] = frozenset(_r.get('places', ()))
+    if 'bounds' in _r:
+        _r.setdefault('limits', _r['bounds'])
+_KNOWN_PLACES = frozenset().union(*(r['place_set'] for r in REGIONS))
+
+
+def normalise_place(place):
+    """'The U.S.A. ' -> 'usa', so the CSV's place column matches our lists."""
+    text = (place or '').strip().lower().replace('.', '')
+    if text.startswith('the '):
+        text = text[4:]
+    return ' '.join(text.split())
+
+
+def _in_box(lat, lng, box):
+    (south, west), (north, east) = box
+    return south <= lat <= north and west <= lng <= east
+
+
+def question_in_region(question, region):
+    """True when this question should be asked in this map area."""
+    if 'bounds' not in region:
+        return True  # The whole world.
+    place = normalise_place(question.get('place'))
+    if place in _KNOWN_PLACES:
+        return place in region['place_set']
+    return _in_box(question['lat'], question['lng'], region['limits'])
+
+
+def region_summaries(questions):
+    """The map areas, with how many questions each one has, for the picker."""
+    summaries = []
+    for region in REGIONS:
+        summaries.append({
+            'id': region['id'],
+            'name': region['name'],
+            'count': sum(1 for q in questions if question_in_region(q, region)),
+            'bounds': region.get('bounds'),
+            'limits': region.get('limits'),
+            'country_codes': region.get('country_codes', ''),
+        })
+    return summaries
+
+
 QUESTIONS = load_data()
 QUESTIONS_BY_ID = {q['id']: q for q in QUESTIONS}
 
@@ -107,7 +248,12 @@ def haversine_distance(lat1, lon1, lat2, lon2):
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template('index.html', regions=region_summaries(QUESTIONS))
+
+
+@app.route('/api/regions')
+def get_regions():
+    return jsonify(region_summaries(QUESTIONS))
 
 
 @app.route('/api/questions')
@@ -125,11 +271,18 @@ def get_questions():
         # Sentinel: Fallback to default instead of crashing and leaking stack traces
         count = 5
 
-    if count > len(QUESTIONS):
-        count = len(QUESTIONS)
+    # Only ask questions from the chosen map area (the whole world by default).
+    region = REGIONS_BY_ID.get(request.args.get('region', 'world'))
+    if region is None:
+        return jsonify({'error': 'Unknown map area'}), 400
+    pool = QUESTIONS if region['id'] == 'world' else [
+        q for q in QUESTIONS if question_in_region(q, region)]
+
+    if count > len(pool):
+        count = len(pool)
 
     # Select random questions without duplicates
-    selected = random.sample(QUESTIONS, count)
+    selected = random.sample(pool, count)
 
     # ⚡ Bolt Optimization: Pre-constructed Object References (~22% speedup)
     # Use pre-constructed safe_dict objects if present (or fallback to dict construct for unit tests that mock QUESTIONS)
