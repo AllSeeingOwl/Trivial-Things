@@ -51,6 +51,7 @@ Questions live in `Point It Out.csv` (set `CSV_FILE` to use another file):
 | Answer Area | Optional `left, top, width, height` in percent of the correct picture. Blank means any click on the right picture counts. For an answer in more than one place, or an awkward shape, list several boxes separated by `;`: any of them counts. |
 | Explanation | Shown after the player answers. |
 | Set | Optional. Questions with the same set name share their pictures (later rows can leave Pictures blank) and are played one after another, with the pictures kept in the same order. A game takes at most 5 questions from any one set, so big sets don't take over. |
+| Memorise | Optional. Seconds (1 to 60) to study the labelled picture before the question appears; the player then answers on a blank copy, and the labels come back at the reveal. Only for questions with an answer area, and at least one picture needs a blank copy. Add it to the CSV line by hand. |
 
 ### Sets: several questions on the same pictures
 
@@ -72,6 +73,20 @@ over the answer, and copy the finished CSV line.
 
 Rows with a missing picture or a bad answer area are skipped, and the server
 prints which CSV line was skipped and why.
+
+### Memorise: hide the labels
+
+On a picture full of labels, such as a keyboard or a dartboard, the labels give
+the answer away. Give the question a Memorise value and a **blank copy** of the
+picture: the same picture with the labels removed, the same size, saved next to
+it as `<name>.blank.<ext>` (`clock.svg` → `clock.blank.svg`). The player sees
+the labelled picture for that many seconds (or until they press **Show me
+now**), then the question appears on the blank copy and the timer starts.
+Blank copies are left out of the question maker's picture list.
+
+The starter keyboard, keypads, periodic table, dartboard, chessboard, compass
+and clock all have blank copies: 10 seconds for the keyboard and periodic
+table, 5 for the rest.
 
 ### Starter pictures drawn by code
 
