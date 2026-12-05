@@ -499,3 +499,26 @@ def test_rugby_scale():
     assert xs('five_metre_line') == [at(5), at(95)]
     assert set(xs('goal_posts')) == {at(0), at(100)}
     assert xs('in_goal')[0] < at(0) and xs('in_goal')[1] > at(100)
+
+
+# --- basketball -------------------------------------------------------------------------
+
+def test_basketball_scale():
+    """FIBA court: free-throw line 5.8 m from the baseline, three-point arc 6.75 m from the basket."""
+    from pictures import basketball as b
+    (p,) = b.pictures()
+    assert p.filename == 'basketball_court.svg'
+    width = 2 * b.MARGIN + b.LENGTH * b.SCALE
+
+    def at(metres):
+        return round((b.MARGIN + metres * b.SCALE) / width * 100, 1)
+
+    def xs(name):
+        return sorted(round(centre(box)[0], 1) for box in p.spots[name])
+
+    assert xs('free_throw_line') == [at(5.8), at(b.LENGTH - 5.8)]
+    tops = [box for box in p.spots['three_point_line'] if abs(centre(box)[1] - 50) < 0.5]
+    assert sorted(round(centre(box)[0], 1) for box in tops) == [at(b.BASKET + 6.75), at(b.LENGTH - b.BASKET - 6.75)]
+    assert xs('basket') == [at(b.BASKET), at(b.LENGTH - b.BASKET)]
+    assert set(xs('halfway_line')) == {at(b.LENGTH / 2)}
+    assert len(p.spots['three_point_line']) == 10 and len(p.spots['elbow']) == 4
