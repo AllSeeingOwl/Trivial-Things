@@ -1,0 +1,26 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Sport,Point to where a penalty is taken.,football_pitch.svg,1,penalty_spot,The penalty spot is 11 metres (12 yards) from the goal line.,Football
+Sport,Point to the 'D' on the edge of the penalty area.,,1,penalty_arc,The D keeps every player except the taker at least 9.15 metres (10 yards) from the penalty spot.,Football
+Sport,Point to where the game kicks off.,,1,centre_spot,"Kick-off is from the centre spot, at the start of each half and after every goal.",Football
+Sport,"At kick-off, the team not kicking off must stay outside this until the ball is played. Point to it.",,1,centre_circle,The centre circle has a radius of 9.15 metres (10 yards).,Football
+Sport,Point to the line that marks where a player can't be offside.,,1,halfway_line,"A player can't be offside in their own half, so the halfway line matters for offside.",Football
+Sport,Point to the six-yard box.,,1,goal_area,"The goal area is officially called that, but everyone calls it the six-yard box: it reaches 5.5 metres (6 yards) out.",Football
+Sport,Point to where a goal kick is taken from.,,1,goal_area,A goal kick can be taken from anywhere inside the goal area.,Football
+Sport,Point to the only area where the goalkeeper may handle the ball.,,1,penalty_area,The goalkeeper may only handle the ball inside their own penalty area.,Football
+Sport,Point to the 18-yard box.,,1,penalty_area,The penalty area stretches 16.5 metres (18 yards) out from the goal line.,Football
+Sport,A foul inside this area by the defending side gives away a penalty. Point to it.,,1,penalty_area,A direct free-kick offence by a defender inside their own penalty area is a penalty.,Football
+Sport,Point to where a corner kick is taken.,,1,corner_arc,Corners are taken from inside the small quarter-circle at each corner flag.,Football
+Sport,The ball goes out over this line and play restarts with a throw-in. Point to it.,,1,touchline,Throw-ins are taken where the ball crosses a touchline.,Football
+Sport,"The ball goes out over this line, last touched by an attacker. Point to it.",,1,goal_line,"Over the goal line off an attacker gives a goal kick; off a defender, a corner.",Football
+Sport,Point to a goal.,,1,goal,A full-size goal is 8 yards wide and 8 feet high (7.32 by 2.44 metres).,Football
+Sport,Point to the longest lines on the pitch.,,1,touchline,"The touchlines run the length of the pitch, between 90 and 120 metres for most adult games.",Football
+Sport,Point to the mark that is 12 yards from goal.,,1,penalty_spot,"The penalty spot is 12 yards (11 metres) out, in the middle of the goal.",Football
+Sport,Point to where the corner flags stand.,,1,corner_arc,"Every corner has a flag at least 1.5 metres high, so players can see the corners.",Football
+Sport,Point to the halfway line.,,1,halfway_line,The halfway line splits the pitch into each team's half.,Football
+Sport,Point to the box first marked out on pitches in 1902.,,1,penalty_area,The rectangular penalty area and goal area were first marked in 1902; the D followed in 1937.,Football
+Sport,Point to the part of the pitch where 'parking the bus' happens.,,1,goal_area; penalty_area,Parking the bus means packing defenders in front of your own goal.,Football
+Sport,Point to where a goalkeeper stands for a penalty.,,1,goal,"The goalkeeper must stay on the goal line, between the posts, until the ball is kicked.",Football
+Sport,"Point to the area where, since 2019, a dropped ball always goes to the defending goalkeeper.",,1,penalty_area,"If play stops with the ball in the penalty area, the referee drops it for the defending goalkeeper.",Football
+Sport,Point to the 'mark' a player stands on to take a spot kick in a shoot-out.,,1,penalty_spot,In a penalty shoot-out every kick is taken from the penalty spot.,Football
+Sport,Point to where the whole of the ball must cross the line for a goal to count.,,1,goal,The whole ball must cross the goal line between the posts and under the bar.,Football
+Sport,Point to the line an assistant referee patrols with a flag.,,1,touchline,"Each assistant referee runs along one touchline, watching for offside and the ball going out.",Football

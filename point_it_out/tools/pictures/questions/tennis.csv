@@ -1,0 +1,26 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Sport,Point to the net.,tennis_court.svg,1,net,The net is 3 feet (0.914 m) high in the middle.,Tennis
+Sport,The net is 3 feet high in the middle. Point to where it's higher: 3 feet 6 inches.,,1,net_post,"The net sags towards the middle, so it's 3 feet 6 inches (1.07 m) at the posts.",Tennis
+Sport,A let is called when a serve clips this and still lands in. Point to it.,,1,net,"A serve that touches the net and lands in the right box is a let, and is served again.",Tennis
+Sport,A drop shot barely clears this. Point to it.,,1,net,A good drop shot just clears the net and dies before the opponent can reach it.,Tennis
+Sport,Point to the tramlines.,,1,tramlines,"The tramlines, or doubles alleys, are only part of the court in doubles.",Tennis
+Sport,"In singles, a ball that lands here is out. Point to it.",,1,tramlines,"Singles uses the inner sidelines, so the tramlines are out.",Tennis
+Sport,"In doubles, a serve that lands here is out, even though it's in during a rally. Point to it.",,1,tramlines,"Serves must land in the service box, which never includes the tramlines.",Tennis
+Sport,Point to no man's land.,,1,no_mans_land,The area between the service line and the baseline. A player caught there gets balls at their feet.,Tennis
+Sport,Point to the T.,,1,the_t,The T is where the centre service line meets the service line. Serving 'down the T' aims right at it.,Tennis
+Sport,Point to a centre mark.,,1,centre_mark,The server must stand behind the baseline between the centre mark and the sideline.,Tennis
+Sport,Point to a baseline.,,1,baseline,The baseline marks the back of the court. Players who rally from here are called baseliners.,Tennis
+Sport,Point to a service line.,,1,service_line,"The service line marks the back of the service boxes, 6.4 metres from the net.",Tennis
+Sport,Point to a centre service line.,,1,centre_service_line,The centre service line splits the service area into the left and right boxes.,Tennis
+Sport,Point to where the chair umpire sits.,,1,umpire_chair,"The chair umpire sits high up, level with the net, to see both ends of the court.",Tennis
+Sport,A foot fault: the server touched this line before hitting the ball. Point to it.,,1,baseline,The server's feet must stay behind the baseline until the racket hits the ball.,Tennis
+Sport,"With Hawk-Eye, a ball touching the line is in. Point to the line a deep groundstroke must land on or inside.",,1,baseline,Any part of the ball touching the line counts as in.,Tennis
+Sport,The player at the bottom serves the first point of a game. Point to where the serve must land.,,1,far_deuce_box,"The first point is served from the right of the centre mark, diagonally into the opposite service box.",Tennis
+Sport,The player at the bottom is serving at 15-0. Point to where the serve must land.,,1,far_ad_box,"The server switches sides after every point, so the second point goes from the left into the left-hand box opposite.",Tennis
+Sport,The player at the bottom is serving at 30-0. Point to where the serve must land.,,1,far_deuce_box,"Two points played, so the server is back on the right, serving diagonally across.",Tennis
+Sport,The player at the top serves the first point of a game. Point to where the serve must land.,,1,near_deuce_box,"From the top player's right, diagonally across, into the box on the right of the player at the bottom.",Tennis
+Sport,The player at the top is serving at 40-30. Point to where the serve must land.,,1,near_ad_box,"Five points played, so the server is on their left, serving into the box on the left of the player at the bottom.",Tennis
+Sport,The player at the bottom is serving at advantage. Point to where the serve must land.,,1,far_ad_box,"Advantage points are always served from the left, which is why it's called the ad court.",Tennis
+Sport,Point to the deuce court of the player at the top.,,1,far_deuce_box,The deuce court is each player's right-hand side. Deuce is always served from it.,Tennis
+Sport,Point to the ad court of the player at the bottom.,,1,near_ad_box,"The ad court is each player's left-hand side, where advantage points are played.",Tennis
+Sport,Point to the posts that hold up the net.,,1,net_post,In doubles the posts stand 0.914 metres outside the doubles sidelines.,Tennis

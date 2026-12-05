@@ -351,3 +351,127 @@ def test_bars_add_up():
     assert len(music.BARS) == 4
     for bar in music.BARS:
         assert sum(note[1] for note in bar) == 4
+
+
+# --- cricket ------------------------------------------------------------------------
+
+def test_cricket_sides():
+    """Right-handed batter facing up the picture: off side on the right, leg side on the left."""
+    from pictures import cricket
+    (p,) = cricket.pictures()
+    assert p.filename == 'cricket_field.svg'
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    bx, by = c['batter']
+    for name in ['slips', 'gully', 'point', 'cover', 'extra_cover', 'mid_off', 'silly_mid_off', 'third_man',
+                 'deep_cover', 'long_off']:
+        assert c[name][0] > bx, name
+    for name in ['leg_slip', 'short_leg', 'square_leg', 'midwicket', 'mid_on', 'fine_leg', 'deep_square_leg',
+                 'deep_midwicket', 'long_on']:
+        assert c[name][0] < bx, name
+    for name in ['wicketkeeper', 'slips', 'gully', 'leg_slip', 'third_man', 'fine_leg']:
+        assert c[name][1] > by, f'{name} should be behind the batter'
+    for name in ['bowler', 'mid_off', 'mid_on', 'long_off', 'long_on', 'cover', 'midwicket']:
+        assert c[name][1] < by, f'{name} should be in front of the batter'
+
+    def dist(name):
+        return ((c[name][0] - bx) ** 2 + (c[name][1] - by) ** 2) ** 0.5
+    for close, deep in [('mid_off', 'long_off'), ('mid_on', 'long_on'), ('square_leg', 'deep_square_leg'),
+                        ('cover', 'deep_cover'), ('midwicket', 'deep_midwicket'), ('slips', 'third_man')]:
+        assert dist(close) < dist(deep), deep
+    assert len(p.spots['slips']) == 3 and len(p.spots['umpire']) == 2
+
+
+# --- football ------------------------------------------------------------------------
+
+def test_football_scale():
+    from pictures import football as f
+    (p,) = f.pictures()
+    assert p.filename == 'football_pitch.svg'
+    width = f.MARGIN * 2 + f.LENGTH * f.SCALE
+
+    def x_px(name, i=0):
+        return centre(p.spots[name][i])[0] * width / 100
+
+    spots_x = sorted(x_px('penalty_spot', i) for i in range(2))
+    assert abs(spots_x[0] - (f.MARGIN + 11 * f.SCALE)) < 1
+    assert abs(spots_x[1] - (f.MARGIN + (f.LENGTH - 11) * f.SCALE)) < 1
+    circle = p.spots['centre_circle'][0]
+    assert abs(circle[2] * width / 100 - 2 * 9.15 * f.SCALE) < 2
+    assert abs(x_px('centre_spot') - width / 2) < 1
+    for name, count in [('penalty_area', 2), ('goal_area', 2), ('penalty_arc', 2), ('corner_arc', 4), ('goal', 2),
+                        ('touchline', 2), ('halfway_line', 2), ('goal_line', 4)]:
+        assert len(p.spots[name]) == count, name
+
+
+# --- tennis --------------------------------------------------------------------------
+
+def test_tennis_boxes():
+    """The near player (bottom) faces up; their right, the deuce court, is on the picture's right."""
+    from pictures import tennis
+    (p,) = tennis.pictures()
+    assert p.filename == 'tennis_court.svg'
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    net_y = c['net'][1]
+    assert c['near_deuce_box'][0] > c['near_ad_box'][0]
+    assert c['far_deuce_box'][0] < c['far_ad_box'][0]
+    for name in ['near_deuce_box', 'near_ad_box']:
+        assert c[name][1] > net_y
+    for name in ['far_deuce_box', 'far_ad_box']:
+        assert c[name][1] < net_y
+    for name, count in [('tramlines', 4), ('baseline', 4), ('service_line', 4), ('the_t', 2), ('centre_mark', 2),
+                        ('no_mans_land', 2), ('centre_service_line', 2), ('net_post', 2)]:
+        assert len(p.spots[name]) == count, name
+    assert 'umpire_chair' in p.spots
+
+
+# --- snooker -------------------------------------------------------------------------
+
+def test_snooker_spots():
+    """Baulk end on the left. Seen from there, the D runs green, brown, yellow from left to right,
+    which is top to bottom in the picture."""
+    from pictures import snooker
+    (p,) = snooker.pictures()
+    assert p.filename == 'snooker_table.svg'
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    assert c['green'][1] < c['brown'][1] < c['yellow'][1]
+    assert abs(c['green'][0] - c['brown'][0]) < 0.5 and abs(c['yellow'][0] - c['brown'][0]) < 0.5
+    assert abs(c['blue'][0] - 50) < 0.5 and abs(c['blue'][1] - 50) < 0.5
+    assert c['blue'][0] < c['pink'][0] < c['reds'][0] < c['black'][0] < c['top_cushion'][0]
+    assert c['baulk_cushion'][0] < c['brown'][0] < c['blue'][0]
+    assert len(snooker.red_positions()) == 15
+    assert len(p.spots['corner_pocket']) == 4 and len(p.spots['middle_pocket']) == 2
+
+
+# --- darts ----------------------------------------------------------------------------
+
+def test_dartboard_order():
+    import math
+    from pictures import darts
+    (p,) = darts.pictures()
+    assert p.filename == 'dartboard.svg'
+    order = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5]
+    assert darts.ORDER == order
+    for i, n in enumerate(order):
+        for kind in ('number', 'treble', 'double'):
+            cx, cy = centre(p.spots[f'{kind}_{n}'][0])
+            bearing = math.degrees(math.atan2(cx - 50, 50 - cy)) % 360
+            assert abs((bearing - i * 18 + 180) % 360 - 180) < 1, f'{kind}_{n}'
+    assert len(p.spots['outer_bull']) == 4 and 'bull' in p.spots
+
+
+# --- golf -------------------------------------------------------------------------------
+
+def test_golf_layout():
+    from pictures import golf
+    (p,) = golf.pictures()
+    assert p.filename == 'golf_hole.svg'
+    c = {name: centre(boxes[0]) for name, boxes in p.spots.items()}
+    assert c['tee'][1] > 80 and c['green'][1] < 25
+    g_left, g_top, g_w, g_h = p.spots['green'][0]
+    fx, fy = c['flag']
+    assert g_left < fx < g_left + g_w and g_top < fy < g_top + g_h
+    gb_x, gb_y = c['greenside_bunker']
+    assert ((gb_x - c['green'][0]) ** 2 + (gb_y - c['green'][1]) ** 2) ** 0.5 < 25
+    assert c['green'][1] < c['fairway_bunker'][1] < c['tee'][1]
+    for name in ['fairway', 'rough', 'water', 'trees', 'out_of_bounds']:
+        assert name in p.spots
