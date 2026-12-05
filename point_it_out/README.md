@@ -76,8 +76,8 @@ prints which CSV line was skipped and why.
 ### Starter pictures drawn by code
 
 Some starter sets (the UK keyboard, phone and calculator keypads, a formal
-dinner setting and the back of a PC) are drawn by small Python scripts in
-`tools/pictures/`. Each script draws its picture and names the spots on it
+dinner setting, the back of a PC, the periodic table, the human body, a compass
+rose and music staves) are drawn by small Python scripts in `tools/pictures/`. Each script draws its picture and names the spots on it
 ("key_g", "fish_knife"), so the questions in `tools/pictures/questions/` say
 which spot is the answer instead of giving coordinates. Their **Spot** column
 takes one or more spot names separated by `;`; the other columns are as above.

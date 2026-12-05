@@ -266,3 +266,88 @@ def test_pc_back_layout():
         assert name in p.spots
     assert len(p.spots['usb_a']) >= 2
     assert set(p.containers) == {'power_supply', 'graphics_card'}
+
+
+# --- periodic table -------------------------------------------------------------
+
+def test_periodic_table_positions():
+    import importlib.util
+    from pictures import periodic_table
+    (p,) = periodic_table.pictures()
+    assert p.filename == 'periodic_table.svg'
+    spec = importlib.util.spec_from_file_location(
+        'elements_dict', os.path.join(os.path.dirname(HERE), 'periodic_name', 'elements_dict.py'))
+    elements = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(elements)
+    assert [s for s in periodic_table.SYMBOLS] == [e['symbol'] for e in elements.ELEMENTS][:118]
+    assert len([n for n in p.spots if n.startswith('el_')]) == 118
+    expected = {'H': (1, 1), 'He': (18, 1), 'Li': (1, 2), 'Fe': (8, 4), 'Au': (11, 6), 'Og': (18, 7),
+                'Lu': (3, 6), 'Lr': (3, 7), 'La': (4, 9), 'Ce': (5, 9), 'Yb': (17, 9), 'Ac': (4, 10),
+                'No': (17, 10), 'Ba': (2, 6), 'Ra': (2, 7), 'Hf': (4, 6), 'Rf': (4, 7)}
+    for symbol, place in expected.items():
+        assert periodic_table.position(periodic_table.SYMBOLS.index(symbol) + 1) == place, symbol
+
+
+# --- human body -------------------------------------------------------------------
+
+def test_body_sides():
+    """Seen from the front: the person's right is the viewer's left (smaller x)."""
+    from pictures import human_body
+    (p,) = human_body.pictures()
+    assert p.filename == 'human_body.svg'
+    x = {name: centre(boxes[0])[0] for name, boxes in p.spots.items()}
+    y = {name: centre(boxes[0])[1] for name, boxes in p.spots.items()}
+    middle = 50
+    assert x['liver'] < middle < x['stomach']
+    assert x['spleen'] > middle
+    assert middle < x['heart'] < x['spleen']
+    assert x['appendix'] < middle and y['appendix'] > y['stomach']
+    assert x['gallbladder'] < middle
+    assert len(p.spots['kidneys']) == 2 and len(p.spots['lungs']) >= 2
+    assert y['brain'] < y['heart'] < y['stomach'] < y['bladder']
+    for name in ['skull', 'jaw', 'collarbone', 'breastbone', 'upper_arm', 'elbow', 'wrist', 'thigh', 'knee',
+                 'shin', 'ankle', 'pancreas', 'small_intestine', 'large_intestine', 'thyroid']:
+        assert name in p.spots
+
+
+# --- compass rose ----------------------------------------------------------------
+
+def test_compass_points_go_clockwise():
+    import math
+    from pictures import compass
+    (p,) = compass.pictures()
+    assert p.filename == 'compass_rose.svg'
+    names = ['n', 'nne', 'ne', 'ene', 'e', 'ese', 'se', 'sse', 's', 'ssw', 'sw', 'wsw', 'w', 'wnw', 'nw', 'nnw']
+    for i, name in enumerate(names):
+        cx, cy = centre(p.spots[f'dir_{name}'][0])
+        # Percent units on a square picture: bearing measured clockwise from straight up.
+        bearing = math.degrees(math.atan2(cx - 50, 50 - cy)) % 360
+        assert abs(bearing - i * 22.5) < 1, name
+
+
+# --- music -------------------------------------------------------------------------
+
+def test_staves_order():
+    from pictures import music
+    staves, bar = music.pictures()
+    assert (staves.filename, bar.filename) == ('music_staves.svg', 'music_bar.svg')
+    y = {name: centre(boxes[0])[1] for name, boxes in staves.spots.items()}
+    treble = ['treble_line_e', 'treble_space_f', 'treble_line_g', 'treble_space_a', 'treble_line_b',
+              'treble_space_c', 'treble_line_d', 'treble_space_e', 'treble_line_f']
+    bass = ['bass_line_g', 'bass_space_a', 'bass_line_b', 'bass_space_c', 'bass_line_d', 'bass_space_e',
+            'bass_line_f', 'bass_space_g', 'bass_line_a']
+    for names in (treble, bass):
+        heights = [y[n] for n in names]
+        assert heights == sorted(heights, reverse=True), names   # each one higher up the page
+    assert y['treble_line_e'] < y['middle_c'] < y['bass_line_a']
+    assert {'treble_clef', 'bass_clef'} <= set(staves.spots)
+    for name in ['key_signature', 'time_signature', 'semibreve', 'minim', 'dotted_minim', 'crotchet',
+                 'crotchet_rest', 'quavers', 'semiquavers', 'minim_rest', 'barline', 'final_barline']:
+        assert name in bar.spots, name
+
+
+def test_bars_add_up():
+    from pictures import music
+    assert len(music.BARS) == 4
+    for bar in music.BARS:
+        assert sum(note[1] for note in bar) == 4

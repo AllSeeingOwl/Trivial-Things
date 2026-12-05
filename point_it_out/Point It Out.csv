@@ -319,3 +319,115 @@ Computers,Point to the graphics card.,,1,"6.19, 81.5, 87.62, 7.25","The graphics
 Computers,"Your monitor should plug into the graphics card, not the motherboard. Point to an HDMI port on the graphics card.",,1,"10.48, 83.75, 11.9, 2.5","With a graphics card fitted, the motherboard's own video ports often aren't used.",Back of a PC
 Computers,Point to a DisplayPort on the graphics card.,,1,"26.67, 83.62, 10.95, 2.75; 41.9, 83.62, 10.95, 2.75","Graphics cards often have several DisplayPorts, for running more than one monitor.",Back of a PC
 Computers,Point to the blank covers you'd remove to add another card later.,,1,"6.19, 89.75, 87.62, 7.75","Each cover comes off so a new expansion card, such as a sound card or a network card, can fit in its slot.",Back of a PC
+Science,Point to iron.,periodic_table.svg,1,"39.33, 33.09, 5.11, 9.56","Fe comes from the Latin word for iron, ferrum.",Periodic Table
+Science,Point to gold.,,1,"55.56, 53.31, 5.11, 9.56","Au comes from the Latin word for gold, aurum.",Periodic Table
+Science,Point to lead.,,1,"71.78, 53.31, 5.11, 9.56","Pb comes from plumbum, which also gives us 'plumber': Roman water pipes were made of lead.",Periodic Table
+Science,Point to sodium.,,1,"1.47, 22.98, 5.11, 9.56","Na comes from natrium, the element's Latin name.",Periodic Table
+Science,"Point to potassium, plentiful in bananas.",,1,"1.47, 33.09, 5.11, 9.56","K comes from kalium, the element's Latin name.",Periodic Table
+Science,Point to silver.,,1,"55.56, 43.2, 5.11, 9.56",Ag comes from argentum. Argentina was named after silver.,Periodic Table
+Science,Point to tin.,,1,"71.78, 43.2, 5.11, 9.56","Sn comes from stannum, the Latin for tin.",Periodic Table
+Science,"Point to tungsten, the metal in old light-bulb filaments.",,1,"28.52, 53.31, 5.11, 9.56","W comes from wolfram, tungsten's other name.",Periodic Table
+Science,"Point to copper, named after the island of Cyprus.",,1,"55.56, 33.09, 5.11, 9.56","Cu comes from cuprum, from the Latin name for Cyprus, where the Romans mined copper.",Periodic Table
+Science,"Point to calcium, which keeps bones strong.",,1,"6.88, 33.09, 5.11, 9.56","Ca for calcium, from the Latin calx, meaning lime.",Periodic Table
+Science,Point to the only metal that's liquid at room temperature.,,1,"60.96, 53.31, 5.11, 9.56","Mercury's symbol Hg comes from hydrargyrum, meaning 'liquid silver'.",Periodic Table
+Science,Point to the only non-metal that's liquid at room temperature.,,1,"88, 33.09, 5.11, 9.56",Bromine is a dark red-brown liquid that gives off a choking vapour.,Periodic Table
+Science,Point to the lightest element.,,1,"1.47, 2.76, 5.11, 9.56",Hydrogen is number 1: one proton and one electron.,Periodic Table
+Science,Point to the gas that makes up most of the air.,,1,"77.19, 12.87, 5.11, 9.56",Nitrogen is about 78% of the air. Oxygen is only about 21%.,Periodic Table
+Science,Point to the most common element in the Earth's crust.,,1,"82.6, 12.87, 5.11, 9.56","Oxygen makes up nearly half the Earth's crust by weight, locked up in rocks.",Periodic Table
+Science,Point to the element named after the Sun.,,1,"93.41, 2.76, 5.11, 9.56","Helium, from the Greek helios, was spotted in sunlight in 1868, before it was found on Earth.",Periodic Table
+Science,Point to the element named after the Moon.,,1,"82.6, 33.09, 5.11, 9.56","Selenium comes from selene, the Greek for Moon.",Periodic Table
+Science,Point to the element named after the planet Uranus.,,1,"33.92, 87.68, 5.11, 9.56","Uranium was named in 1789, eight years after Uranus was discovered.",Periodic Table
+Science,Point to an element named after a country.,,1,"1.47, 63.42, 5.11, 9.56; 71.78, 33.09, 5.11, 9.56; 82.6, 53.31, 5.11, 9.56; 66.37, 33.09, 5.11, 9.56; 39.33, 43.2, 5.11, 9.56; 66.37, 63.42, 5.11, 9.56","Francium (France), germanium (Germany), polonium (Poland), gallium (Gaul, old France), ruthenium (Russia) and nihonium (Japan) all count.",Periodic Table
+Science,Point to the element named after Albert Einstein.,,1,"71.78, 87.68, 5.11, 9.56","Einsteinium, number 99, was found in the debris of the first hydrogen bomb test in 1952.",Periodic Table
+Science,Point to the element named after Marie and Pierre Curie.,,1,"55.56, 87.68, 5.11, 9.56","Curium, number 96, honours the Curies' work on radioactivity.",Periodic Table
+Science,Point to the element named after the man who drew up the periodic table.,,1,"82.6, 87.68, 5.11, 9.56","Mendelevium is named after Dmitri Mendeleev, who published his table in 1869.",Periodic Table
+Science,Point to the heaviest element on the table.,,1,"93.41, 63.42, 5.11, 9.56","Oganesson, number 118, is named after Yuri Oganessian, one of only two people to have an element named after them while still alive.",Periodic Table
+Science,"Four elements are named after the same Swedish village, Ytterby. Point to any of them.",,1,"12.29, 43.2, 5.11, 9.56; 60.96, 77.57, 5.11, 9.56; 77.19, 77.57, 5.11, 9.56; 88, 77.57, 5.11, 9.56","Yttrium, terbium, erbium and ytterbium all come from minerals found in a quarry at Ytterby.",Periodic Table
+Science,Point to the element named after a village in Scotland.,,1,"6.88, 43.2, 5.11, 9.56","Strontium is named after Strontian, in the Highlands, where it was first found in the lead mines.",Periodic Table
+Science,Point to the element named after a mischievous goblin.,,1,"44.74, 33.09, 5.11, 9.56","Cobalt comes from kobold, a goblin that German miners blamed for troublesome ores.",Periodic Table
+Science,Point to the element diamonds are made of.,,1,"71.78, 12.87, 5.11, 9.56","Diamond and pencil 'lead' (graphite) are both pure carbon, arranged differently.",Periodic Table
+Science,Point to the element behind the name Silicon Valley.,,1,"71.78, 22.98, 5.11, 9.56",Silicon is used to make computer chips.,Periodic Table
+Science,Point to the element that joins sodium to make table salt.,,1,"88, 22.98, 5.11, 9.56",Table salt is sodium chloride: sodium and chlorine.,Periodic Table
+Science,"Point to the element in fluoride, added to some tap water and toothpaste.",,1,"88, 12.87, 5.11, 9.56","Fluoride, made from fluorine, helps protect teeth from decay.",Periodic Table
+Science,Point to the gas that glows red-orange in classic advertising signs.,,1,"93.41, 12.87, 5.11, 9.56",Neon glows red-orange; other colours of 'neon' sign use other gases or coloured tubes.,Periodic Table
+Science,Point to the organ that pumps blood around the body.,human_body.svg,1,"47.73, 28.84, 13.18, 7.91","The heart beats around 100,000 times a day.",Human Body
+Science,"The heart is on the left, isn't it? Point to where it really sits.",,1,"47.73, 28.84, 13.18, 7.91","The heart sits in the middle of the chest, tilted towards the person's left. In this front view, their left is on your right.",Human Body
+Science,Point to the body's largest internal organ.,,1,"31.36, 37.44, 20.45, 6.05",The liver is the biggest organ inside the body; the skin is the biggest organ overall.,Human Body
+Science,Point to the only organ that can grow back after part of it is removed.,,1,"31.36, 37.44, 20.45, 6.05","The liver can regrow to full size from as little as a quarter of it, which is why living people can donate part of theirs.",Human Body
+Science,Point to the organ where food is churned with acid.,,1,"52.73, 37.21, 12.73, 6.05","Stomach acid is strong enough to dissolve some metals, so the stomach protects its own lining with mucus.",Human Body
+Science,Point to the small organ that stores bile from the liver.,,1,"39.77, 43.49, 5.45, 2.67","The gallbladder stores bile, which helps digest fat. Gallstones form there.",Human Body
+Science,Point to the organs that filter your blood and make urine.,,1,"32.95, 43.95, 5.91, 3.95; 60.45, 43.26, 5.91, 3.95",The two kidneys filter all your blood many times a day. You can live with just one.,Human Body
+Science,Point to the organ that makes insulin.,,1,"45.45, 45.12, 14.55, 2.56","The pancreas makes insulin, which controls blood sugar. Diabetes happens when that goes wrong.",Human Body
+Science,"Point to the organ, on the person's left, that filters old red blood cells.",,1,"66.36, 36.74, 4.55, 5.58",The spleen recycles old red blood cells and helps fight infection. People can live without it.,Human Body
+Science,Point to the organs that take in oxygen when you breathe.,,1,"31.82, 20.35, 15, 16.86; 53.64, 20.35, 15, 8.02; 61.36, 28.6, 7.27, 8.6","The left lung is smaller than the right, to make room for the heart.",Human Body
+Science,Point to the longest part of the digestive system.,,1,"40, 50.93, 20, 7.44","Despite its name, the small intestine is several metres long, much longer than the large intestine.",Human Body
+Science,Point to the large intestine.,,1,"34.09, 48.14, 31.82, 2.56; 33.64, 50.93, 5.45, 7.67; 60.91, 50.93, 5.45, 7.67",The large intestine is wider but much shorter than the small intestine: about 1.5 metres.,Human Body
+Science,Point to the small pouch that sometimes has to be removed in an emergency operation.,,1,"34.09, 58.72, 5, 2.79","Appendicitis is when the appendix becomes inflamed. It sits low on the person's right, which is your left in this view.",Human Body
+Science,Point to the organ that stores urine.,,1,"45.45, 58.6, 9.09, 2.79",An adult bladder holds about half a litre comfortably.,Human Body
+Science,Point to the butterfly-shaped gland in the neck.,,1,"46.36, 15.12, 7.27, 2.56",The thyroid controls how fast the body uses energy.,Human Body
+Science,Point to the organ that uses about a fifth of the body's energy.,,1,"41.36, 4.07, 17.27, 6.28",The brain is about 2% of body weight but uses about 20% of its energy.,Human Body
+Science,Point to the cranium.,,1,"38.64, 2.56, 22.73, 11.63",The cranium is the part of the skull that encloses the brain.,Human Body
+Science,Point to the mandible.,,1,"43.18, 11.4, 13.64, 2.79","The mandible, or lower jaw, is the only bone in the skull that moves.",Human Body
+Science,Point to the clavicle.,,1,"29.55, 17.44, 17.73, 2.56; 52.73, 17.44, 17.73, 2.56","The clavicle, or collarbone, is one of the most commonly broken bones.",Human Body
+Science,Point to the sternum.,,1,"47.73, 20.35, 5, 8.02","The sternum, or breastbone, is where the ribs join at the front.",Human Body
+Science,Point to where the humerus is.,,1,"18.64, 20.35, 8.18, 13.02; 73.18, 20.35, 8.18, 13.02",The humerus is the upper arm bone. The 'funny bone' isn't a bone at all: it's a nerve at the elbow.,Human Body
+Science,Point to where you'd hit your 'funny bone'.,,1,"18.64, 33.72, 8.18, 3.49; 73.18, 33.72, 8.18, 3.49","The tingle comes from the ulnar nerve, which runs close to the skin at the back of the elbow.",Human Body
+Science,Point to where the carpals are.,,1,"18.86, 49.77, 7.73, 2.79; 73.41, 49.77, 7.73, 2.79",The wrist has eight small bones called carpals.,Human Body
+Science,"Point to where the femur is, the longest bone in the body.",,1,"33.64, 61.63, 14.55, 12.33; 51.82, 61.63, 14.55, 12.33","The femur, or thigh bone, is the longest and strongest bone in the body.",Human Body
+Science,Point to the patella.,,1,"34.55, 74.42, 12.73, 4.19; 52.73, 74.42, 12.73, 4.19",The patella is the kneecap.,Human Body
+Science,Point to where the tibia is.,,1,"35.45, 79.07, 10.91, 12.09; 53.64, 79.07, 10.91, 12.09","The tibia is the shin bone, the second longest bone in the body.",Human Body
+Science,Point to where the Achilles tendon is.,,1,"35.91, 91.86, 10, 3.02; 54.09, 91.86, 10, 3.02","The Achilles tendon joins the calf muscle to the heel bone, at the back of the ankle.",Human Body
+Geography,Point to north-east.,compass_rose.svg,1,"64.78, 25.89, 9.33, 9.33",North-east is halfway between north and east.,Compass
+Geography,Point to south-west.,,1,"25.89, 64.78, 9.33, 9.33",South-west is halfway between south and west.,Compass
+Geography,Point to north-north-east.,,1,"53.86, 28.16, 7.33, 7.33",North-north-east is halfway between north and north-east.,Compass
+Geography,Point to west-south-west.,,1,"28.16, 53.86, 7.33, 7.33",West-south-west is halfway between west and south-west.,Compass
+Geography,Point to east-south-east.,,1,"64.5, 53.86, 7.33, 7.33",East-south-east is halfway between east and south-east.,Compass
+Geography,Point to the point exactly halfway between south and south-west.,,1,"38.81, 64.5, 7.33, 7.33",That's south-south-west.,Compass
+Geography,'Never Eat Shredded Wheat.' Point to the direction for 'Wheat'.,,1,"6.67, 44.17, 11.67, 11.67","Going clockwise from the top: North, East, South, West.",Compass
+Geography,You face north and turn 90° clockwise. Point to the way you now face.,,1,"81.67, 44.17, 11.67, 11.67",A quarter turn clockwise from north is east.,Compass
+Geography,"You face north and turn three-quarters of the way round, clockwise. Point to the way you now face.",,1,"6.67, 44.17, 11.67, 11.67",270° clockwise from north is west.,Compass
+Geography,You face south-east and turn right round to face the opposite way. Point to the way you now face.,,1,"25.89, 25.89, 9.33, 9.33",The opposite of south-east is north-west.,Compass
+Geography,Point to the direction opposite north-north-east.,,1,"38.81, 64.5, 7.33, 7.33",Swap every N for S and every E for W: north-north-east becomes south-south-west.,Compass
+Geography,Point to a bearing of 045°.,,1,"64.78, 25.89, 9.33, 9.33","Bearings are measured clockwise from north, so 045° is north-east.",Compass
+Geography,Point to a bearing of 135°.,,1,"64.78, 64.78, 9.33, 9.33","Bearings are measured clockwise from north, so 135° is south-east.",Compass
+Geography,Point to a bearing of 292.5°.,,1,"28.16, 38.81, 7.33, 7.33","270° is west and 315° is north-west, so 292.5° is west-north-west.",Compass
+Geography,A westerly wind is blowing. Point to the direction it's blowing towards.,,1,"81.67, 44.17, 11.67, 11.67","Winds are named after where they come from, so a westerly blows from the west towards the east.",Compass
+Geography,Britain's prevailing wind blows in off the Atlantic. Point to the direction it usually comes from.,,1,"25.89, 64.78, 9.33, 9.33",The prevailing wind in Britain is south-westerly.,Compass
+Geography,"Seen from Britain, point to where the sun is when it's at its highest in the sky.",,1,"44.17, 81.67, 11.67, 11.67","North of the tropics, the sun is due south when it's highest.",Compass
+Geography,"On midsummer's day in Britain, point to where the sun rises.",,1,"64.78, 25.89, 9.33, 9.33","In midsummer the sun rises well north of east, in the north-east.",Compass
+Geography,"On midsummer's day in Britain, point to where the sun sets.",,1,"25.89, 25.89, 9.33, 9.33","In midsummer the sun sets in the north-west, which is why summer evenings last so long.",Compass
+Geography,"On midwinter's day in Britain, point to where the sun rises.",,1,"64.78, 64.78, 9.33, 9.33",In midwinter the sun rises in the south-east and stays low in the southern sky.,Compass
+Geography,Point to the direction a compass needle points.,,1,"44.17, 6.67, 11.67, 11.67","It points to magnetic north, which isn't quite the same as true north, and slowly wanders.",Compass
+Geography,"From Britain, point to the direction you'd look to see the Northern Lights.",,1,"44.17, 6.67, 11.67, 11.67","The aurora appears over the far north, so from Britain you look north.",Compass
+Geography,Point to the direction in the name of the Nor'easter storms that batter the east coast of America.,,1,"64.78, 25.89, 9.33, 9.33",A nor'easter is named after its strong north-easterly winds.,Compass
+Geography,Point to the direction you'd travel from London to Edinburgh.,,1,"44.17, 6.67, 11.67, 11.67; 38.81, 28.16, 7.33, 7.33",Edinburgh is a little west of due north from London.,Compass
+Geography,Point to the direction you'd travel from London to Bristol.,,1,"6.67, 44.17, 11.67, 11.67",Bristol is almost due west of London.,Compass
+Geography,Point to the direction you'd travel from London to Paris.,,1,"53.86, 64.5, 7.33, 7.33; 64.78, 64.78, 9.33, 9.33","Paris is south-south-east of London, about 340 km away.",Compass
+Geography,Point to the direction that's 180° from west.,,1,"81.67, 44.17, 11.67, 11.67",Half a turn from west is east.,Compass
+Music,"Which picture shows a 'grand staff', the kind used for piano music?",music_staves.svg|music_bar.svg,1,,"A grand staff joins a treble and a bass stave with a brace, one for each hand.",Music
+Music,'Every Good Boy Deserves Football.' Point to the treble line for B.,,1,"22.86, 25.5, 71.43, 3","The treble lines from the bottom up are E, G, B, D, F.",Music
+Music,Point to the treble line for E.,,1,"22.86, 37.5, 71.43, 3","E is the bottom line of the treble stave, two notes above middle C.",Music
+Music,The treble spaces spell a word. Point to the space for C.,,1,"22.86, 22.5, 71.43, 3",From the bottom up the treble spaces spell FACE.,Music
+Music,Point to the treble space for A.,,1,"22.86, 28.5, 71.43, 3","From the bottom up the treble spaces spell FACE, so A is the second space.",Music
+Music,Point to the treble line that the treble clef curls around.,,1,"22.86, 31.5, 71.43, 3",The treble clef is also called the G clef: its curl circles the G line.,Music
+Music,Point to the bass line that the bass clef's two dots sit either side of.,,1,"22.86, 55.5, 71.43, 3",The bass clef is also called the F clef: its dots sit either side of the F line.,Music
+Music,'Good Boys Deserve Fudge Always.' Point to the bass line for D.,,1,"22.86, 61.5, 71.43, 3","The bass lines from the bottom up are G, B, D, F, A.",Music
+Music,Point to the bass line for A.,,1,"22.86, 49.5, 71.43, 3","A is the top line of the bass stave, two notes below middle C.",Music
+Music,'All Cows Eat Grass.' Point to the bass space for E.,,1,"22.86, 58.5, 71.43, 3","The bass spaces from the bottom up are A, C, E, G.",Music
+Music,Point to the bass space for C.,,1,"22.86, 64.5, 71.43, 3","The bass spaces from the bottom up are A, C, E, G.",Music
+Music,Point to the bass space for G.,,1,"22.86, 52.5, 71.43, 3",G is the top space of the bass stave: the G in All Cows Eat Grass.,Music
+Music,Point to middle C.,,1,"52.29, 41.75, 6.86, 6.5","Middle C sits on its own short ledger line, halfway between the two staves.",Music
+Music,Point to the treble clef.,,1,"6.29, 3.5, 7.43, 47","The treble clef is for higher notes: the piano's right hand, the violin, the flute.",Music
+Music,Point to the clef a tuba player would read.,,1,"6.29, 49, 10.57, 23","Low instruments like the tuba, cello and bassoon read the bass clef.",Music
+Music,Point to the note that lasts four beats.,,2,"25.98, 50.4, 3.48, 12",A semibreve (a whole note in America) lasts four crotchet beats.,Music
+Music,Point to the minim.,,2,"38.7, 17.6, 3.48, 35.2",A minim (a half note in America) lasts two beats.,Music
+Music,Point to a crotchet.,,2,"45.22, 22.4, 3.48, 35.2; 92.39, 27.2, 3.48, 35.2",A crotchet (a quarter note in America) is one beat in 4/4.,Music
+Music,Point to the note that lasts three beats.,,2,"58.48, 36, 5, 33.6",A dot adds half the note's length again: a minim's two beats plus one makes three.,Music
+Music,Point to the pair of quavers.,,2,"66.96, 23.2, 6.74, 39.2","Quavers (eighth notes in America) are half a beat each, often joined by a beam.",Music
+Music,Point to the semiquavers.,,2,"77.39, 13.6, 10.22, 48.8","Semiquavers have two beams, and four of them make one beat.",Music
+Music,Point to the crotchet rest.,,2,"50.87, 35.2, 3.04, 24",A rest means silence. This squiggle is one beat long.,Music
+Music,Point to the minim rest.,,2,"88.04, 38.4, 4.35, 13.6","A minim rest sits on top of the middle line, like a hat; a semibreve rest hangs down from a line, like a hole.",Music
+Music,Point to the time signature.,,2,"13.91, 27.2, 3.91, 40",4/4 means four crotchet beats in every bar. It's so common it's called common time.,Music
+Music,Point to the key signature.,,2,"9.78, 19.2, 3.04, 17.6","One sharp, on F, means the music is in G major (or E minor).",Music
+Music,Point to a bar line.,,2,"34.57, 26.4, 2.61, 41.6; 55.22, 26.4, 2.61, 41.6; 74.78, 26.4, 2.61, 41.6","Bar lines divide music into bars, which Americans call measures.",Music
+Music,Point to the sign that shows the music has finished.,,2,"95.87, 26.4, 2.61, 41.6",A thin line followed by a thick one marks the end of a piece.,Music

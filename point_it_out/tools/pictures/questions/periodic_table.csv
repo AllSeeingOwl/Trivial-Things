@@ -1,0 +1,32 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Science,Point to iron.,periodic_table.svg,1,el_fe,"Fe comes from the Latin word for iron, ferrum.",Periodic Table
+Science,Point to gold.,,1,el_au,"Au comes from the Latin word for gold, aurum.",Periodic Table
+Science,Point to lead.,,1,el_pb,"Pb comes from plumbum, which also gives us 'plumber': Roman water pipes were made of lead.",Periodic Table
+Science,Point to sodium.,,1,el_na,"Na comes from natrium, the element's Latin name.",Periodic Table
+Science,"Point to potassium, plentiful in bananas.",,1,el_k,"K comes from kalium, the element's Latin name.",Periodic Table
+Science,Point to silver.,,1,el_ag,Ag comes from argentum. Argentina was named after silver.,Periodic Table
+Science,Point to tin.,,1,el_sn,"Sn comes from stannum, the Latin for tin.",Periodic Table
+Science,"Point to tungsten, the metal in old light-bulb filaments.",,1,el_w,"W comes from wolfram, tungsten's other name.",Periodic Table
+Science,"Point to copper, named after the island of Cyprus.",,1,el_cu,"Cu comes from cuprum, from the Latin name for Cyprus, where the Romans mined copper.",Periodic Table
+Science,"Point to calcium, which keeps bones strong.",,1,el_ca,"Ca for calcium, from the Latin calx, meaning lime.",Periodic Table
+Science,Point to the only metal that's liquid at room temperature.,,1,el_hg,"Mercury's symbol Hg comes from hydrargyrum, meaning 'liquid silver'.",Periodic Table
+Science,Point to the only non-metal that's liquid at room temperature.,,1,el_br,Bromine is a dark red-brown liquid that gives off a choking vapour.,Periodic Table
+Science,Point to the lightest element.,,1,el_h,Hydrogen is number 1: one proton and one electron.,Periodic Table
+Science,Point to the gas that makes up most of the air.,,1,el_n,Nitrogen is about 78% of the air. Oxygen is only about 21%.,Periodic Table
+Science,Point to the most common element in the Earth's crust.,,1,el_o,"Oxygen makes up nearly half the Earth's crust by weight, locked up in rocks.",Periodic Table
+Science,Point to the element named after the Sun.,,1,el_he,"Helium, from the Greek helios, was spotted in sunlight in 1868, before it was found on Earth.",Periodic Table
+Science,Point to the element named after the Moon.,,1,el_se,"Selenium comes from selene, the Greek for Moon.",Periodic Table
+Science,Point to the element named after the planet Uranus.,,1,el_u,"Uranium was named in 1789, eight years after Uranus was discovered.",Periodic Table
+Science,Point to an element named after a country.,,1,el_fr; el_ge; el_po; el_ga; el_ru; el_nh,"Francium (France), germanium (Germany), polonium (Poland), gallium (Gaul, old France), ruthenium (Russia) and nihonium (Japan) all count.",Periodic Table
+Science,Point to the element named after Albert Einstein.,,1,el_es,"Einsteinium, number 99, was found in the debris of the first hydrogen bomb test in 1952.",Periodic Table
+Science,Point to the element named after Marie and Pierre Curie.,,1,el_cm,"Curium, number 96, honours the Curies' work on radioactivity.",Periodic Table
+Science,Point to the element named after the man who drew up the periodic table.,,1,el_md,"Mendelevium is named after Dmitri Mendeleev, who published his table in 1869.",Periodic Table
+Science,Point to the heaviest element on the table.,,1,el_og,"Oganesson, number 118, is named after Yuri Oganessian, one of only two people to have an element named after them while still alive.",Periodic Table
+Science,"Four elements are named after the same Swedish village, Ytterby. Point to any of them.",,1,el_y; el_tb; el_er; el_yb,"Yttrium, terbium, erbium and ytterbium all come from minerals found in a quarry at Ytterby.",Periodic Table
+Science,Point to the element named after a village in Scotland.,,1,el_sr,"Strontium is named after Strontian, in the Highlands, where it was first found in the lead mines.",Periodic Table
+Science,Point to the element named after a mischievous goblin.,,1,el_co,"Cobalt comes from kobold, a goblin that German miners blamed for troublesome ores.",Periodic Table
+Science,Point to the element diamonds are made of.,,1,el_c,"Diamond and pencil 'lead' (graphite) are both pure carbon, arranged differently.",Periodic Table
+Science,Point to the element behind the name Silicon Valley.,,1,el_si,Silicon is used to make computer chips.,Periodic Table
+Science,Point to the element that joins sodium to make table salt.,,1,el_cl,Table salt is sodium chloride: sodium and chlorine.,Periodic Table
+Science,"Point to the element in fluoride, added to some tap water and toothpaste.",,1,el_f,"Fluoride, made from fluorine, helps protect teeth from decay.",Periodic Table
+Science,Point to the gas that glows red-orange in classic advertising signs.,,1,el_ne,Neon glows red-orange; other colours of 'neon' sign use other gases or coloured tubes.,Periodic Table

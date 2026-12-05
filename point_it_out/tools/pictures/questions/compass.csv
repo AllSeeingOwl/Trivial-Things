@@ -1,0 +1,28 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Geography,Point to north-east.,compass_rose.svg,1,dir_ne,North-east is halfway between north and east.,Compass
+Geography,Point to south-west.,,1,dir_sw,South-west is halfway between south and west.,Compass
+Geography,Point to north-north-east.,,1,dir_nne,North-north-east is halfway between north and north-east.,Compass
+Geography,Point to west-south-west.,,1,dir_wsw,West-south-west is halfway between west and south-west.,Compass
+Geography,Point to east-south-east.,,1,dir_ese,East-south-east is halfway between east and south-east.,Compass
+Geography,Point to the point exactly halfway between south and south-west.,,1,dir_ssw,That's south-south-west.,Compass
+Geography,'Never Eat Shredded Wheat.' Point to the direction for 'Wheat'.,,1,dir_w,"Going clockwise from the top: North, East, South, West.",Compass
+Geography,You face north and turn 90° clockwise. Point to the way you now face.,,1,dir_e,A quarter turn clockwise from north is east.,Compass
+Geography,"You face north and turn three-quarters of the way round, clockwise. Point to the way you now face.",,1,dir_w,270° clockwise from north is west.,Compass
+Geography,You face south-east and turn right round to face the opposite way. Point to the way you now face.,,1,dir_nw,The opposite of south-east is north-west.,Compass
+Geography,Point to the direction opposite north-north-east.,,1,dir_ssw,Swap every N for S and every E for W: north-north-east becomes south-south-west.,Compass
+Geography,Point to a bearing of 045°.,,1,dir_ne,"Bearings are measured clockwise from north, so 045° is north-east.",Compass
+Geography,Point to a bearing of 135°.,,1,dir_se,"Bearings are measured clockwise from north, so 135° is south-east.",Compass
+Geography,Point to a bearing of 292.5°.,,1,dir_wnw,"270° is west and 315° is north-west, so 292.5° is west-north-west.",Compass
+Geography,A westerly wind is blowing. Point to the direction it's blowing towards.,,1,dir_e,"Winds are named after where they come from, so a westerly blows from the west towards the east.",Compass
+Geography,Britain's prevailing wind blows in off the Atlantic. Point to the direction it usually comes from.,,1,dir_sw,The prevailing wind in Britain is south-westerly.,Compass
+Geography,"Seen from Britain, point to where the sun is when it's at its highest in the sky.",,1,dir_s,"North of the tropics, the sun is due south when it's highest.",Compass
+Geography,"On midsummer's day in Britain, point to where the sun rises.",,1,dir_ne,"In midsummer the sun rises well north of east, in the north-east.",Compass
+Geography,"On midsummer's day in Britain, point to where the sun sets.",,1,dir_nw,"In midsummer the sun sets in the north-west, which is why summer evenings last so long.",Compass
+Geography,"On midwinter's day in Britain, point to where the sun rises.",,1,dir_se,In midwinter the sun rises in the south-east and stays low in the southern sky.,Compass
+Geography,Point to the direction a compass needle points.,,1,dir_n,"It points to magnetic north, which isn't quite the same as true north, and slowly wanders.",Compass
+Geography,"From Britain, point to the direction you'd look to see the Northern Lights.",,1,dir_n,"The aurora appears over the far north, so from Britain you look north.",Compass
+Geography,Point to the direction in the name of the Nor'easter storms that batter the east coast of America.,,1,dir_ne,A nor'easter is named after its strong north-easterly winds.,Compass
+Geography,Point to the direction you'd travel from London to Edinburgh.,,1,dir_n; dir_nnw,Edinburgh is a little west of due north from London.,Compass
+Geography,Point to the direction you'd travel from London to Bristol.,,1,dir_w,Bristol is almost due west of London.,Compass
+Geography,Point to the direction you'd travel from London to Paris.,,1,dir_sse; dir_se,"Paris is south-south-east of London, about 340 km away.",Compass
+Geography,Point to the direction that's 180° from west.,,1,dir_e,Half a turn from west is east.,Compass
