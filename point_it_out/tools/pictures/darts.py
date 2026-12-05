@@ -41,10 +41,12 @@ def pictures():
         x, y = _point(bearing, NUMBER_R)
         c.text(x, y + 9, str(n), font_size=26, font_weight='bold', fill='#ffffff', text_anchor='middle')
         c.spot(f'number_{n}', x - 17, y - 17, 34, 34)
-        x, y = _point(bearing, (TREBLE_IN + TREBLE_OUT) / 2)
-        c.spot(f'treble_{n}', x - 11, y - 11, 22, 22)
-        x, y = _point(bearing, (DOUBLE_IN + DOUBLE_OUT) / 2)
-        c.spot(f'double_{n}', x - 11, y - 11, 22, 22)
+        # Three small boxes along each treble and double, so the whole curved cell counts.
+        for name, radius, spread in ((f'treble_{n}', (TREBLE_IN + TREBLE_OUT) / 2, 5),
+                                     (f'double_{n}', (DOUBLE_IN + DOUBLE_OUT) / 2, 5.5)):
+            for offset in (0, -spread, spread):
+                x, y = _point(bearing + offset, radius)
+                c.spot(name, x - 9, y - 9, 18, 18)
     c.circle(C, C, OUTER_BULL, fill=GREEN, stroke='#b8b8b8', stroke_width=1)
     c.circle(C, C, BULL, fill=RED, stroke='#b8b8b8', stroke_width=1)
     c.spot('bull', C - BULL, C - BULL, 2 * BULL, 2 * BULL)

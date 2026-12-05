@@ -535,10 +535,10 @@ Sport,Point to the triangle of balls at the start of a frame.,,1,"73.25, 40.6, 9
 Sport,Point to where the cue ball goes after a foul in-off.,,1,"17.26, 37.15, 7.14, 25.7","After the cue ball goes in a pocket, the next player places it anywhere in the D.",Snooker
 Sport,Point to the bullseye.,dartboard.svg,1,"47.81, 47.81, 4.38, 4.38","The bullseye, or inner bull, scores 50 and counts as a double.",Darts
 Sport,Point to the outer bull.,,1,"48.67, 44.92, 2.66, 2.66; 52.42, 48.67, 2.66, 2.66; 48.67, 52.42, 2.66, 2.66; 44.92, 48.67, 2.66, 2.66",The green ring round the bullseye scores 25.,Darts
-Sport,Point to the highest score you can get with one dart.,,1,"48.28, 24.53, 3.44, 3.44","Treble 20 scores 60, more than the bullseye's 50.",Darts
-Sport,Point to where all three darts land for a 180.,,1,"48.28, 24.53, 3.44, 3.44","Three darts in treble 20 make 180, the maximum for a turn.",Darts
-Sport,Point to 'double top'.,,1,"48.28, 10.16, 3.44, 3.44",Double 20 is called double top because it's at the top of the board.,Darts
-Sport,Point to 'the madhouse'.,,1,"60.06, 12.02, 3.44, 3.44","Double 1 is called the madhouse, because getting stuck on it can drive a player mad.",Darts
+Sport,Point to the highest score you can get with one dart.,,1,"48.59, 24.84, 2.81, 2.81; 46.52, 24.93, 2.81, 2.81; 50.66, 24.93, 2.81, 2.81","Treble 20 scores 60, more than the bullseye's 50.",Darts
+Sport,Point to where all three darts land for a 180.,,1,"48.59, 24.84, 2.81, 2.81; 46.52, 24.93, 2.81, 2.81; 50.66, 24.93, 2.81, 2.81","Three darts in treble 20 make 180, the maximum for a turn.",Darts
+Sport,Point to 'double top'.,,1,"48.59, 10.47, 2.81, 2.81; 44.94, 10.64, 2.81, 2.81; 52.25, 10.64, 2.81, 2.81",Double 20 is called double top because it's at the top of the board.,Darts
+Sport,Point to 'the madhouse'.,,1,"60.38, 12.33, 2.81, 2.81; 56.85, 11.37, 2.81, 2.81; 63.8, 13.63, 2.81, 2.81","Double 1 is called the madhouse, because getting stuck on it can drive a player mad.",Darts
 Sport,Point to the number at the bottom of the board.,,1,"47.34, 91.09, 5.31, 5.31","3 sits at the bottom, directly opposite 20.",Darts
 Sport,Point to the number at 3 o'clock.,,1,"91.09, 47.34, 5.31, 5.31","6 sits at 3 o'clock, directly opposite 11.",Darts
 Sport,Point to the number at 9 o'clock.,,1,"3.59, 47.34, 5.31, 5.31","11 sits at 9 o'clock, directly opposite 6.",Darts
@@ -547,14 +547,14 @@ Sport,"A 'bed and breakfast' is 26: a single 20, a single 1 and a single of whic
 Sport,Point to the segment called 'the top'.,,1,"47.34, 3.59, 5.31, 5.31","Players call the 20 segment the top, which is why double 20 is double top.",Darts
 Sport,Point to the number between 20 and 18.,,1,"60.86, 5.74, 5.31, 5.31","Going clockwise from the top: 20, 1, 18, 4, 13, 6...",Darts
 Sport,Point to the number between 19 and 16.,,1,"21.63, 82.74, 5.31, 5.31","Around the bottom: 17, 3, 19, 7, 16, 8...",Darts
-Sport,Point to treble 19.,,1,"40.94, 70.87, 3.44, 3.44",Treble 19 scores 57. Players switch to it when the 20 segment gets crowded with darts.,Darts
-Sport,Point to the treble worth 54.,,1,"62.24, 29.07, 3.44, 3.44",3 × 18 = 54.,Darts
-Sport,Point to the treble worth 51.,,1,"55.62, 70.87, 3.44, 3.44",3 × 17 = 51.,Darts
-Sport,Point to the treble worth 42.,,1,"25.69, 40.94, 3.44, 3.44",3 × 14 = 42.,Darts
-Sport,Point to the treble worth 39.,,1,"70.87, 40.94, 3.44, 3.44",3 × 13 = 39.,Darts
-Sport,Point to the treble that scores just 3.,,1,"55.62, 25.69, 3.44, 3.44","Treble 1, right next to treble 20, scores only 3.",Darts
-Sport,You need 32 to win. Point to the double you'd aim for.,,1,"17.44, 70.69, 3.44, 3.44","Double 16 is a favourite: a miss into single 16 leaves 16, still a double (double 8).",Darts
-Sport,You need 36 to win. Point to the double you'd aim for.,,1,"70.69, 17.44, 3.44, 3.44",36 is double 18.,Darts
-Sport,You need 16 to win. Point to the double you'd aim for.,,1,"12.02, 60.06, 3.44, 3.44",16 is double 8.,Darts
-Sport,You need 6 to win. Point to the double you'd aim for.,,1,"48.28, 86.41, 3.44, 3.44",6 is double 3.,Darts
+Sport,Point to treble 19.,,1,"41.25, 71.18, 2.81, 2.81; 43.25, 71.74, 2.81, 2.81; 39.31, 70.46, 2.81, 2.81",Treble 19 scores 57. Players switch to it when the 20 segment gets crowded with darts.,Darts
+Sport,Point to the treble worth 54.,,1,"62.55, 29.38, 2.81, 2.81; 60.83, 28.24, 2.81, 2.81; 64.18, 30.67, 2.81, 2.81",3 × 18 = 54.,Darts
+Sport,Point to the treble worth 51.,,1,"55.93, 71.18, 2.81, 2.81; 57.87, 70.46, 2.81, 2.81; 53.94, 71.74, 2.81, 2.81",3 × 17 = 51.,Darts
+Sport,Point to the treble worth 42.,,1,"26.01, 41.25, 2.81, 2.81; 25.45, 43.25, 2.81, 2.81; 26.73, 39.31, 2.81, 2.81",3 × 14 = 42.,Darts
+Sport,Point to the treble worth 39.,,1,"71.18, 41.25, 2.81, 2.81; 70.46, 39.31, 2.81, 2.81; 71.74, 43.25, 2.81, 2.81",3 × 13 = 39.,Darts
+Sport,Point to the treble that scores just 3.,,1,"55.93, 26.01, 2.81, 2.81; 53.94, 25.45, 2.81, 2.81; 57.87, 26.73, 2.81, 2.81","Treble 1, right next to treble 20, scores only 3.",Darts
+Sport,You need 32 to win. Point to the double you'd aim for.,,1,"17.75, 71, 2.81, 2.81; 20.04, 73.86, 2.81, 2.81; 15.74, 67.94, 2.81, 2.81","Double 16 is a favourite: a miss into single 16 leaves 16, still a double (double 8).",Darts
+Sport,You need 36 to win. Point to the double you'd aim for.,,1,"71, 17.75, 2.81, 2.81; 67.94, 15.74, 2.81, 2.81; 73.86, 20.04, 2.81, 2.81",36 is double 18.,Darts
+Sport,You need 16 to win. Point to the double you'd aim for.,,1,"12.33, 60.38, 2.81, 2.81; 13.63, 63.8, 2.81, 2.81; 11.37, 56.85, 2.81, 2.81",16 is double 8.,Darts
+Sport,You need 6 to win. Point to the double you'd aim for.,,1,"48.59, 86.72, 2.81, 2.81; 52.25, 86.54, 2.81, 2.81; 44.94, 86.54, 2.81, 2.81",6 is double 3.,Darts
 Sport,"The highest checkout is 170: treble 20, treble 20, then where?",,1,"47.81, 47.81, 4.38, 4.38","60 + 60 + 50 = 170, finishing on the bullseye, which counts as a double.",Darts
