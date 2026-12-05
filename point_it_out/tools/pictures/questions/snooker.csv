@@ -27,25 +27,10 @@ Sport,Point to the triangle of balls at the start of a frame.,,1,reds,"The 15 re
 Sport,Point to where the cue ball goes after a foul in-off.,,1,the_d,"After the cue ball goes in a pocket, the next player places it anywhere in the D.",Snooker
 Sport,"""For those of you watching in black and white, the pink is next to the green."" Commentator Ted Lowe is said to have made the joke. Point to the pink.",,1,pink,"In black and white, many of the colours looked almost the same.",Snooker
 Sport,"The BBC's 1969 snooker show was called ""Pot ___"". Point to that ball.",,1,black,Pot Black was made to show off colour TV.,Snooker
-Sport,"Eiffel 65's 1999 hit is ""___ (Da Ba Dee)"". Point to that ball.",,1,blue,The blue is on its spot in the middle of the table.,Snooker
-Sport,"Coldplay's first big hit, in 2000, is named after this colour. Point to the ball.",,1,yellow,The yellow is worth two points.,Snooker
-Sport,"Kermit the Frog sings ""It's not easy being ___"". Point to that ball.",,1,green,The green is worth three points.,Snooker
-Sport,"Chris de Burgh's 1986 hit is ""The Lady in ___"". Point to those balls.",,1,reds,"There are 15 reds, each worth one point.",Snooker
-Sport,"Procol Harum's 1967 hit is ""A Whiter Shade of Pale"". Point to the white ball.",,1,cue_ball,The cue ball is the only ball players hit with the cue.,Snooker
-Sport,Jack Black and Kyle Gass call their rock duo Tenacious ___. Point to the part of the table with that name.,,1,the_d,The D is the semicircle in the baulk area. The cue ball is placed inside it to break off.,Snooker
-Sport,Henry Mancini's theme tune is for a cartoon panther of this colour. Point to the ball.,,1,pink,"The Pink Panther was actually a diamond in the first film, in 1963.",Snooker
-Sport,Will Smith and Tommy Lee Jones were the Men in ___. Point to that ball.,,1,black,"The black is worth seven points, the most on the table.",Snooker
-Sport,"Boney M sang ""___ Girl in the Ring"" in 1978. Point to that ball.",,1,brown,The brown sits in the middle of the D on the baulk line.,Snooker
-Sport,Bryan Cranston played the dad in Malcolm in the ___ before Breaking Bad. Point to the pocket that shares that word.,,1,middle_pocket,"There are two middle pockets, one halfway along each long cushion.",Snooker
-Sport,The Beatles all lived in a ___ Submarine. Point to that ball.,,1,yellow,"The song came out in 1966, sung by Ringo.",Snooker
-Sport,"""Here's one I made earlier"": this BBC show is ___ Peter. Point to that ball.",,1,blue,Blue Peter has been on the air since 1958.,Snooker
-Sport,Rowan Atkinson's scheming hero is ___adder. Point to that ball.,,1,black,"Blackadder had four series, the last set in the First World War trenches.",Snooker
-Sport,Tom Hanks guards Death Row in The ___ Mile (1999). Point to that ball.,,1,green,The film is based on a Stephen King novel.,Snooker
-Sport,Molly Ringwald starred in Pretty in ___ (1986). Point to that ball.,,1,pink,The pink is worth six points.,Snooker
-Sport,Anna Sewell's horse story is ___ Beauty. Point to that ball.,,1,black,"When every other ball has gone, the black is the last one left on the table.",Snooker
-Sport,David Attenborough's ocean series is ___ Planet. Point to that ball.,,1,blue,The blue is worth five points.,Snooker
-Sport,"Donovan sang ""Mellow ___"" in 1966. Point to that ball.",,1,yellow,The yellow sits at one end of the D.,Snooker
-Sport,Lister is the last human alive in ___ Dwarf. Point to those balls.,,1,reds,The reds start in a triangle near the pink.,Snooker
-Sport,"Dennis Taylor beat Steve Davis on the final ball of the 1985 world final, after midnight, in front of 18.5 million TV viewers. Point to that ball.",,1,black,It's still the biggest audience for a programme on BBC Two.,Snooker
 Sport,"Commentator John Virgo was known for asking ""Where's the cue ball going?"". Point to it.",,1,cue_ball,Virgo also co-presented Big Break with Jim Davidson.,Snooker
 Sport,Cliff Thorburn made the first 147 at the Crucible in 1983. Point to the ball he potted after every red.,,1,black,"A maximum is 15 reds, each followed by the black, then all the colours.",Snooker
+Sport,"Ronnie O'Sullivan made a 147 at the 1997 World Championship in 5 minutes 8 seconds. Point to the balls he potted first, one at a time.",,1,reds,It's still the fastest maximum break in professional snooker.,Snooker
+Sport,Steve Davis made the first maximum break on British TV in 1982. Point to the ball he potted after every red.,,1,black,The 147 came at the Lada Classic in Oldham.,Snooker
+Sport,"Pot Black's theme tune was ""Black and White Rag"". Point to the black.",,1,black,Winifred Atwell's 1952 piano recording became one of the best-known TV themes in Britain.,Snooker
+Sport,"Being ""snookered"" has become an everyday word for being stuck. In the game, it's when this ball has no clear path to the ball you must hit. Point to it.",,1,cue_ball,"A player who is snookered must try to hit the right ball off a cushion or with a swerve, or give away a foul.",Snooker
+Sport,"If the scores are level after the final black, it is put back on its spot and played again. Point to that ball.",,1,black,"The players toss a coin to decide who plays first, from the D.",Snooker

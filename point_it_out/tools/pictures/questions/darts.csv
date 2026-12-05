@@ -26,26 +26,15 @@ Sport,You need 6 to win. Point to the double you'd aim for.,,1,double_3,6 is dou
 Sport,"The highest checkout is 170: treble 20, treble 20, then where?",,1,bull,"60 + 60 + 50 = 170, finishing on the bullseye, which counts as a double.",Darts
 Sport,"In the TV darts quiz Bullseye, the mascot Bully is named after this. Point to it.",,1,bull,"Host Jim Bowen's catchphrases included ""Super, smashing, great!""",Darts
 Sport,"""One hundred and eighty!"" To score it, all three darts go in here. Point to it.",,1,treble_20,"The treble 20 is worth 60, so three darts in it make 180, the most you can score with three.",Darts
-Sport,George Clooney and Brad Pitt pull off a casino heist in Ocean's ___. Point to that number.,,1,number_11,The 2001 film was a remake of the 1960 version starring Frank Sinatra.,Darts
-Sport,John Hughes's 1984 film was Sixteen ___. Point to 16.,,1,number_16,Molly Ringwald's character's family forget her sixteenth birthday.,Darts
-Sport,Adele named her first album after her age when she wrote it. Point to that number.,,1,number_19,"Her later albums are 21, 25 and 30.",Darts
-Sport,"""Houston, we have a problem."" Point to the number of the Apollo mission in the 1995 film.",,1,number_13,Tom Hanks plays Jim Lovell in Apollo 13.,Darts
-Sport,"""Number ___ is alive!"" says Johnny, the robot in Short Circuit. Point to the number.",,1,number_5,The 1986 film's robot is struck by lightning and comes to life.,Darts
-Sport,"Dolly Parton works ""___ to 5"". Point to the first number.",,1,number_9,"Dolly wrote the song for the 1980 film 9 to 5, in which she also starred.",Darts
-Sport,"""What's in the box?"" Brad Pitt asks at the end of this 1995 thriller. Point to the number in its title.",,1,number_7,"In Seven, a killer bases his murders on the seven deadly sins.",Darts
-Sport,Henry Fonda holds out against the rest of the jury in 12 Angry Men (1957). Point to that number.,,1,number_12,The whole film takes place in one jury room.,Darts
-Sport,"In The Two Ronnies' famous sketch, Ronnie Barker asks for ""fork handles"" and is handed this many candles. Point to that number.",,1,number_4,The hardware shop sketch first aired in 1976.,Darts
-Sport,Robert De Niro won an Oscar for playing boxer Jake LaMotta in Raging ___. Point to it.,,1,bull;outer_bull,The bull scores 50 and the outer bull 25.,Darts
-Sport,Eminem's 2002 film is ___ Mile. Point to that number.,,1,number_8,"""Lose Yourself"" won the Oscar for Best Original Song.",Darts
-Sport,Paul Walker drives in ___ Fast ___ Furious (2003). Point to that number.,,1,number_2,It was the second Fast & Furious film.,Darts
-Sport,Henry VIII's wives sing their stories in this musical. Point to the number in its name.,,1,number_6,Six began at the Edinburgh Fringe in 2017.,Darts
-Sport,Heath Ledger sang to Julia Stiles in ___ Things I Hate About You (1999). Point to that number.,,1,number_10,The film is based on Shakespeare's The Taming of the Shrew.,Darts
-Sport,"Athos, Porthos and Aramis are The ___ Musketeers. Point to that number.",,1,number_3,D'Artagnan makes it four.,Darts
-Sport,"Taylor Swift sang about being ""___"" in 2008. Point to that number.",,1,number_15,"The song is called ""Fifteen"".",Darts
-Sport,Akira Kurosawa directed ___ Samurai (1954). Point to that number.,,1,number_7,The 7 sits at the bottom left of the board.,Darts
-Sport,Trent Reznor's band is ___ Inch Nails. Point to that number.,,1,number_9,The 9 sits on the upper left of the board.,Darts
-Sport,"In Stranger Things, the girl with powers is called this number. Point to it.",,1,number_11,"The 11 sits on the far left of the board, opposite the 6.",Darts
-Sport,___ Years a Slave won Best Picture in 2014. Point to that number.,,1,number_12,"The 12 sits next to the 5, near the top left.",Darts
 Sport,"In Ted Lasso, Ted wins a pub darts match by hitting two treble 20s and then this. Point to it.",,1,bull,"""Be curious, not judgmental,"" Ted tells Rupert first. 60 + 60 + 50 = 170, the highest finish in darts.",Darts
 Sport,"Phil Taylor won this many world titles, more than anyone. Point to that number.",,1,number_16,"""The Power"" walked on to the Snap! song of the same name.",Darts
 Sport,Luke Littler became world darts champion in 2025 at this age. Point to it.,,1,number_17,A year earlier he had reached the final at 16.,Darts
+Sport,"The classic nine-dart finish is six treble 20s, then treble 20, treble 19 and this double. Point to it.",,1,double_12,Nine darts is the fewest possible for a 501 leg. It's darts' equivalent of a 147.,Darts
+Sport,"Before a match, players often ""bull up"": one dart each, nearest to this throws first. Point to it.",,1,bull,The bull is worth 50 and the outer bull 25.,Darts
+Sport,"When the treble 20 is blocked by darts already in it, players often switch to this treble instead. Point to it.",,1,treble_19,"Three treble 19s make 171, the next best score after 180.",Darts
+Sport,The pub game called Cricket uses only the numbers 15 to 20 and the bull. Point to the lowest number in play.,,1,number_15,"Each player tries to ""close"" a number by hitting it three times, then score on it while it's still open to them.",Darts
+Sport,"In the simplest form of the pub game Round the Clock, you hit 1 to 20 in order. Point to where you finish.",,1,number_20,Some versions end with a dart at the bull.,Darts
+Sport,"Darts players love finishing on double 16, because a single 16 leaves double 8, then 4, then 2. Point to double 16.",,1,double_16,"Missing into the single leaves another even double, so the finish can keep going.",Darts
+Sport,"The classic ""ton"" finish is treble 20 then this double. Point to it.",,1,double_20,Treble 20 (60) plus double 20 (40) makes 100.,Darts
+Sport,"A ""Shanghai"" is a single, double and treble of the same number in one visit. Point to the number for a Shanghai of 120.",,1,number_20,The game Shanghai goes round the numbers in order. A Shanghai wins the game outright.,Darts
+Sport,"In Bullseye's final, contestants had six darts to score 101 or more to win the star prize. Point to where you'd aim.",,1,treble_20,"Contestants who lost got to see the prize anyway: ""Let's have a look at what you could have won.""",Darts
