@@ -110,3 +110,19 @@ fork do you use first?", "Where would you plug in a wired internet cable?".
 - Clicking a neighbouring key earns the existing "near" half points; that is
   accepted, as it already is for the piano.
 - Glasses in the place setting: four (water, red wine, white wine, champagne).
+
+## Batch 2: science (design update)
+
+Built the same way as batch 1 (generator, named spots, ~25-30 questions a set).
+
+| Set | Picture(s) | Notes |
+| --- | --- | --- |
+| Periodic Table | `periodic_table.svg` | All 118 elements in the standard 18-column layout, with the lanthanides and actinides in two rows below. Each cell shows its symbol and atomic number, coloured by family (as real wall charts are). Spots `el_<symbol>` (e.g. `el_fe`). |
+| Human Body | `human_body.svg` | Front view of a figure, simplified organs drawn inside (brain, lungs, heart, liver, gallbladder, stomach, spleen, pancreas, kidneys, large and small intestine, appendix, bladder) plus named places on the outline for bones (skull, jaw, collarbone, breastbone, upper arm, elbow, wrist, thigh, knee, shin, ankle). Unlabelled. Seen from the front, so the person's left is the viewer's right; questions that depend on it say so. |
+| Compass | `compass_rose.svg` | A 16-point compass rose. Only N, E, S and W are lettered; the other 12 points are unlabelled. Spots `dir_<point>` (e.g. `dir_nne`). |
+| Music | `music_staves.svg`, `music_bar.svg` | Two pictures: a grand staff (treble and bass clefs, middle C on its ledger line) with a spot for every line and space; and four bars in 4/4 with a key signature of one sharp, showing a semibreve, minim, dotted minim, crotchets, quavers, semiquavers and rests. British note names in questions (crotchet, not quarter note), with American names in explanations where helpful. |
+
+Calls for batch 2 (Claude's, open to change): clefs are drawn as paths, not
+font characters, because music fonts are missing on many TVs; the body is a
+plain diagram, not anatomically exact, and questions only ask where things
+roughly are.
