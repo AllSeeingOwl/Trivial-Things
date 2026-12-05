@@ -27,3 +27,11 @@ Keypads,Point to the calculator key that is twice as tall as the others.,,2,key_
 Keypads,Point to where the calculator shows its answer.,,2,display,"The display shows each number as you type it, and then the answer.",Keypads
 Keypads,"On the calculator, point to the key you'd use to type 2.5.",,2,key_point,The decimal point separates whole numbers from fractions.,Keypads
 Keypads,"On the calculator, point to the key you'd use to take one number away from another.",,2,key_minus,"The minus sign, for subtraction.",Keypads
+Keypads,Tommy Tutone's 1981 hit gave Jenny's phone number as 867-5309. Point to the first digit on the phone keypad.,,1,key_8,Thousands of people with that number in the US were plagued with calls asking for Jenny.,Keypads
+Keypads,Hitchcock's 1954 thriller is called Dial M for Murder. Point to the phone key you'd press for M.,,1,key_6,"The 6 key carries the letters M, N and O.",Keypads
+Keypads,Blondie's 1980 number one tells you to do this. Point to the key you'd press.,,1,call_key,"""Call Me"" was written for the film American Gigolo.",Keypads
+Keypads,"Type 0.7734 into a calculator and turn it upside down: it says hELLO. Point to the key that becomes the ""h"".",,2,key_4,"Upside down, 4 looks like h, 3 like E, 7 like L and 0 like O.",Keypads
+Keypads,"In Orwell's Nineteen Eighty-Four, the Party makes Winston believe two plus two makes this. Point to it on the calculator.",,2,key_5,Room 101 and Big Brother also come from the same book.,Keypads
+Keypads,"In The Hitchhiker's Guide to the Galaxy, the answer to life, the universe and everything is 42. Point to its first digit on the phone.",,1,key_4,A supercomputer called Deep Thought takes seven and a half million years to work it out.,Keypads
+Keypads,Jim Carrey's 2007 thriller is called The Number 23. Point to its first digit on the phone.,,1,key_2,The film is about a man who becomes obsessed with the number 23.,Keypads
+Keypads,Prince's 1982 party anthem is named after a year. Point to the calculator key you'd press three times to type it.,,2,key_9,"""1999"" told everyone to party like it was that year.",Keypads

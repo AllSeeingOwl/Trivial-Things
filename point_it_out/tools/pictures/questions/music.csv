@@ -26,3 +26,11 @@ Music,Point to the time signature.,,2,time_signature,4/4 means four crotchet bea
 Music,Point to the key signature.,,2,key_signature,"One sharp, on F, means the music is in G major (or E minor).",Music
 Music,Point to a bar line.,,2,barline,"Bar lines divide music into bars, which Americans call measures.",Music
 Music,Point to the sign that shows the music has finished.,,2,final_barline,A thin line followed by a thick one marks the end of a piece.,Music
+Music,"In The Sound of Music, ""Do-Re-Mi"" starts on ""do"". In the key of C, that's this note. Point to middle C.",,1,middle_c,Maria teaches the von Trapp children to sing with the song.,Music
+Music,"The Jaws theme is just two notes, E and F, going back and forth. Point to the treble space for F.",,1,treble_space_f,John Williams's two notes get faster and faster as the shark gets closer.,Music
+Music,"Beethoven's Fifth Symphony starts ""da-da-da-DUM"". Its first three notes are this kind. Point to them.",,2,quavers,"The fourth note is longer and held, which makes the famous ""DUM"".",Music
+Music,"John Cage's 4′33″ is four and a half minutes of the performer playing nothing. Point to a symbol that means ""play nothing here"".",,2,crotchet_rest;minim_rest,"The ""music"" is whatever sounds the audience hears in the hall.",Music
+Music,"Meghan Trainor's 2014 hit is ""All About That ___"". Point to the clef with that name.",,1,bass_clef,"The bass clef is also called the F clef, because its two dots sit either side of the line for F.",Music
+Music,"Dave Brubeck's ""Take Five"" has five beats in a bar. Point to the symbol that tells you how many beats there are.",,2,time_signature,"Most pop music is in 4/4. ""Take Five"" is in 5/4.",Music
+Music,"A waltz like ""The Blue Danube"" has three beats in a bar. Point to the note that fills a whole bar of three by itself.",,2,dotted_minim,A dotted minim is worth three crotchets.,Music
+Music,"Europe's 1986 hit ""The Final Countdown"" has a name that fits this symbol. Point to it.",,2,final_barline,"The final barline, a thin line then a thick one, marks the end of a piece.",Music

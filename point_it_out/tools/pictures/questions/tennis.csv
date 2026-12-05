@@ -24,3 +24,8 @@ Sport,The player at the bottom is serving at advantage. Point to where the serve
 Sport,Point to the deuce court of the player at the top.,,1,far_deuce_box,The deuce court is each player's right-hand side. Deuce is always served from it.,Tennis
 Sport,Point to the ad court of the player at the bottom.,,1,near_ad_box,"The ad court is each player's left-hand side, where advantage points are played.",Tennis
 Sport,Point to the posts that hold up the net.,,1,net_post,In doubles the posts stand 0.914 metres outside the doubles sidelines.,Tennis
+Sport,"Woody Allen's Match Point opens with a ball hitting the top of this, not knowing which side it will fall. Point to it.",,1,net,In the 2005 film the moment stands for how much of life comes down to luck.,Tennis
+Sport,"""You cannot be serious!"" John McEnroe shouted at the person sitting here. Point to them.",,1,umpire_chair,"He said it at Wimbledon in 1981, and later used it as the title of his autobiography.",Tennis
+Sport,"In Wonder Woman (2017), Diana walks out into the ground between the trenches. Tennis has an area with the same name. Point to it.",,1,no_mans_land,"In tennis, ""no man's land"" is between the service line and the baseline, an awkward place to be caught.",Tennis
+Sport,Point to the part of the court that shares its name with the A-Team's Mr T.,,1,the_t,"""The T"" is where the centre service line meets the service line.",Tennis
+Sport,Rob Schneider plays Deuce Bigalow in a 1999 comedy. Point to a deuce service box.,,1,near_deuce_box;far_deuce_box,"At deuce, and with every even number of points played in a game, the server serves into the deuce box.",Tennis

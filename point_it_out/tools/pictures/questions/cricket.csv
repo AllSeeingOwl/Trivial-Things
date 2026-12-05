@@ -25,3 +25,10 @@ Sport,Point to silly mid-off.,,1,silly_mid_off,'Silly' positions are so close to
 Sport,Point to leg slip.,,1,leg_slip,"Leg slip is a slip on the leg side, for catches off the batter's glove or thigh.",Cricket
 Sport,The off side is the side the batter faces. Point to any fielder on the off side.,,1,slips; gully; point; cover; extra_cover; mid_off; silly_mid_off; third_man; deep_cover; long_off,For a right-handed batter the off side is on their right as they face the bowler.,Cricket
 Sport,The leg side is also called the on side. Point to any fielder on the leg side.,,1,leg_slip; short_leg; square_leg; midwicket; mid_on; fine_leg; deep_square_leg; deep_midwicket; long_on,"For a right-handed batter the leg side is behind their legs, on their left as they face the bowler.",Cricket
+Sport,"Sherbet's 1976 hit ""Howzat"" is the appeal shouted at this person. Point to them.",,1,umpire,"""How's that?"" asks the umpire whether the batter is out.",Cricket
+Sport,P. G. Wodehouse named his famous butler Jeeves after a Warwickshire cricketer who did this job. Point to it.,,1,bowler,Wodehouse saw Percy Jeeves bowl in 1913. Jeeves was killed in the First World War.,Cricket
+Sport,Orson Welles stars in this 1949 film noir set in post-war Vienna. Point to the fielding position it's named after.,,1,third_man,The Third Man is famous for its zither music and a chase through the sewers.,Cricket
+Sport,The 2019 Bollywood hit Gully Boy is about a rapper from Mumbai. Point to the fielding position called gully.,,1,gully,Gully stands between the slips and point.,Cricket
+Sport,Keanu Reeves and Patrick Swayze star in the 1991 surfing film Point Break. Point to the fielding position called point.,,1,point,"Point stands square of the batter, on the off side.",Cricket
+Sport,"Huey Lewis and the News sang ""Hip to Be ___"" in 1986. Point to the fielding position.",,1,square_leg,"Square leg stands level with the batter on the leg side, and the second umpire usually stands there too.",Cricket
+Sport,Rita Hayworth starred in the 1944 musical ___ Girl. Point to the fielding position.,,1,cover;extra_cover;deep_cover,"Cover is on the off side, in front of square.",Cricket

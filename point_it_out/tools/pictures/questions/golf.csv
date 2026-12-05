@@ -24,3 +24,9 @@ Sport,An eagle on this par 4 means holing out in two. Point to where you'd hope 
 Sport,Point to the flagstick.,,1,flag,The flagstick (or pin) shows where the hole is. It can stay in while you putt.,Golf
 Sport,Point to where a dropped ball is most likely to be needed after a wet shot.,,1,water,"After going in a penalty area, you usually drop a ball outside it with a one-stroke penalty.",Golf
 Sport,Point to where you'd use a putter.,,1,green,"Putting is done on the green, where the grass is cut very short.",Golf
+Sport,Happy Gilmore hits the ball from here with an ice-hockey slapshot. Point to it.,,1,tee,"Adam Sandler's 1996 film made ""the Happy Gilmore swing"" famous.",Golf
+Sport,Bill Murray's Carl in Caddyshack is the assistant to the person who looks after this. Point to it.,,1,green,Carl spends the film trying to get rid of a gopher.,Golf
+Sport,"In Tin Cup, Kevin Costner's Roy keeps hitting the ball into this on the last hole of the US Open. Point to it.",,1,water,"Roy keeps trying the same shot instead of playing safe. He finally holes it, but scores 12.",Golf
+Sport,"Archie, the grumpy dad in the 1970s sitcom All in the Family, shares his surname with this. Point to one.",,1,fairway_bunker;greenside_bunker,Archie Bunker was the American version of Alf Garnett from Till Death Us Do Part.,Golf
+Sport,"In Disney's Aladdin, the Cave of Wonders is looking for a ""diamond in the ___"". Point to it.",,1,rough,The rough is the longer grass either side of the fairway.,Golf
+Sport,Anthony Michael Hall starred in a 1986 thriller with this name. Point to it on the course.,,1,out_of_bounds,Hit the ball out of bounds and you take a one-stroke penalty and play again from where you were.,Golf

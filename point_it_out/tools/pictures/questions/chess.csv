@@ -28,3 +28,10 @@ Games,1.Nf3 is the Réti Opening. Point to the square the knight goes to.,,1,sq_
 Games,Point to one of the four centre squares.,,1,sq_d4;sq_e4;sq_d5;sq_e5,"Controlling d4, e4, d5 and e5 is a basic opening principle.",Chess
 Games,On its first move a pawn may go two squares. Point to where White's a-pawn could get to.,,1,sq_a4,"From a2 it can go to a3 or a4. After that, a pawn moves only one square at a time.",Chess
 Games,A fianchetto puts White's kingside bishop on the long diagonal after the g-pawn moves. Point to where the bishop goes.,,1,sq_g2,"""Fianchetto"" is Italian for ""little flank"". The bishop on g2 looks all the way along the diagonal to a8.",Chess
+Games,Netflix's The Queen's Gambit is named after an opening: 1.d4 d5 2.c4. Point to where White's second-move pawn goes.,,1,sq_c4,"Anya Taylor-Joy plays Beth Harmon, an orphan who becomes a chess champion.",Chess
+Games,"In Harry Potter and the Philosopher's Stone, Ron takes the place of this piece in a giant game of wizard's chess. Point to one.",,1,sq_b1;sq_g1;sq_b8;sq_g8,Ron sacrifices his knight so Harry can checkmate the king.,Chess
+Games,"In Through the Looking-Glass, Alice starts the game as the White Queen's pawn. Point to her starting square.",,1,sq_d2,She becomes a queen when she reaches the eighth square.,Chess
+Games,"In Aliens, the android shares his name with this piece. Point to one of White's.",,1,sq_c1;sq_f1,"Bishop says he prefers the term ""artificial person"".",Chess
+Games,Nathan Fillion plays a crime writer named after another name for this piece. Point to one of White's.,,1,sq_a1;sq_h1,"People often call the rook a ""castle"". Castle ran from 2009 to 2016.",Chess
+Games,The Las Vegas reality show Pawn Stars is set in a shop for these. Point to a white one.,,1,sq_a2;sq_b2;sq_c2;sq_d2;sq_e2;sq_f2;sq_g2;sq_h2,Each player starts with eight pawns.,Chess
+Games,Freddie Mercury's band is named after this piece. Point to the white one.,,1,sq_d1,Queen was named in 1970. Mercury chose the name.,Chess

@@ -25,3 +25,11 @@ Sport,The 1985 world final between Dennis Taylor and Steve Davis was decided on 
 Sport,Point to the pocket a player aims the blue at with the classic 'blue into the middle'.,,1,middle_pocket,"The blue sits level with the middle pockets, so potting it there is a common shot.",Snooker
 Sport,Point to the triangle of balls at the start of a frame.,,1,reds,"The 15 reds are racked in a triangle, the front red just behind the pink.",Snooker
 Sport,Point to where the cue ball goes after a foul in-off.,,1,the_d,"After the cue ball goes in a pocket, the next player places it anywhere in the D.",Snooker
+Sport,"""For those of you watching in black and white, the pink is next to the green."" Commentator Ted Lowe is said to have made the joke. Point to the pink.",,1,pink,"In black and white, many of the colours looked almost the same.",Snooker
+Sport,"The BBC's 1969 snooker show was called ""Pot ___"". Point to that ball.",,1,black,Pot Black was made to show off colour TV.,Snooker
+Sport,"Eiffel 65's 1999 hit is ""___ (Da Ba Dee)"". Point to that ball.",,1,blue,The blue is on its spot in the middle of the table.,Snooker
+Sport,"Coldplay's first big hit, in 2000, is named after this colour. Point to the ball.",,1,yellow,The yellow is worth two points.,Snooker
+Sport,"Kermit the Frog sings ""It's not easy being ___"". Point to that ball.",,1,green,The green is worth three points.,Snooker
+Sport,"Chris de Burgh's 1986 hit is ""The Lady in ___"". Point to those balls.",,1,reds,"There are 15 reds, each worth one point.",Snooker
+Sport,"Procol Harum's 1967 hit is ""A Whiter Shade of Pale"". Point to the white ball.",,1,cue_ball,The cue ball is the only ball players hit with the cue.,Snooker
+Sport,Jack Black and Kyle Gass call their rock duo Tenacious ___. Point to the part of the table with that name.,,1,the_d,The D is the semicircle in the baulk area. The cue ball is placed inside it to break off.,Snooker
