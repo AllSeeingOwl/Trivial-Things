@@ -38,7 +38,7 @@ def phone():
             _key(c, names.get(label, f'key_{label}'), x, y, 72, 50, label, letters.get(label))
     # The raised dot on 5, so the keys can be found by touch.
     c.circle(30 + 84 + 58, 226 + 60 + 14, 3.5, fill=STROKE)
-    return c.picture('keypad_phone.svg')
+    return c.picture('keypad_phone.svg', blank=True)
 
 
 def calculator():
@@ -69,7 +69,7 @@ def calculator():
             h = kh + step_y if name == 'key_equals' else kh
             fill = '#f0b27a' if col == 3 or name in ('key_clear', 'key_divide') else ('#d5dbdb' if r == 0 else KEY)
             _key(c, name, x, y, w, h, label, fill=fill, size=26)
-    return c.picture('keypad_calculator.svg')
+    return c.picture('keypad_calculator.svg', blank=True)
 
 
 def pictures():

@@ -54,4 +54,4 @@ def pictures():
     for bearing in (0, 90, 180, 270):
         x, y = _point(bearing, mid)
         c.spot('outer_bull', x - 8.5, y - 8.5, 17, 17)
-    return [c.picture('dartboard.svg')]
+    return [c.picture('dartboard.svg', blank=True)]

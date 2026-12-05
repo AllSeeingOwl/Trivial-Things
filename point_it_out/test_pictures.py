@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, 'tools'))
 
 from pictures import build  # noqa: E402
-from pictures.svg import Canvas  # noqa: E402
+from pictures.svg import Canvas, blank_name  # noqa: E402
 
 import point_it_out_app as app_module  # noqa: E402
 
@@ -185,6 +185,54 @@ def test_existing_rows_untouched():
               newline='', encoding='utf-8') as f:
         original = list(csv.reader(f))
     assert [r for r in rows if r[6] not in owned] == original
+
+
+# --- blank copies for memorising -------------------------------------------
+
+MARKED = ['periodic_table', 'keyboard', 'keypads', 'darts', 'chess', 'compass']
+IMAGES = os.path.join(HERE, 'static', 'images')
+
+
+def test_blank_name():
+    assert blank_name('a.b.svg') == 'a.b.blank.svg'
+    assert blank_name('clock.png') == 'clock.blank.png'
+
+
+def test_blank_drops_text_only():
+    c = Canvas(10, 10)
+    c.rect(0, 0, 5, 5)
+    c.text(1, 1, 'A')
+    picture = c.picture('t.svg', blank=True)
+    assert '<text' in picture.svg and '<text' not in picture.blank
+    assert '<rect' in picture.blank
+    assert c.picture('t.svg').blank is None
+
+
+@pytest.mark.parametrize('module', MARKED)
+def test_marked_pictures_have_blank_copies(module):
+    import importlib
+    for picture in importlib.import_module('pictures.' + module).pictures():
+        assert picture.blank is not None and '<text' not in picture.blank
+        ET.fromstring(picture.blank)
+        with open(os.path.join(IMAGES, blank_name(picture.filename)), encoding='utf-8') as f:
+            assert f.read() == picture.blank
+
+
+@pytest.mark.parametrize('module', ['music', 'cricket'])
+def test_unmarked_pictures_have_no_blank(module):
+    import importlib
+    for picture in importlib.import_module('pictures.' + module).pictures():
+        assert picture.blank is None
+        assert not os.path.exists(os.path.join(IMAGES, blank_name(picture.filename)))
+
+
+def test_clock_blank_copy():
+    with open(os.path.join(IMAGES, 'clock.svg'), encoding='utf-8') as f:
+        lines = f.read().splitlines(keepends=True)
+    with open(os.path.join(IMAGES, 'clock.blank.svg'), encoding='utf-8') as f:
+        blank = f.read()
+    assert blank == ''.join(l for l in lines if not l.lstrip().startswith('<text'))
+    assert '<text' not in blank
 
 
 # --- keyboard --------------------------------------------------------------

@@ -80,4 +80,4 @@ def pictures():
         c.text(x + CELL / 2, y + 38, symbol, font_size=20, font_weight='bold', fill=STROKE,
                text_anchor='middle')
         c.spot(f'el_{symbol.lower()}', x, y, CELL, CELL)
-    return [c.picture('periodic_table.svg')]
+    return [c.picture('periodic_table.svg', blank=True)]

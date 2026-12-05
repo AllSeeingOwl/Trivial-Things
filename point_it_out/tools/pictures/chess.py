@@ -70,4 +70,4 @@ def pictures():
             c.path(d, **style)
         if piece.lower() == 'n':
             c.circle(x + 3 + 0.6 * 40, y + 3 + 0.6 * 30, 2.5, fill='#111111' if white else '#d0d0d0')
-    return [c.picture('chessboard.svg')]
+    return [c.picture('chessboard.svg', blank=True)]

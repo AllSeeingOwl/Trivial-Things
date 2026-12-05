@@ -23,6 +23,7 @@ IMAGE_DIR = os.path.join(APP_DIR, 'static', 'images')
 CSV_PATH = os.path.join(APP_DIR, 'Point It Out.csv')
 
 # (set name, questions file, function returning the set's pictures in order)
+from .svg import blank_name  # noqa: E402
 from . import dinner, keyboard, keypads, pc_back, periodic_table, human_body, compass, music, cricket, football, tennis, snooker, darts, golf, rugby, basketball, baseball, chess  # noqa: E402
 
 SETS = [
@@ -60,6 +61,8 @@ def generated_rows(sets=None, questions_dir=QUESTIONS_DIR):
         by_name = {p.filename: p for p in pictures}
         for p in pictures:
             svgs[p.filename] = p.svg
+            if p.blank is not None:
+                svgs[blank_name(p.filename)] = p.blank
         path = os.path.join(questions_dir, questions_file)
         with open(path, newline='', encoding='utf-8') as f:
             reader = csv.DictReader(f)

@@ -99,4 +99,4 @@ def pictures():
     for name, x, y, shape in arrows:
         _key(c, name, x, y, U, U, [], True)
         c.path(shape, transform=f'translate({x + U / 2},{y + U / 2})', fill=STROKE)
-    return [c.picture('keyboard_uk.svg')]
+    return [c.picture('keyboard_uk.svg', blank=True)]

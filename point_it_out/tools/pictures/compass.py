@@ -45,4 +45,4 @@ def pictures():
     for letter, bearing in (('N', 0), ('E', 90), ('S', 180), ('W', 270)):
         x, y = _point(bearing, 256)
         c.text(x, y + 11, letter, font_size=32, font_weight='bold', fill=STROKE, text_anchor='middle')
-    return [c.picture('compass_rose.svg')]
+    return [c.picture('compass_rose.svg', blank=True)]
