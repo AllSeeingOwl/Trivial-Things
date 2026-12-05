@@ -350,3 +350,30 @@ Science,Point to the element behind the name Silicon Valley.,,1,"71.78, 22.98, 5
 Science,Point to the element that joins sodium to make table salt.,,1,"88, 22.98, 5.11, 9.56",Table salt is sodium chloride: sodium and chlorine.,Periodic Table
 Science,"Point to the element in fluoride, added to some tap water and toothpaste.",,1,"88, 12.87, 5.11, 9.56","Fluoride, made from fluorine, helps protect teeth from decay.",Periodic Table
 Science,Point to the gas that glows red-orange in classic advertising signs.,,1,"93.41, 12.87, 5.11, 9.56",Neon glows red-orange; other colours of 'neon' sign use other gases or coloured tubes.,Periodic Table
+Science,Point to the organ that pumps blood around the body.,human_body.svg,1,"47.73, 28.84, 13.18, 7.91","The heart beats around 100,000 times a day.",Human Body
+Science,"The heart is on the left, isn't it? Point to where it really sits.",,1,"47.73, 28.84, 13.18, 7.91","The heart sits in the middle of the chest, tilted towards the person's left. In this front view, their left is on your right.",Human Body
+Science,Point to the body's largest internal organ.,,1,"31.36, 37.44, 20.45, 6.05",The liver is the biggest organ inside the body; the skin is the biggest organ overall.,Human Body
+Science,Point to the only organ that can grow back after part of it is removed.,,1,"31.36, 37.44, 20.45, 6.05","The liver can regrow to full size from as little as a quarter of it, which is why living people can donate part of theirs.",Human Body
+Science,Point to the organ where food is churned with acid.,,1,"52.73, 37.21, 12.73, 6.05","Stomach acid is strong enough to dissolve some metals, so the stomach protects its own lining with mucus.",Human Body
+Science,Point to the small organ that stores bile from the liver.,,1,"39.77, 43.49, 5.45, 2.67","The gallbladder stores bile, which helps digest fat. Gallstones form there.",Human Body
+Science,Point to the organs that filter your blood and make urine.,,1,"32.95, 43.95, 5.91, 3.95; 60.45, 43.26, 5.91, 3.95",The two kidneys filter all your blood many times a day. You can live with just one.,Human Body
+Science,Point to the organ that makes insulin.,,1,"45.45, 45.12, 14.55, 2.56","The pancreas makes insulin, which controls blood sugar. Diabetes happens when that goes wrong.",Human Body
+Science,"Point to the organ, on the person's left, that filters old red blood cells.",,1,"66.36, 36.74, 4.55, 5.58",The spleen recycles old red blood cells and helps fight infection. People can live without it.,Human Body
+Science,Point to the organs that take in oxygen when you breathe.,,1,"31.82, 20.35, 15, 16.86; 53.64, 20.35, 15, 8.02; 61.36, 28.6, 7.27, 8.6","The left lung is smaller than the right, to make room for the heart.",Human Body
+Science,Point to the longest part of the digestive system.,,1,"40, 50.93, 20, 7.44","Despite its name, the small intestine is several metres long, much longer than the large intestine.",Human Body
+Science,Point to the large intestine.,,1,"34.09, 48.14, 31.82, 2.56; 33.64, 50.93, 5.45, 7.67; 60.91, 50.93, 5.45, 7.67",The large intestine is wider but much shorter than the small intestine: about 1.5 metres.,Human Body
+Science,Point to the small pouch that sometimes has to be removed in an emergency operation.,,1,"34.09, 58.72, 5, 2.79","Appendicitis is when the appendix becomes inflamed. It sits low on the person's right, which is your left in this view.",Human Body
+Science,Point to the organ that stores urine.,,1,"45.45, 58.6, 9.09, 2.79",An adult bladder holds about half a litre comfortably.,Human Body
+Science,Point to the butterfly-shaped gland in the neck.,,1,"46.36, 15.12, 7.27, 2.56",The thyroid controls how fast the body uses energy.,Human Body
+Science,Point to the organ that uses about a fifth of the body's energy.,,1,"41.36, 4.07, 17.27, 6.28",The brain is about 2% of body weight but uses about 20% of its energy.,Human Body
+Science,Point to the cranium.,,1,"38.64, 2.56, 22.73, 11.63",The cranium is the part of the skull that encloses the brain.,Human Body
+Science,Point to the mandible.,,1,"43.18, 11.4, 13.64, 2.79","The mandible, or lower jaw, is the only bone in the skull that moves.",Human Body
+Science,Point to the clavicle.,,1,"29.55, 17.44, 17.73, 2.56; 52.73, 17.44, 17.73, 2.56","The clavicle, or collarbone, is one of the most commonly broken bones.",Human Body
+Science,Point to the sternum.,,1,"47.73, 20.35, 5, 8.02","The sternum, or breastbone, is where the ribs join at the front.",Human Body
+Science,Point to where the humerus is.,,1,"18.64, 20.35, 8.18, 13.02; 73.18, 20.35, 8.18, 13.02",The humerus is the upper arm bone. The 'funny bone' isn't a bone at all: it's a nerve at the elbow.,Human Body
+Science,Point to where you'd hit your 'funny bone'.,,1,"18.64, 33.72, 8.18, 3.49; 73.18, 33.72, 8.18, 3.49","The tingle comes from the ulnar nerve, which runs close to the skin at the back of the elbow.",Human Body
+Science,Point to where the carpals are.,,1,"18.86, 49.77, 7.73, 2.79; 73.41, 49.77, 7.73, 2.79",The wrist has eight small bones called carpals.,Human Body
+Science,"Point to where the femur is, the longest bone in the body.",,1,"33.64, 61.63, 14.55, 12.33; 51.82, 61.63, 14.55, 12.33","The femur, or thigh bone, is the longest and strongest bone in the body.",Human Body
+Science,Point to the patella.,,1,"34.55, 74.42, 12.73, 4.19; 52.73, 74.42, 12.73, 4.19",The patella is the kneecap.,Human Body
+Science,Point to where the tibia is.,,1,"35.45, 79.07, 10.91, 12.09; 53.64, 79.07, 10.91, 12.09","The tibia is the shin bone, the second longest bone in the body.",Human Body
+Science,Point to where the Achilles tendon is.,,1,"35.91, 91.86, 10, 3.02; 54.09, 91.86, 10, 3.02","The Achilles tendon joins the calf muscle to the heel bone, at the back of the ankle.",Human Body

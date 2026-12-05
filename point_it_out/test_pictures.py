@@ -286,3 +286,25 @@ def test_periodic_table_positions():
                 'No': (17, 10), 'Ba': (2, 6), 'Ra': (2, 7), 'Hf': (4, 6), 'Rf': (4, 7)}
     for symbol, place in expected.items():
         assert periodic_table.position(periodic_table.SYMBOLS.index(symbol) + 1) == place, symbol
+
+
+# --- human body -------------------------------------------------------------------
+
+def test_body_sides():
+    """Seen from the front: the person's right is the viewer's left (smaller x)."""
+    from pictures import human_body
+    (p,) = human_body.pictures()
+    assert p.filename == 'human_body.svg'
+    x = {name: centre(boxes[0])[0] for name, boxes in p.spots.items()}
+    y = {name: centre(boxes[0])[1] for name, boxes in p.spots.items()}
+    middle = 50
+    assert x['liver'] < middle < x['stomach']
+    assert x['spleen'] > middle
+    assert middle < x['heart'] < x['spleen']
+    assert x['appendix'] < middle and y['appendix'] > y['stomach']
+    assert x['gallbladder'] < middle
+    assert len(p.spots['kidneys']) == 2 and len(p.spots['lungs']) >= 2
+    assert y['brain'] < y['heart'] < y['stomach'] < y['bladder']
+    for name in ['skull', 'jaw', 'collarbone', 'breastbone', 'upper_arm', 'elbow', 'wrist', 'thigh', 'knee',
+                 'shin', 'ankle', 'pancreas', 'small_intestine', 'large_intestine', 'thyroid']:
+        assert name in p.spots

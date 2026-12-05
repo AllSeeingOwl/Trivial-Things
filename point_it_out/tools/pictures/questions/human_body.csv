@@ -1,0 +1,28 @@
+Category,Question,Pictures,Correct Picture,Spot,Explanation,Set
+Science,Point to the organ that pumps blood around the body.,human_body.svg,1,heart,"The heart beats around 100,000 times a day.",Human Body
+Science,"The heart is on the left, isn't it? Point to where it really sits.",,1,heart,"The heart sits in the middle of the chest, tilted towards the person's left. In this front view, their left is on your right.",Human Body
+Science,Point to the body's largest internal organ.,,1,liver,The liver is the biggest organ inside the body; the skin is the biggest organ overall.,Human Body
+Science,Point to the only organ that can grow back after part of it is removed.,,1,liver,"The liver can regrow to full size from as little as a quarter of it, which is why living people can donate part of theirs.",Human Body
+Science,Point to the organ where food is churned with acid.,,1,stomach,"Stomach acid is strong enough to dissolve some metals, so the stomach protects its own lining with mucus.",Human Body
+Science,Point to the small organ that stores bile from the liver.,,1,gallbladder,"The gallbladder stores bile, which helps digest fat. Gallstones form there.",Human Body
+Science,Point to the organs that filter your blood and make urine.,,1,kidneys,The two kidneys filter all your blood many times a day. You can live with just one.,Human Body
+Science,Point to the organ that makes insulin.,,1,pancreas,"The pancreas makes insulin, which controls blood sugar. Diabetes happens when that goes wrong.",Human Body
+Science,"Point to the organ, on the person's left, that filters old red blood cells.",,1,spleen,The spleen recycles old red blood cells and helps fight infection. People can live without it.,Human Body
+Science,Point to the organs that take in oxygen when you breathe.,,1,lungs,"The left lung is smaller than the right, to make room for the heart.",Human Body
+Science,Point to the longest part of the digestive system.,,1,small_intestine,"Despite its name, the small intestine is several metres long, much longer than the large intestine.",Human Body
+Science,Point to the large intestine.,,1,large_intestine,The large intestine is wider but much shorter than the small intestine: about 1.5 metres.,Human Body
+Science,Point to the small pouch that sometimes has to be removed in an emergency operation.,,1,appendix,"Appendicitis is when the appendix becomes inflamed. It sits low on the person's right, which is your left in this view.",Human Body
+Science,Point to the organ that stores urine.,,1,bladder,An adult bladder holds about half a litre comfortably.,Human Body
+Science,Point to the butterfly-shaped gland in the neck.,,1,thyroid,The thyroid controls how fast the body uses energy.,Human Body
+Science,Point to the organ that uses about a fifth of the body's energy.,,1,brain,The brain is about 2% of body weight but uses about 20% of its energy.,Human Body
+Science,Point to the cranium.,,1,skull,The cranium is the part of the skull that encloses the brain.,Human Body
+Science,Point to the mandible.,,1,jaw,"The mandible, or lower jaw, is the only bone in the skull that moves.",Human Body
+Science,Point to the clavicle.,,1,collarbone,"The clavicle, or collarbone, is one of the most commonly broken bones.",Human Body
+Science,Point to the sternum.,,1,breastbone,"The sternum, or breastbone, is where the ribs join at the front.",Human Body
+Science,Point to where the humerus is.,,1,upper_arm,The humerus is the upper arm bone. The 'funny bone' isn't a bone at all: it's a nerve at the elbow.,Human Body
+Science,Point to where you'd hit your 'funny bone'.,,1,elbow,"The tingle comes from the ulnar nerve, which runs close to the skin at the back of the elbow.",Human Body
+Science,Point to where the carpals are.,,1,wrist,The wrist has eight small bones called carpals.,Human Body
+Science,"Point to where the femur is, the longest bone in the body.",,1,thigh,"The femur, or thigh bone, is the longest and strongest bone in the body.",Human Body
+Science,Point to the patella.,,1,knee,The patella is the kneecap.,Human Body
+Science,Point to where the tibia is.,,1,shin,"The tibia is the shin bone, the second longest bone in the body.",Human Body
+Science,Point to where the Achilles tendon is.,,1,ankle,"The Achilles tendon joins the calf muscle to the heel bone, at the back of the ankle.",Human Body
