@@ -72,13 +72,13 @@ def write_questions(path, rows):
 def test_generated_rows_translate_spots(tmp_path):
     write_questions(tmp_path / 'q.csv', [
         ['Cat', 'Point to it.', 'one.svg|two.svg', '2', 'on_two', 'Because.', 'S'],
-        ['Cat', 'Which one?', '', '1', '', 'That one.', 'S'],
+        ['Cat', 'Which one?', '', '1', '', 'That one.', 'S', ''],
     ])
     svgs, rows = build.generated_rows([('S', 'q.csv', two_pictures)], str(tmp_path))
     assert set(svgs) == {'one.svg', 'two.svg'}
     assert rows == [
-        ['Cat', 'Point to it.', 'one.svg|two.svg', '2', '50, 50, 10, 10', 'Because.', 'S'],
-        ['Cat', 'Which one?', '', '1', '', 'That one.', 'S'],
+        ['Cat', 'Point to it.', 'one.svg|two.svg', '2', '50, 50, 10, 10', 'Because.', 'S', ''],
+        ['Cat', 'Which one?', '', '1', '', 'That one.', 'S', ''],
     ]
 
 
@@ -113,9 +113,9 @@ def test_merge_keeps_other_rows():
     a = ['c', 'A', 'a.svg', '1', '', '', 'X']
     b = ['c', 'B', 'b.svg', '1', '', '', 'Y']
     c = ['c', 'C', 'c.svg', '1', '', '', '']
-    g = ['c', 'G', 'g.svg', '1', '', '', 'Y']
+    g = ['c', 'G', 'g.svg', '1', '', '', 'Y', '']
     merged = build.merge([header, a, b, c], [g], {'Y'})
-    assert merged == [header, a, c, g]
+    assert merged == [header + ['Memorise'], a + [''], c + [''], g]
     assert build.merge(merged, [g], {'Y'}) == merged
 
 
@@ -184,7 +184,21 @@ def test_existing_rows_untouched():
     with open(os.path.join(HERE, 'tools', 'pictures', 'testdata', 'original_rows.csv'),
               newline='', encoding='utf-8') as f:
         original = list(csv.reader(f))
-    assert [r for r in rows if r[6] not in owned] == original
+    assert [r[:7] for r in rows if r[6] not in owned] == original
+
+
+def test_memorise_column():
+    with open(build.CSV_PATH, newline='', encoding='utf-8') as f:
+        header, *rows = list(csv.reader(f))
+    assert header[-1] == 'Memorise'
+    seconds = dict(build.MEMORISE, Clock=5)
+    for r in rows:
+        assert len(r) == len(header)
+        has_area = bool(r[4].strip())
+        expected = str(seconds[r[6]]) if has_area and r[6] in seconds else ''
+        assert r[7] == expected, r[1]
+    assert build.MEMORISE == {'Keyboard': 10, 'Periodic Table': 10, 'Keypads': 5,
+                              'Darts': 5, 'Chess': 5, 'Compass': 5}
 
 
 # --- blank copies for memorising -------------------------------------------
