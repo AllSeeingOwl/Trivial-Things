@@ -379,3 +379,25 @@ def test_cricket_sides():
                         ('cover', 'deep_cover'), ('midwicket', 'deep_midwicket'), ('slips', 'third_man')]:
         assert dist(close) < dist(deep), deep
     assert len(p.spots['slips']) == 3 and len(p.spots['umpire']) == 2
+
+
+# --- football ------------------------------------------------------------------------
+
+def test_football_scale():
+    from pictures import football as f
+    (p,) = f.pictures()
+    assert p.filename == 'football_pitch.svg'
+    width = f.MARGIN * 2 + f.LENGTH * f.SCALE
+
+    def x_px(name, i=0):
+        return centre(p.spots[name][i])[0] * width / 100
+
+    spots_x = sorted(x_px('penalty_spot', i) for i in range(2))
+    assert abs(spots_x[0] - (f.MARGIN + 11 * f.SCALE)) < 1
+    assert abs(spots_x[1] - (f.MARGIN + (f.LENGTH - 11) * f.SCALE)) < 1
+    circle = p.spots['centre_circle'][0]
+    assert abs(circle[2] * width / 100 - 2 * 9.15 * f.SCALE) < 2
+    assert abs(x_px('centre_spot') - width / 2) < 1
+    for name, count in [('penalty_area', 2), ('goal_area', 2), ('penalty_arc', 2), ('corner_arc', 4), ('goal', 2),
+                        ('touchline', 2), ('halfway_line', 2), ('goal_line', 4)]:
+        assert len(p.spots[name]) == count, name
