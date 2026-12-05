@@ -70,6 +70,28 @@ def parse_box(text):
     return (left / 100, top / 100, width / 100, height / 100)
 
 
+def blank_name(name):
+    """The copy of a picture without its labels: clock.svg -> clock.blank.svg."""
+    stem, _, ext = name.rpartition('.')
+    return f'{stem}.blank.{ext}'
+
+
+def parse_memorise(text, area, pictures, image_dir):
+    """Return (seconds, blanks) for the Memorise column; seconds is 0 when blank."""
+    text = (text or '').strip()
+    if not text:
+        return 0, [None] * len(pictures)
+    if not text.isdigit() or not 1 <= int(text) <= 60:
+        raise ValueError(f'Memorise must be whole seconds from 1 to 60, not {text!r}')
+    if area is None:
+        raise ValueError('Memorise needs an answer area')
+    blanks = [blank_name(p) if os.path.isfile(os.path.join(image_dir, blank_name(p))) else None
+              for p in pictures]
+    if not any(blanks):
+        raise ValueError('Memorise needs a blank copy of a picture (for example clock.blank.svg)')
+    return int(text), blanks
+
+
 def parse_row(row, row_number, image_dir=IMAGE_DIR, set_pictures=None):
     """Turn one CSV row into a question dict, or raise ValueError.
 
@@ -102,6 +124,7 @@ def parse_row(row, row_number, image_dir=IMAGE_DIR, set_pictures=None):
         raise ValueError(f'correct picture {correct_text} is not one of the {len(pictures)} pictures')
 
     area = parse_area(row.get('Answer Area'))
+    memorise, blanks = parse_memorise(row.get('Memorise'), area, pictures, image_dir)
     q_id = str(row_number)
     category = (row.get('Category') or '').strip()
     return {
@@ -121,6 +144,9 @@ def parse_row(row, row_number, image_dir=IMAGE_DIR, set_pictures=None):
             'question': question,
             'pictures': pictures,
             'mode': 'area' if area else 'picture',
+            # Seconds to study the labelled pictures first, and the copies to answer on.
+            'memorise': memorise,
+            'blanks': blanks,
         },
     }
 
@@ -294,7 +320,8 @@ def list_images():
     """Picture files available to the question editor."""
     try:
         names = sorted(n for n in os.listdir(IMAGE_DIR)
-                       if n.lower().endswith(IMAGE_EXTENSIONS) and SAFE_FILENAME.match(n))
+                       if n.lower().endswith(IMAGE_EXTENSIONS) and SAFE_FILENAME.match(n)
+                       and '.blank.' not in n)
     except OSError:
         names = []
     return jsonify(names)

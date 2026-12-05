@@ -23,6 +23,7 @@ IMAGE_DIR = os.path.join(APP_DIR, 'static', 'images')
 CSV_PATH = os.path.join(APP_DIR, 'Point It Out.csv')
 
 # (set name, questions file, function returning the set's pictures in order)
+from .svg import blank_name  # noqa: E402
 from . import dinner, keyboard, keypads, pc_back, periodic_table, human_body, compass, music, cricket, football, tennis, snooker, darts, golf, rugby, basketball, baseball, chess  # noqa: E402
 
 SETS = [
@@ -46,6 +47,9 @@ SETS = [
     ('Chess', 'chess.csv', chess.pictures),
 ]
 
+# Seconds to show each set's labelled picture before its question (the Memorise column).
+MEMORISE = {'Keyboard': 10, 'Periodic Table': 10, 'Keypads': 5, 'Darts': 5, 'Chess': 5, 'Compass': 5}
+
 
 def area_text(boxes):
     return '; '.join(', '.join(f'{v:g}' for v in box) for box in boxes)
@@ -60,6 +64,8 @@ def generated_rows(sets=None, questions_dir=QUESTIONS_DIR):
         by_name = {p.filename: p for p in pictures}
         for p in pictures:
             svgs[p.filename] = p.svg
+            if p.blank is not None:
+                svgs[blank_name(p.filename)] = p.blank
         path = os.path.join(questions_dir, questions_file)
         with open(path, newline='', encoding='utf-8') as f:
             reader = csv.DictReader(f)
@@ -87,15 +93,19 @@ def generated_rows(sets=None, questions_dir=QUESTIONS_DIR):
                     if spot not in picture.spots:
                         raise ValueError(f'{where}: no spot {spot!r} on {picture.filename}')
                     boxes.extend(picture.spots[spot])
+                memorise = str(MEMORISE[set_name]) if boxes and set_name in MEMORISE else ''
                 rows.append([row['Category'], row['Question'], row['Pictures'], row['Correct Picture'],
-                             area_text(boxes), row['Explanation'], row['Set']])
+                             area_text(boxes), row['Explanation'], row['Set'], memorise])
     return svgs, rows
 
 
 def merge(existing, generated, owned):
     header, body = existing[0], existing[1:]
+    if 'Memorise' not in header:
+        header = header + ['Memorise']
     set_column = header.index('Set')
-    kept = [r for r in body if len(r) <= set_column or r[set_column] not in owned]
+    kept = [r + [''] * (len(header) - len(r)) for r in body
+            if len(r) <= set_column or r[set_column] not in owned]
     return [header] + kept + generated
 
 

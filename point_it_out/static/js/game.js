@@ -11,12 +11,14 @@
      'start-message', 'team-setup', 'team-list', 'team-form', 'team-name', 'team-message', 'round-counter',
      'score-counter', 'turn-banner', 'current-category', 'current-question', 'current-hint', 'pictures',
      'result', 'lock-btn', 'next-btn', 'timer', 'timer-display', 'pause-btn', 'timer-announce', 'scoreboard',
-     'scoreboard-list', 'final-line', 'standings', 'summary', 'end-title', 'play-again-btn'
+     'scoreboard-list', 'final-line', 'standings', 'summary', 'end-title', 'play-again-btn',
+     'memorise', 'memorise-count', 'memorise-btn'
     ].forEach(function (id) { els[id] = document.getElementById(id); });
 
     var teamNames = loadTeamNames();
     var game = newGame([], 'solo', [], 0);
     var timer = { remaining: 0, deadline: 0, interval: null, paused: false };
+    var memo = { interval: null, deadline: 0, shown: -1 };
 
     function newGame(questions, mode, names, seconds) {
         return {
@@ -241,6 +243,54 @@
         drawTimer();
     });
 
+    // --- Memorise: study the labelled pictures before the question ----------
+
+    function startMemorise(q) {
+        els['current-question'].textContent = 'Memorise the picture' + (q.pictures.length > 1 ? 's' : '') + '…';
+        els['current-hint'].textContent = 'The labels disappear when the question appears.';
+        els['lock-btn'].hidden = true;
+        els['timer'].hidden = true;
+        els['memorise'].hidden = false;
+        q.blanks.forEach(function (name) { if (name) new Image().src = IMAGE_BASE + encodeURIComponent(name); });
+        els['timer-announce'].textContent = 'Memorise the picture: ' + q.memorise + ' seconds';
+        memo.deadline = Date.now() + q.memorise * 1000;
+        memo.shown = -1;
+        memoTick();
+        memo.interval = setInterval(memoTick, 200);
+    }
+
+    function memoTick() {
+        var left = Math.max(0, Math.ceil((memo.deadline - Date.now()) / 1000));
+        if (left !== memo.shown) {
+            memo.shown = left;
+            els['memorise-count'].textContent = left;
+        }
+        if (left === 0) endMemorise();
+    }
+
+    function stopMemorise() {
+        if (memo.interval) clearInterval(memo.interval);
+        memo.interval = null;
+        els['memorise'].hidden = true;
+    }
+
+    // Swap to the blank copies, then show the question and start its timer.
+    function endMemorise() {
+        if (!memo.interval) return;
+        stopMemorise();
+        var q = game.questions[game.round];
+        game.frames.forEach(function (f) {
+            if (f.blank) f.setSrc(f.blank);
+            f.enable();
+        });
+        showQuestion(q);
+        els['lock-btn'].hidden = false;
+        startTimer();
+        els['current-question'].focus();
+    }
+
+    els['memorise-btn'].addEventListener('click', endMemorise);
+
     // Out of time: lock in whatever pin is down, or reveal the answer for no points.
     function timeUp() {
         if (game.answering) return;
@@ -308,8 +358,17 @@
         return parts.join(' · ');
     }
 
+    function showQuestion(q) {
+        els['current-question'].textContent = q.question;
+        els['current-hint'].textContent = q.mode === 'area'
+            ? 'Point to the exact spot.'
+            : 'Point to the right picture.';
+    }
+
     function renderRound() {
+        stopMemorise();
         var q = game.questions[game.round];
+        var memorising = q.memorise > 0;
         game.choice = null;
         game.frames = [];
         game.answering = false;
@@ -320,10 +379,7 @@
         if (isTeams()) els['turn-banner'].textContent = currentTeam().name + ', it’s your turn';
 
         els['current-category'].textContent = categoryLine(q);
-        els['current-question'].textContent = q.question;
-        els['current-hint'].textContent = q.mode === 'area'
-            ? 'Point to the exact spot.'
-            : 'Point to the right picture.';
+        showQuestion(q);
         els['result'].textContent = '';
         els['result'].className = 'result';
         els['lock-btn'].hidden = false;
@@ -346,17 +402,26 @@
             var label = q.pictures.length > 1
                 ? 'Picture ' + (shownIndex + 1) + ' of ' + q.pictures.length
                 : 'The picture';
-            var frame = PictureFrame.create(IMAGE_BASE + encodeURIComponent(q.pictures[realIndex]), label, function (x, y) {
+            var labelled = IMAGE_BASE + encodeURIComponent(q.pictures[realIndex]);
+            var frame = PictureFrame.create(labelled, label, function (x, y) {
                 game.frames.forEach(function (f) { if (f !== frame) f.clearPin(); });
                 game.choice = { picture: realIndex, x: x, y: y };
                 els['lock-btn'].disabled = false;
-            });
+            }, { disabled: memorising });
             frame.realIndex = realIndex;
+            frame.labelled = labelled;
+            var blank = memorising && q.blanks && q.blanks[realIndex];
+            frame.blank = blank ? IMAGE_BASE + encodeURIComponent(blank) : null;
             game.frames.push(frame);
             container.appendChild(frame.el);
         });
 
-        startTimer();
+        if (memorising) {
+            stopTimer();
+            startMemorise(q);
+        } else {
+            startTimer();
+        }
         els['current-question'].focus();
     }
 
@@ -399,6 +464,7 @@
 
         game.frames.forEach(function (f) {
             f.disable();
+            if (f.blank) f.setSrc(f.labelled);  // the reveal shows the labels again
             if (f.realIndex === res.correct_picture) {
                 (res.areas || []).forEach(function (box) { f.showArea(box); });
                 f.mark('correct', q.pictures.length > 1 ? 'Answer' : '');
@@ -441,6 +507,7 @@
 
     function finish() {
         stopTimer();
+        stopMemorise();
         els['turn-banner'].hidden = true;
         var standings = els['standings'];
         standings.innerHTML = '';

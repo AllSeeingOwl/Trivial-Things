@@ -17,7 +17,8 @@ window.PictureFrame = (function () {
         if (img.complete) apply(); else img.addEventListener('load', apply);
     }
 
-    function create(src, label, onPin) {
+    // opts.disabled: start with the pointer off (call enable() to turn it on).
+    function create(src, label, onPin, opts) {
         var button = document.createElement('button');
         button.type = 'button';
         button.className = 'frame';
@@ -38,7 +39,11 @@ window.PictureFrame = (function () {
         button.appendChild(inner);
         fit(img, inner);
 
-        var state = { x: null, y: null, disabled: false };
+        var state = { x: null, y: null, disabled: !!(opts && opts.disabled) };
+        if (state.disabled) {
+            button.classList.add('locked');
+            button.setAttribute('aria-disabled', 'true');
+        }
 
         function place(x, y) {
             state.x = clamp(x);
@@ -81,6 +86,14 @@ window.PictureFrame = (function () {
                 pin.hidden = true;
                 button.classList.remove('pinned');
                 button.setAttribute('aria-label', label);
+            },
+            enable: function () {
+                state.disabled = false;
+                button.classList.remove('locked');
+                button.removeAttribute('aria-disabled');
+            },
+            setSrc: function (newSrc) {
+                img.src = newSrc;
             },
             disable: function () {
                 state.disabled = true;

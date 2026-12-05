@@ -178,6 +178,8 @@ code { background: var(--qn-surface-2); color: var(--qn-text); padding: 1px 6px;
 .timer.expired { background: var(--qn-wrong); border-color: var(--qn-wrong); color: var(--qn-ink); }
 .quiz-night .timer.warning .link-btn, .quiz-night .timer.expired .link-btn { color: var(--qn-ink); }
 .timer.paused .timer-display { opacity: 0.6; }
+.memorise { display: flex; align-items: center; gap: 0.8em; margin-top: 0.6em; }
+.memorise-count { font-size: var(--qn-step-2); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2ch; }
 @keyframes pulse { 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .timer.warning { animation: none; } }
 

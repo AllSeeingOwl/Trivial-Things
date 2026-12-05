@@ -9,7 +9,14 @@ from xml.sax.saxutils import escape, quoteattr
 
 STROKE = '#2c3e50'
 
-Picture = namedtuple('Picture', 'filename svg spots containers')
+# blank: the same drawing without its text, for memorising (None if not wanted)
+Picture = namedtuple('Picture', 'filename svg spots containers blank', defaults=(None,))
+
+
+def blank_name(filename):
+    """The blank copy's file name: periodic_table.svg -> periodic_table.blank.svg."""
+    stem, dot, ext = filename.rpartition('.')
+    return f'{stem}.blank.{ext}'
 
 
 def _num(value):
@@ -59,7 +66,12 @@ class Canvas:
                round(w / self.width * 100, 2), round(h / self.height * 100, 2))
         self.spots.setdefault(name, []).append(box)
 
-    def picture(self, filename, containers=()):
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.width} {self.height}" '
-               f'width="{self.width}" height="{self.height}">\n' + '\n'.join(self.parts) + '\n</svg>\n')
-        return Picture(filename, svg, {k: list(v) for k, v in self.spots.items()}, tuple(containers))
+    def _svg(self, parts):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.width} {self.height}" '
+                f'width="{self.width}" height="{self.height}">\n' + '\n'.join(parts) + '\n</svg>\n')
+
+    def picture(self, filename, containers=(), blank=False):
+        """With blank=True, also make the copy without text that players answer on."""
+        blank_svg = self._svg([p for p in self.parts if not p.startswith('<text')]) if blank else None
+        return Picture(filename, self._svg(self.parts), {k: list(v) for k, v in self.spots.items()},
+                       tuple(containers), blank_svg)
