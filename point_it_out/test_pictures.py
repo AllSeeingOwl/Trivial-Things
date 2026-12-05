@@ -266,3 +266,23 @@ def test_pc_back_layout():
         assert name in p.spots
     assert len(p.spots['usb_a']) >= 2
     assert set(p.containers) == {'power_supply', 'graphics_card'}
+
+
+# --- periodic table -------------------------------------------------------------
+
+def test_periodic_table_positions():
+    import importlib.util
+    from pictures import periodic_table
+    (p,) = periodic_table.pictures()
+    assert p.filename == 'periodic_table.svg'
+    spec = importlib.util.spec_from_file_location(
+        'elements_dict', os.path.join(os.path.dirname(HERE), 'periodic_name', 'elements_dict.py'))
+    elements = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(elements)
+    assert [s for s in periodic_table.SYMBOLS] == [e['symbol'] for e in elements.ELEMENTS][:118]
+    assert len([n for n in p.spots if n.startswith('el_')]) == 118
+    expected = {'H': (1, 1), 'He': (18, 1), 'Li': (1, 2), 'Fe': (8, 4), 'Au': (11, 6), 'Og': (18, 7),
+                'Lu': (3, 6), 'Lr': (3, 7), 'La': (4, 9), 'Ce': (5, 9), 'Yb': (17, 9), 'Ac': (4, 10),
+                'No': (17, 10), 'Ba': (2, 6), 'Ra': (2, 7), 'Hf': (4, 6), 'Rf': (4, 7)}
+    for symbol, place in expected.items():
+        assert periodic_table.position(periodic_table.SYMBOLS.index(symbol) + 1) == place, symbol

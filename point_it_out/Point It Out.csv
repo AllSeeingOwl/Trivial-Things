@@ -319,3 +319,34 @@ Computers,Point to the graphics card.,,1,"6.19, 81.5, 87.62, 7.25","The graphics
 Computers,"Your monitor should plug into the graphics card, not the motherboard. Point to an HDMI port on the graphics card.",,1,"10.48, 83.75, 11.9, 2.5","With a graphics card fitted, the motherboard's own video ports often aren't used.",Back of a PC
 Computers,Point to a DisplayPort on the graphics card.,,1,"26.67, 83.62, 10.95, 2.75; 41.9, 83.62, 10.95, 2.75","Graphics cards often have several DisplayPorts, for running more than one monitor.",Back of a PC
 Computers,Point to the blank covers you'd remove to add another card later.,,1,"6.19, 89.75, 87.62, 7.75","Each cover comes off so a new expansion card, such as a sound card or a network card, can fit in its slot.",Back of a PC
+Science,Point to iron.,periodic_table.svg,1,"39.33, 33.09, 5.11, 9.56","Fe comes from the Latin word for iron, ferrum.",Periodic Table
+Science,Point to gold.,,1,"55.56, 53.31, 5.11, 9.56","Au comes from the Latin word for gold, aurum.",Periodic Table
+Science,Point to lead.,,1,"71.78, 53.31, 5.11, 9.56","Pb comes from plumbum, which also gives us 'plumber': Roman water pipes were made of lead.",Periodic Table
+Science,Point to sodium.,,1,"1.47, 22.98, 5.11, 9.56","Na comes from natrium, the element's Latin name.",Periodic Table
+Science,"Point to potassium, plentiful in bananas.",,1,"1.47, 33.09, 5.11, 9.56","K comes from kalium, the element's Latin name.",Periodic Table
+Science,Point to silver.,,1,"55.56, 43.2, 5.11, 9.56",Ag comes from argentum. Argentina was named after silver.,Periodic Table
+Science,Point to tin.,,1,"71.78, 43.2, 5.11, 9.56","Sn comes from stannum, the Latin for tin.",Periodic Table
+Science,"Point to tungsten, the metal in old light-bulb filaments.",,1,"28.52, 53.31, 5.11, 9.56","W comes from wolfram, tungsten's other name.",Periodic Table
+Science,"Point to copper, named after the island of Cyprus.",,1,"55.56, 33.09, 5.11, 9.56","Cu comes from cuprum, from the Latin name for Cyprus, where the Romans mined copper.",Periodic Table
+Science,"Point to calcium, which keeps bones strong.",,1,"6.88, 33.09, 5.11, 9.56","Ca for calcium, from the Latin calx, meaning lime.",Periodic Table
+Science,Point to the only metal that's liquid at room temperature.,,1,"60.96, 53.31, 5.11, 9.56","Mercury's symbol Hg comes from hydrargyrum, meaning 'liquid silver'.",Periodic Table
+Science,Point to the only non-metal that's liquid at room temperature.,,1,"88, 33.09, 5.11, 9.56",Bromine is a dark red-brown liquid that gives off a choking vapour.,Periodic Table
+Science,Point to the lightest element.,,1,"1.47, 2.76, 5.11, 9.56",Hydrogen is number 1: one proton and one electron.,Periodic Table
+Science,Point to the gas that makes up most of the air.,,1,"77.19, 12.87, 5.11, 9.56",Nitrogen is about 78% of the air. Oxygen is only about 21%.,Periodic Table
+Science,Point to the most common element in the Earth's crust.,,1,"82.6, 12.87, 5.11, 9.56","Oxygen makes up nearly half the Earth's crust by weight, locked up in rocks.",Periodic Table
+Science,Point to the element named after the Sun.,,1,"93.41, 2.76, 5.11, 9.56","Helium, from the Greek helios, was spotted in sunlight in 1868, before it was found on Earth.",Periodic Table
+Science,Point to the element named after the Moon.,,1,"82.6, 33.09, 5.11, 9.56","Selenium comes from selene, the Greek for Moon.",Periodic Table
+Science,Point to the element named after the planet Uranus.,,1,"33.92, 87.68, 5.11, 9.56","Uranium was named in 1789, eight years after Uranus was discovered.",Periodic Table
+Science,Point to an element named after a country.,,1,"1.47, 63.42, 5.11, 9.56; 71.78, 33.09, 5.11, 9.56; 82.6, 53.31, 5.11, 9.56; 66.37, 33.09, 5.11, 9.56; 39.33, 43.2, 5.11, 9.56; 66.37, 63.42, 5.11, 9.56","Francium (France), germanium (Germany), polonium (Poland), gallium (Gaul, old France), ruthenium (Russia) and nihonium (Japan) all count.",Periodic Table
+Science,Point to the element named after Albert Einstein.,,1,"71.78, 87.68, 5.11, 9.56","Einsteinium, number 99, was found in the debris of the first hydrogen bomb test in 1952.",Periodic Table
+Science,Point to the element named after Marie and Pierre Curie.,,1,"55.56, 87.68, 5.11, 9.56","Curium, number 96, honours the Curies' work on radioactivity.",Periodic Table
+Science,Point to the element named after the man who drew up the periodic table.,,1,"82.6, 87.68, 5.11, 9.56","Mendelevium is named after Dmitri Mendeleev, who published his table in 1869.",Periodic Table
+Science,Point to the heaviest element on the table.,,1,"93.41, 63.42, 5.11, 9.56","Oganesson, number 118, is named after Yuri Oganessian, one of only two people to have an element named after them while still alive.",Periodic Table
+Science,"Four elements are named after the same Swedish village, Ytterby. Point to any of them.",,1,"12.29, 43.2, 5.11, 9.56; 60.96, 77.57, 5.11, 9.56; 77.19, 77.57, 5.11, 9.56; 88, 77.57, 5.11, 9.56","Yttrium, terbium, erbium and ytterbium all come from minerals found in a quarry at Ytterby.",Periodic Table
+Science,Point to the element named after a village in Scotland.,,1,"6.88, 43.2, 5.11, 9.56","Strontium is named after Strontian, in the Highlands, where it was first found in the lead mines.",Periodic Table
+Science,Point to the element named after a mischievous goblin.,,1,"44.74, 33.09, 5.11, 9.56","Cobalt comes from kobold, a goblin that German miners blamed for troublesome ores.",Periodic Table
+Science,Point to the element diamonds are made of.,,1,"71.78, 12.87, 5.11, 9.56","Diamond and pencil 'lead' (graphite) are both pure carbon, arranged differently.",Periodic Table
+Science,Point to the element behind the name Silicon Valley.,,1,"71.78, 22.98, 5.11, 9.56",Silicon is used to make computer chips.,Periodic Table
+Science,Point to the element that joins sodium to make table salt.,,1,"88, 22.98, 5.11, 9.56",Table salt is sodium chloride: sodium and chlorine.,Periodic Table
+Science,"Point to the element in fluoride, added to some tap water and toothpaste.",,1,"88, 12.87, 5.11, 9.56","Fluoride, made from fluorine, helps protect teeth from decay.",Periodic Table
+Science,Point to the gas that glows red-orange in classic advertising signs.,,1,"93.41, 12.87, 5.11, 9.56",Neon glows red-orange; other colours of 'neon' sign use other gases or coloured tubes.,Periodic Table
