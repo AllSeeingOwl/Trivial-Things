@@ -85,6 +85,51 @@ def test_load_data_skips_bad_rows(tmp_path):
     assert [q['question'] for q in data] == ['Good']
 
 
+# --- Memorise ------------------------------------------------------------
+
+@pytest.fixture
+def blank_dir(tmp_path):
+    for name in ['p.svg', 'p.blank.svg', 'q.svg']:
+        (tmp_path / name).write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding='utf-8')
+    return str(tmp_path)
+
+
+def test_parse_row_memorise(blank_dir):
+    q = parse_row(make_row(Pictures='p.svg|q.svg', Memorise='5'), 0, blank_dir)
+    assert q['public']['memorise'] == 5
+    assert q['public']['blanks'] == ['p.blank.svg', None]
+
+
+def test_parse_row_without_memorise(blank_dir):
+    q = parse_row(make_row(Pictures='p.svg'), 0, blank_dir)
+    assert q['public']['memorise'] == 0
+    assert q['public']['blanks'] == [None]
+
+
+@pytest.mark.parametrize('overrides', [
+    {'Memorise': '0'},
+    {'Memorise': '61'},
+    {'Memorise': '5s'},
+    {'Memorise': '2.5'},
+    {'Memorise': '-3'},
+    {'Memorise': '5', 'Answer Area': ''},
+    {'Memorise': '5', 'Pictures': 'q.svg'},
+])
+def test_parse_row_rejects_bad_memorise(blank_dir, overrides):
+    with pytest.raises(ValueError):
+        parse_row(make_row(**dict({'Pictures': 'p.svg'}, **overrides)), 0, blank_dir)
+
+
+def test_bundled_memorise_questions():
+    keyboard = [q for q in app_module.QUESTIONS if q['set'] == 'Keyboard']
+    assert keyboard and all(q['public']['memorise'] == 10 for q in keyboard)
+    assert all(q['public']['blanks'] == ['keyboard_uk.blank.svg'] for q in keyboard)
+    clock = [q for q in app_module.QUESTIONS if q['set'] == 'Clock' and q['area']]
+    assert clock and all(q['public']['memorise'] == 5 for q in clock)
+    keypads = [q for q in app_module.QUESTIONS if q['set'] == 'Keypads']
+    assert {q['public']['memorise'] for q in keypads if q['area'] is None} == {0}
+
+
 # --- Sets ----------------------------------------------------------------
 
 def test_set_rows_can_reuse_pictures(tmp_path):
@@ -190,7 +235,7 @@ def test_questions_hide_answers(client):
     data = client.get('/api/questions?count=10000').get_json()
     assert len(data) == len(app_module.QUESTIONS)
     for q in data:
-        assert set(q) == {'id', 'set', 'category', 'question', 'pictures', 'mode'}
+        assert set(q) == {'id', 'set', 'category', 'question', 'pictures', 'mode', 'memorise', 'blanks'}
 
 
 @pytest.mark.parametrize('count', ['abc', '-3', '0', '9' * 20])
@@ -242,6 +287,7 @@ def test_images_listing(client):
     names = client.get('/api/images').get_json()
     assert 'solar_system.svg' in names
     assert all(n.endswith(app_module.IMAGE_EXTENSIONS) for n in names)
+    assert 'keyboard_uk.svg' in names and not any('.blank.' in n for n in names)
 
 
 def test_every_question_picture_is_served(client):
