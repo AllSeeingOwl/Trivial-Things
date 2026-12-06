@@ -8,8 +8,10 @@ from flask import Flask, jsonify, request, render_template
 
 try:
     from sentry_setup import init_sentry
+    from tmdb_check import verify_results
 except ModuleNotFoundError:
     from whovian_degrees.sentry_setup import init_sentry
+    from whovian_degrees.tmdb_check import verify_results
 
 # Start Sentry (if SENTRY_DSN is set) before the Flask app is created.
 init_sentry("whovian_degrees")
@@ -99,6 +101,7 @@ def index():
 
 @app.route('/api/connect', methods=['POST'])
 def connect_actors():
+    """Link an actor to one chosen Doctor."""
     # Sentinel: Use request.remote_addr exclusively. Trusting X-Forwarded-For allows trivial spoofing and bypasses.
     # In a production environment behind a reverse proxy, Werkzeug's ProxyFix middleware should be used instead
     # to securely overwrite remote_addr with the parsed header.
@@ -131,35 +134,66 @@ def connect_actors():
     if target_doctor not in DOCTOR_ACTORS_SET:
         return jsonify({'error': 'Invalid targetDoctor. Must be a valid Doctor Who actor'}), 400
 
-    # API key should be provided by environment
-    api_key = os.environ.get('GEMINI_API_KEY')
-    if not api_key:
-        return jsonify({'error': 'Server configuration error: API key missing'}), 500
-
-    prompt = (
-        f"Find a connection path between two actors, \"{start_actor}\" and \"{target_doctor}\", "
-        f"through shared film or television projects. The path should be no more than 6 steps "
-        f"(where a step is a shared project leading to a co-star).\n"
-        f"For each step in the path, provide the actor, the project they were in, and the co-star "
-        f"they shared that project with.\n"
-        f"Format each step as:\n"
-        f"\"[Actor Name 1] was in \"[Project Title]\" with [Actor Name 2].\"\n"
-        f"If no direct path within 6 steps is easily found, state that clearly (e.g., \"No direct path found within 6 steps.\").\n"
-        f"The target actor, \"{target_doctor}\", is one of the actors who played Doctor Who. "
-        f"Here is a list of the main actors who played Doctor Who for your reference: {DOCTOR_ACTORS_STR}.\n\n"
-        f"Please provide the shortest possible path you can find."
-    )
-
-    payload = {"contents": [{"parts": [{"text": prompt}]}]}
-    if GEMINI_THINKING_LEVEL:
-        payload["generationConfig"] = {
-            "thinkingConfig": {"thinkingLevel": GEMINI_THINKING_LEVEL}
-        }
-
-    text, error = call_gemini(payload, api_key, GEMINI_TIMEOUT)
+    results, error = find_paths(start_actor, [target_doctor], GEMINI_TIMEOUT)
     if error:
         return error
-    return jsonify({'connectionPath': text})
+    result = results[0]
+    return jsonify({
+        'startActor': start_actor,
+        'result': result,
+        'tmdbChecked': result['verification'] != 'unchecked',
+        'connectionPath': '\n'.join(
+            f"{st['actor']} was in \"{st['project']}\" with {st['coStar']}." for st in result['steps']
+        ) or 'No direct path found within 6 steps.',
+    })
+
+
+def find_paths(start_actor, doctors, timeout):
+    """Ask Gemini for the shortest path from start_actor to each of doctors, then check
+    each step on TMDB. Returns (results, None) or (None, flask_error_response)."""
+    api_key = os.environ.get('GEMINI_API_KEY')
+    if not api_key:
+        return None, (jsonify({'error': 'Server configuration error: API key missing'}), 500)
+
+    doctor_list = ', '.join(doctors)
+    prompt = (
+        f"For the actor \"{start_actor}\", find the SHORTEST connection path to EACH of these "
+        f"actors who played the Doctor in Doctor Who: {doctor_list}.\n"
+        f"A step is a real film or television project that two actors both appeared in as cast. "
+        f"The first step's actor is \"{start_actor}\", each step's actor is the previous step's coStar, "
+        f"and the last step's coStar must be the Doctor. "
+        f"Use at most {MAX_STEPS} steps per Doctor and prefer the fewest steps possible "
+        f"(1 step means they acted together directly). Use each person's full credited name.\n"
+        f"If \"{start_actor}\" is that Doctor, set found to false and steps to an empty list.\n"
+        f"Only use connections you are confident are real. If you cannot find a path within "
+        f"{MAX_STEPS} steps to a Doctor, set found to false and steps to an empty list.\n"
+        f"Return one entry per Doctor, using the Doctor's name exactly as written above."
+    )
+
+    generation_config = {
+        "responseMimeType": "application/json",
+        "responseSchema": ALL_DOCTORS_SCHEMA,
+    }
+    if GEMINI_THINKING_LEVEL:
+        generation_config["thinkingConfig"] = {"thinkingLevel": GEMINI_THINKING_LEVEL}
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": generation_config,
+    }
+
+    text, error = call_gemini(payload, api_key, timeout)
+    if error:
+        return None, error
+
+    results = parse_all_doctors_reply(text, doctors)
+    if results is None:
+        print(f"Unparseable reply from Gemini: {text[:500]!r}", flush=True)
+        return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
+
+    tmdb_error = verify_results(results, start_actor, os.environ.get('TMDB_API_KEY'))
+    if tmdb_error:
+        print(f"TMDB check skipped: {tmdb_error}", flush=True)
+    return results, None
 
 
 def call_gemini(payload, api_key, timeout):
@@ -253,8 +287,8 @@ def _clean_text(value):
     return value.strip()[:MAX_FIELD_LEN] if isinstance(value, str) else ''
 
 
-def parse_all_doctors_reply(text):
-    """Turn Gemini's JSON reply into one result per Doctor, in DOCTOR_ACTORS order.
+def parse_all_doctors_reply(text, doctors=DOCTOR_ACTORS):
+    """Turn Gemini's JSON reply into one result per Doctor, in the order of doctors.
 
     Doctors Gemini left out, or gave an empty or over-long path for, are reported as not linked.
     """
@@ -270,7 +304,7 @@ def parse_all_doctors_reply(text):
         if not isinstance(item, dict):
             continue
         doctor = _clean_text(item.get('doctor'))
-        if doctor not in DOCTOR_ACTORS_SET or doctor in by_doctor:
+        if doctor not in doctors or doctor in by_doctor:
             continue
         raw_steps = item.get('steps') if isinstance(item.get('steps'), list) else []
         steps = []
@@ -284,7 +318,7 @@ def parse_all_doctors_reply(text):
         by_doctor[doctor] = steps if found else []
 
     results = []
-    for doctor in DOCTOR_ACTORS:
+    for doctor in doctors:
         steps = by_doctor.get(doctor, [])
         results.append({
             'doctor': doctor,
@@ -313,51 +347,21 @@ def connect_all_doctors():
     if not start_actor:
         return jsonify({'error': 'Missing startActor'}), 400
 
-    api_key = os.environ.get('GEMINI_API_KEY')
-    if not api_key:
-        return jsonify({'error': 'Server configuration error: API key missing'}), 500
-
-    prompt = (
-        f"For the actor \"{start_actor}\", find the SHORTEST connection path to EACH of these "
-        f"{len(DOCTOR_ACTORS)} actors who played the Doctor in Doctor Who: {DOCTOR_ACTORS_STR}.\n"
-        f"A step is a real film or television project that two actors both appeared in. "
-        f"The first step starts with \"{start_actor}\" and the last step's coStar must be the Doctor. "
-        f"Use at most {MAX_STEPS} steps per Doctor and prefer the fewest steps possible "
-        f"(1 step means they worked together directly). "
-        f"If \"{start_actor}\" is themselves one of the Doctors, use any shared project with each other Doctor "
-        f"and return an empty steps list with found=false for themselves.\n"
-        f"Only use connections you are confident are real. If you cannot find a path within "
-        f"{MAX_STEPS} steps to a Doctor, set found to false and steps to an empty list.\n"
-        f"Return one entry per Doctor, using the Doctor's name exactly as written above."
-    )
-
-    generation_config = {
-        "responseMimeType": "application/json",
-        "responseSchema": ALL_DOCTORS_SCHEMA,
-    }
-    if GEMINI_THINKING_LEVEL:
-        generation_config["thinkingConfig"] = {"thinkingLevel": GEMINI_THINKING_LEVEL}
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": generation_config,
-    }
-
-    text, error = call_gemini(payload, api_key, GEMINI_ALL_TIMEOUT)
+    results, error = find_paths(start_actor, DOCTOR_ACTORS, GEMINI_ALL_TIMEOUT)
     if error:
         return error
 
-    results = parse_all_doctors_reply(text)
-    if results is None:
-        print(f"Unparseable all-Doctors reply from Gemini: {text[:500]!r}", flush=True)
-        return jsonify({'error': 'Unexpected response from AI service'}), 502
-
     linked = [r for r in results if r['found']]
+    verified = [r for r in linked if r['verification'] == 'verified']
     return jsonify({
         'startActor': start_actor,
         'results': results,
         'linkedCount': len(linked),
+        'verifiedCount': len(verified),
+        'tmdbChecked': any(r['verification'] != 'unchecked' for r in linked),
         'totalDoctors': len(DOCTOR_ACTORS),
         'allLinked': len(linked) == len(DOCTOR_ACTORS),
+        'allVerified': len(verified) == len(DOCTOR_ACTORS),
         'totalDegrees': sum(r['degrees'] for r in linked),
     })
 

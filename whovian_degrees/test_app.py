@@ -4,6 +4,11 @@ from unittest.mock import patch, MagicMock
 
 import whovian_degrees_app as whovian_app
 
+
+def _one_path_reply(doctor, steps):
+    """Gemini's JSON reply for a single Doctor."""
+    return json.dumps({'results': [{'doctor': doctor, 'found': bool(steps), 'steps': steps}]})
+
 class TestWhovianBackend(unittest.TestCase):
     def test_connect_actors_invalid_type(self):
         whovian_app.IP_REQUESTS.clear()
@@ -43,7 +48,8 @@ class TestWhovianBackend(unittest.TestCase):
 
         with patch('urllib.request.urlopen') as mock_urlopen:
             mock_response = MagicMock()
-            mock_response.read.return_value = json.dumps({'candidates': [{'content': {'parts': [{'text': 'Path'}]}}]}).encode('utf-8')
+            path = _one_path_reply('David Tennant', [{'actor': 'Tom Hanks', 'project': 'P', 'coStar': 'David Tennant'}])
+            mock_response.read.return_value = json.dumps({'candidates': [{'content': {'parts': [{'text': path}]}}]}).encode('utf-8')
             mock_response.__enter__.return_value = mock_response
             mock_urlopen.return_value = mock_response
 
@@ -66,7 +72,8 @@ class TestWhovianBackend(unittest.TestCase):
         mock_response.read.return_value = json.dumps({
             'candidates': [{
                 'content': {
-                    'parts': [{'text': 'Tom Hanks was in Cloud Atlas with David Tennant.'}]
+                    'parts': [{'text': _one_path_reply('David Tennant', [
+                        {'actor': 'Tom Hanks', 'project': 'Cloud Atlas', 'coStar': 'David Tennant'}])}]
                 }
             }]
         }).encode('utf-8')
@@ -79,10 +86,11 @@ class TestWhovianBackend(unittest.TestCase):
             'targetDoctor': 'David Tennant'
         })
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json['connectionPath'], 'Tom Hanks was in Cloud Atlas with David Tennant.')
+        self.assertEqual(response.json['connectionPath'], 'Tom Hanks was in "Cloud Atlas" with David Tennant.')
+        self.assertEqual(response.json['result']['degrees'], 1)
 
         # Verify that API key is passed securely via x-goog-api-key header and not in query parameters
-        req = mock_urlopen.call_args[0][0]
+        req = mock_urlopen.call_args_list[0][0][0]
         self.assertEqual(req.get_header('X-goog-api-key'), 'fake_api_key')
         self.assertNotIn('key=', req.full_url)
 
@@ -130,7 +138,7 @@ class TestWhovianBackend(unittest.TestCase):
         whovian_app.IP_REQUESTS.clear()
         mock_response = MagicMock()
         mock_response.read.return_value = json.dumps({
-            'candidates': [{'content': {'parts': [{'text': 'ok'}]}}]
+            'candidates': [{'content': {'parts': [{'text': _one_path_reply('Sylvester McCoy', [])}]}}]
         }).encode('utf-8')
         mock_urlopen.return_value.__enter__.return_value = mock_response
         client = whovian_app.app.test_client()
