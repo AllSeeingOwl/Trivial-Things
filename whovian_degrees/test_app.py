@@ -123,5 +123,24 @@ class TestWhovianBackend(unittest.TestCase):
             self.assertIn('too long', response.json['error'])
         self.assertEqual(mock_urlopen.call_args[1]['timeout'], whovian_app.GEMINI_TIMEOUT)
 
+    @patch.dict('os.environ', {'GEMINI_API_KEY': 'fake_api_key'})
+    @patch('urllib.request.urlopen')
+    def test_connect_actors_sets_low_thinking_level(self, mock_urlopen):
+        """Requests ask Gemini for a low thinking level so replies stay fast."""
+        whovian_app.IP_REQUESTS.clear()
+        mock_response = MagicMock()
+        mock_response.read.return_value = json.dumps({
+            'candidates': [{'content': {'parts': [{'text': 'ok'}]}}]
+        }).encode('utf-8')
+        mock_urlopen.return_value.__enter__.return_value = mock_response
+        client = whovian_app.app.test_client()
+        response = client.post('/api/connect', json={
+            'startActor': 'Claire Foy',
+            'targetDoctor': 'Sylvester McCoy'
+        })
+        self.assertEqual(response.status_code, 200)
+        sent = json.loads(mock_urlopen.call_args[0][0].data.decode('utf-8'))
+        self.assertEqual(sent['generationConfig']['thinkingConfig']['thinkingLevel'], 'LOW')
+
 if __name__ == '__main__':
     unittest.main()
