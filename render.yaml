@@ -138,3 +138,6 @@ services:
     dockerContext: whovian_degrees
     dockerfilePath: whovian_degrees/Dockerfile
     plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
