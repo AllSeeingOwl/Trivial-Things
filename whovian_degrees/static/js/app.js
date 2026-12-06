@@ -283,7 +283,9 @@ const App = () => {
     onClick: resetGame,
     disabled: loading,
     className: "w-full sm:w-auto px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-lg shadow-lg transition duration-300 ease-in-out transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800"
-  }, "Reset"))), message && /*#__PURE__*/React.createElement("div", {
+  }, "Reset"))), loading && /*#__PURE__*/React.createElement("p", {
+    className: "text-center text-sm text-purple-200 mt-4 mb-6"
+  }, mode === 'all' ? 'Checking all 14 Doctors can take a minute or more. Hang on…' : 'This can take up to a minute. Hang on…'), message && /*#__PURE__*/React.createElement("div", {
     className: "bg-red-800 bg-opacity-50 p-3 rounded-md mb-6 text-red-200 text-center",
     role: "alert"
   }, message), singleResult && /*#__PURE__*/React.createElement("div", {
@@ -323,14 +325,18 @@ const App = () => {
     status: "unverified"
   }))), /*#__PURE__*/React.createElement(PathSteps, {
     result: r
-  })))))), /*#__PURE__*/React.createElement("p", {
-    className: "mt-8 text-center text-xs text-gray-400"
-  }, "Paths are suggested by Google Gemini and checked against", ' ', /*#__PURE__*/React.createElement("a", {
+  })))))), /*#__PURE__*/React.createElement("footer", {
+    className: "mt-8 flex flex-col items-center gap-2 text-center text-xs text-gray-400"
+  }, /*#__PURE__*/React.createElement("a", {
     href: "https://www.themoviedb.org/",
     target: "_blank",
     rel: "noopener noreferrer",
-    className: "underline hover:text-white"
-  }, "TMDB"), ".", ' ', "This product uses the TMDB API but is not endorsed or certified by TMDB."))));
+    className: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: "/static/img/tmdb-logo.svg",
+    alt: "The Movie Database (TMDB)",
+    className: "h-4 w-auto"
+  })), /*#__PURE__*/React.createElement("p", null, "Paths are suggested by Google Gemini and checked against TMDB.", ' ', "This product uses the TMDB API but is not endorsed or certified by TMDB.")))));
 };
 
 // export default App; // Commented out for browser-side Babel standalone compatibility

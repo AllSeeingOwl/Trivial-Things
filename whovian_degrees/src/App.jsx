@@ -306,6 +306,14 @@ const App = () => {
                         </div>
                     </form>
 
+                    {loading && (
+                        <p className="text-center text-sm text-purple-200 mt-4 mb-6">
+                            {mode === 'all'
+                                ? 'Checking all 14 Doctors can take a minute or more. Hang on…'
+                                : 'This can take up to a minute. Hang on…'}
+                        </p>
+                    )}
+
                     {message && (
                         <div className="bg-red-800 bg-opacity-50 p-3 rounded-md mb-6 text-red-200 text-center" role="alert">
                             {message}
@@ -375,11 +383,15 @@ const App = () => {
                         </div>
                     )}
 
-                    <p className="mt-8 text-center text-xs text-gray-400">
-                        Paths are suggested by Google Gemini and checked against{' '}
-                        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">TMDB</a>.
-                        {' '}This product uses the TMDB API but is not endorsed or certified by TMDB.
-                    </p>
+                    <footer className="mt-8 flex flex-col items-center gap-2 text-center text-xs text-gray-400">
+                        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded">
+                            <img src="/static/img/tmdb-logo.svg" alt="The Movie Database (TMDB)" className="h-4 w-auto" />
+                        </a>
+                        <p>
+                            Paths are suggested by Google Gemini and checked against TMDB.
+                            {' '}This product uses the TMDB API but is not endorsed or certified by TMDB.
+                        </p>
+                    </footer>
                 </div>
             </main>
         </div>

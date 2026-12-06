@@ -33,6 +33,14 @@ A Flask web application that acts as a Doctor Who trivia game, utilizing the Gem
    export TMDB_API_KEY="your_tmdb_key_here"
    ```
 
+### Optional settings
+
+- `GEMINI_MODEL`: the Gemini model to use (default `gemini-3.6-flash`).
+- `GEMINI_FALLBACK_MODEL`: when Gemini answers "overloaded" (HTTP 503/429/500), the app retries twice; set this to use a different model on the last retry.
+- `GEMINI_THINKING_LEVEL`: `MINIMAL`, `LOW` (default), `MEDIUM` or `HIGH`. Lower is faster.
+
+The server log records how long each Gemini request took, which helps when tuning these.
+
 ## Running the App
 
 Start the Flask server:
@@ -54,4 +62,4 @@ Then open your browser and go to:
 
 ## Credits
 
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+This product uses the TMDB API but is not endorsed or certified by TMDB. The TMDB logo (`static/img/tmdb-logo.svg`) is TMDB's own, from themoviedb.org/about/logos-attribution.

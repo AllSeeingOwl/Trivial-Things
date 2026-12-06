@@ -43,6 +43,11 @@ GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.6-flash')
 GEMINI_TIMEOUT = 60
 # Linking an actor to all 14 Doctors is one bigger request, so it gets longer.
 GEMINI_ALL_TIMEOUT = 90
+# Gemini answers 503 "model is overloaded" (or 429/500) when busy; those are retried after these
+# pauses in seconds. Set GEMINI_FALLBACK_MODEL to try a different model on the last retry.
+GEMINI_RETRY_CODES = {429, 500, 503}
+GEMINI_RETRY_DELAYS = (2, 5)
+GEMINI_FALLBACK_MODEL = os.environ.get('GEMINI_FALLBACK_MODEL', '').strip()
 # Gemini 3.x models think at length by default, which made replies slow and
 # sometimes exceed the timeout. LOW keeps answers quick; set GEMINI_THINKING_LEVEL
 # to MINIMAL/MEDIUM/HIGH to change it, or to an empty string to use the model default.
@@ -196,56 +201,85 @@ def find_paths(start_actor, doctors, timeout):
     return results, None
 
 
-def call_gemini(payload, api_key, timeout):
-    """Send payload to Gemini. Returns (text, None) on success or (None, flask_error_response)."""
-    # Sentinel: Pass API key via header instead of URL query string to prevent credential leakage in HTTP request logs
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
-    timeout_error = (None, (jsonify({'error': 'The AI service took too long to respond. Please try again.'}), 504))
+class GeminiTimeout(Exception):
+    pass
 
+
+def _gemini_attempt(model, payload, api_key, timeout):
+    """One request to Gemini. Returns the reply text (None if it had none).
+    Raises urllib.error.HTTPError, GeminiTimeout or other errors."""
+    # Sentinel: Pass API key via header instead of URL query string to prevent credential leakage in HTTP request logs
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode('utf-8'),
+        headers={
+            'Content-Type': 'application/json',
+            'x-goog-api-key': api_key
+        },
+        method='POST'
+    )
     try:
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode('utf-8'),
-            headers={
-                'Content-Type': 'application/json',
-                'x-goog-api-key': api_key
-            },
-            method='POST'
-        )
         # Sentinel: Add timeout to prevent DoS from hanging external API calls
-        # URL is a hard-coded https:// constant above, so B310 (file:/custom schemes) does not apply.
+        # URL is built from a hard-coded https:// constant, so B310 (file:/custom schemes) does not apply.
         with urllib.request.urlopen(req, timeout=timeout) as response:  # nosec B310
             result = json.loads(response.read().decode('utf-8'))
-
-            if 'candidates' in result and len(result['candidates']) > 0:
-                content = result['candidates'][0].get('content', {})
-                parts = content.get('parts', [])
-                if parts:
-                    return parts[0].get('text', ''), None
-
-            return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
-
-    except urllib.error.HTTPError as e:
-        error_body = e.read().decode('utf-8')
-        try:
-            error_json = json.loads(error_body)
-            msg = error_json.get('error', {}).get('message', 'AI service error')
-        except Exception:
-            msg = f"HTTP error {e.code}"
-        return None, (jsonify({'error': msg}), e.code)
     except (TimeoutError, socket.timeout) as e:
-        print(f"Gemini request timed out after {timeout}s: {e}", flush=True)
-        return timeout_error
+        raise GeminiTimeout(str(e)) from e
+    except urllib.error.HTTPError:
+        raise
     except urllib.error.URLError as e:
         if isinstance(e.reason, (TimeoutError, socket.timeout)):
-            print(f"Gemini request timed out after {timeout}s: {e}", flush=True)
-            return timeout_error
-        print(f"Security/Error connecting to external API: {e!r}", flush=True)
-        return None, (jsonify({'error': 'An internal error occurred'}), 500)
-    except Exception as e:
-        # Sentinel: Log actual error but return generic message to avoid leaking internals
-        print(f"Security/Error connecting to external API: {e!r}", flush=True)
-        return None, (jsonify({'error': 'An internal error occurred'}), 500)
+            raise GeminiTimeout(str(e)) from e
+        raise
+
+    if 'candidates' in result and len(result['candidates']) > 0:
+        parts = result['candidates'][0].get('content', {}).get('parts', [])
+        if parts:
+            return parts[0].get('text', '')
+    return None
+
+
+def call_gemini(payload, api_key, timeout):
+    """Send payload to Gemini. Returns (text, None) on success or (None, flask_error_response).
+
+    Gemini often answers 503 ("model is overloaded") or 429 when busy. Those are retried
+    after GEMINI_RETRY_DELAYS, the last retry on GEMINI_FALLBACK_MODEL if one is set.
+    A timeout is not retried: the person has already waited the whole timeout.
+    """
+    attempts = len(GEMINI_RETRY_DELAYS) + 1
+    for attempt in range(attempts):
+        last = attempt == attempts - 1
+        model = GEMINI_FALLBACK_MODEL if (last and attempt > 0 and GEMINI_FALLBACK_MODEL) else GEMINI_MODEL
+        started = time.monotonic()
+        try:
+            text = _gemini_attempt(model, payload, api_key, timeout)
+        except urllib.error.HTTPError as e:
+            error_body = e.read().decode('utf-8', 'replace')
+            try:
+                msg = json.loads(error_body).get('error', {}).get('message', 'AI service error')
+            except Exception:
+                msg = f"HTTP error {e.code}"
+            print(f"Gemini {model} answered HTTP {e.code} after {time.monotonic() - started:.1f}s "
+                  f"(attempt {attempt + 1}/{attempts}): {msg[:200]}", flush=True)
+            if e.code in GEMINI_RETRY_CODES and not last:
+                time.sleep(GEMINI_RETRY_DELAYS[attempt])
+                continue
+            if e.code in GEMINI_RETRY_CODES:
+                return None, (jsonify({'error': 'The AI service is busy right now. Please try again in a minute.'}), 503)
+            return None, (jsonify({'error': msg}), e.code)
+        except GeminiTimeout as e:
+            print(f"Gemini request timed out after {timeout}s ({model}): {e}", flush=True)
+            return None, (jsonify({'error': 'The AI service took too long to respond. Please try again.'}), 504)
+        except Exception as e:
+            # Sentinel: Log actual error but return generic message to avoid leaking internals
+            print(f"Security/Error connecting to external API: {e!r}", flush=True)
+            return None, (jsonify({'error': 'An internal error occurred'}), 500)
+
+        print(f"Gemini {model} answered in {time.monotonic() - started:.1f}s (attempt {attempt + 1}/{attempts})", flush=True)
+        if text is None:
+            return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
+        return text, None
 
 
 # Gemini is asked for a JSON reply in this shape when linking an actor to every Doctor.

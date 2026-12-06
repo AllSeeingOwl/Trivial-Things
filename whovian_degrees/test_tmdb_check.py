@@ -189,5 +189,70 @@ class TestEndpointsWithTmdb(unittest.TestCase):
         self.assertEqual(mock_urlopen.call_count, 1)  # Gemini only
 
 
+def _http_error(code, message='busy'):
+    body = json.dumps({'error': {'message': message}}).encode('utf-8')
+    return urllib.error.HTTPError('u', code, 'err', {}, io.BytesIO(body))
+
+
+def _ok(text):
+    response = MagicMock()
+    response.read.return_value = json.dumps(
+        {'candidates': [{'content': {'parts': [{'text': text}]}}]}).encode('utf-8')
+    response.__enter__.return_value = response
+    return response
+
+
+ONE_PATH = json.dumps({'results': [{'doctor': 'Matt Smith', 'found': True, 'steps': [
+    {'actor': 'Claire Foy', 'project': 'The Crown', 'coStar': 'Matt Smith'}]}]})
+
+
+@patch.dict('os.environ', {'GEMINI_API_KEY': 'g'}, clear=True)
+@patch('time.sleep')
+@patch('urllib.request.urlopen')
+class TestGeminiRetries(unittest.TestCase):
+    def setUp(self):
+        whovian_app.IP_REQUESTS.clear()
+        self.client = whovian_app.app.test_client()
+
+    def post(self):
+        return self.client.post('/api/connect', json={'startActor': 'Claire Foy', 'targetDoctor': 'Matt Smith'})
+
+    def test_overloaded_then_ok(self, mock_urlopen, mock_sleep):
+        mock_urlopen.side_effect = [_http_error(503), _ok(ONE_PATH)]
+        response = self.post()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(mock_urlopen.call_count, 2)
+        mock_sleep.assert_called_once_with(whovian_app.GEMINI_RETRY_DELAYS[0])
+
+    def test_always_overloaded(self, mock_urlopen, mock_sleep):
+        mock_urlopen.side_effect = [_http_error(503)] * 3
+        response = self.post()
+        self.assertEqual(response.status_code, 503)
+        self.assertIn('busy', response.json['error'])
+        self.assertEqual(mock_urlopen.call_count, 3)
+
+    def test_fallback_model_on_last_try(self, mock_urlopen, mock_sleep):
+        mock_urlopen.side_effect = [_http_error(503), _http_error(429), _ok(ONE_PATH)]
+        with patch.object(whovian_app, 'GEMINI_FALLBACK_MODEL', 'other-model'):
+            self.assertEqual(self.post().status_code, 200)
+        urls = [c[0][0].full_url for c in mock_urlopen.call_args_list]
+        self.assertIn(whovian_app.GEMINI_MODEL, urls[0])
+        self.assertIn(whovian_app.GEMINI_MODEL, urls[1])
+        self.assertIn('other-model', urls[2])
+
+    def test_bad_request_not_retried(self, mock_urlopen, mock_sleep):
+        mock_urlopen.side_effect = [_http_error(400, 'bad thing')]
+        response = self.post()
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json['error'], 'bad thing')
+        self.assertEqual(mock_urlopen.call_count, 1)
+        mock_sleep.assert_not_called()
+
+    def test_timeout_not_retried(self, mock_urlopen, mock_sleep):
+        mock_urlopen.side_effect = TimeoutError('slow')
+        self.assertEqual(self.post().status_code, 504)
+        self.assertEqual(mock_urlopen.call_count, 1)
+
+
 if __name__ == '__main__':
     unittest.main()
