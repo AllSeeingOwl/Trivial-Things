@@ -38,6 +38,10 @@ DOCTOR_ACTORS_SET = set(DOCTOR_ACTORS)
 GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash')
 # Newer Gemini models can take well over 10s on multi-step path finding.
 GEMINI_TIMEOUT = 60
+# Gemini 3.x models think at length by default, which made replies slow and
+# sometimes exceed the timeout. LOW keeps answers quick; set GEMINI_THINKING_LEVEL
+# to MINIMAL/MEDIUM/HIGH to change it, or to an empty string to use the model default.
+GEMINI_THINKING_LEVEL = os.environ.get('GEMINI_THINKING_LEVEL', 'LOW').strip().upper()
 
 # Sentinel: Simple in-memory rate limiter for the external AI API to prevent abuse and billing exhaustion
 IP_REQUESTS = {}
@@ -150,6 +154,10 @@ def connect_actors():
             }
         ]
     }
+    if GEMINI_THINKING_LEVEL:
+        payload["generationConfig"] = {
+            "thinkingConfig": {"thinkingLevel": GEMINI_THINKING_LEVEL}
+        }
 
     # Sentinel: Pass API key via header instead of URL query string to prevent credential leakage in HTTP request logs
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
