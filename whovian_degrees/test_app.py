@@ -142,5 +142,14 @@ class TestWhovianBackend(unittest.TestCase):
         sent = json.loads(mock_urlopen.call_args[0][0].data.decode('utf-8'))
         self.assertEqual(sent['generationConfig']['thinkingConfig']['thinkingLevel'], 'LOW')
 
+    def test_default_gemini_model(self):
+        """Without GEMINI_MODEL set, the app uses gemini-3.6-flash."""
+        import importlib
+        with patch.dict('os.environ', {}, clear=False):
+            import os
+            os.environ.pop('GEMINI_MODEL', None)
+            reloaded = importlib.reload(whovian_app)
+            self.assertEqual(reloaded.GEMINI_MODEL, 'gemini-3.6-flash')
+
 if __name__ == '__main__':
     unittest.main()

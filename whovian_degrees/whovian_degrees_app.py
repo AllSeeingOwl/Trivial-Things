@@ -35,7 +35,8 @@ DOCTOR_ACTORS_SET = set(DOCTOR_ACTORS)
 
 # Gemini model used for path finding. Google retires older models, so this can be
 # overridden with the GEMINI_MODEL env var without a code change.
-GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash')
+# gemini-3.8-flash regularly took over 60s to answer; 3.6-flash replies in seconds.
+GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.6-flash')
 # Newer Gemini models can take well over 10s on multi-step path finding.
 GEMINI_TIMEOUT = 60
 # Gemini 3.x models think at length by default, which made replies slow and
