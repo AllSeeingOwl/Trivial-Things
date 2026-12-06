@@ -8,8 +8,10 @@ from flask import Flask, jsonify, request, render_template
 
 try:
     from sentry_setup import init_sentry
+    from tmdb_check import verify_results
 except ModuleNotFoundError:
     from whovian_degrees.sentry_setup import init_sentry
+    from whovian_degrees.tmdb_check import verify_results
 
 # Start Sentry (if SENTRY_DSN is set) before the Flask app is created.
 init_sentry("whovian_degrees")
@@ -39,6 +41,8 @@ DOCTOR_ACTORS_SET = set(DOCTOR_ACTORS)
 GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.6-flash')
 # Newer Gemini models can take well over 10s on multi-step path finding.
 GEMINI_TIMEOUT = 60
+# Linking an actor to all 14 Doctors is one bigger request, so it gets longer.
+GEMINI_ALL_TIMEOUT = 90
 # Gemini 3.x models think at length by default, which made replies slow and
 # sometimes exceed the timeout. LOW keeps answers quick; set GEMINI_THINKING_LEVEL
 # to MINIMAL/MEDIUM/HIGH to change it, or to an empty string to use the model default.
@@ -97,6 +101,7 @@ def index():
 
 @app.route('/api/connect', methods=['POST'])
 def connect_actors():
+    """Link an actor to one chosen Doctor."""
     # Sentinel: Use request.remote_addr exclusively. Trusting X-Forwarded-For allows trivial spoofing and bypasses.
     # In a production environment behind a reverse proxy, Werkzeug's ProxyFix middleware should be used instead
     # to securely overwrite remote_addr with the parsed header.
@@ -129,39 +134,73 @@ def connect_actors():
     if target_doctor not in DOCTOR_ACTORS_SET:
         return jsonify({'error': 'Invalid targetDoctor. Must be a valid Doctor Who actor'}), 400
 
-    # API key should be provided by environment
+    results, error = find_paths(start_actor, [target_doctor], GEMINI_TIMEOUT)
+    if error:
+        return error
+    result = results[0]
+    return jsonify({
+        'startActor': start_actor,
+        'result': result,
+        'tmdbChecked': result['verification'] != 'unchecked',
+        'connectionPath': '\n'.join(
+            f"{st['actor']} was in \"{st['project']}\" with {st['coStar']}." for st in result['steps']
+        ) or 'No direct path found within 6 steps.',
+    })
+
+
+def find_paths(start_actor, doctors, timeout):
+    """Ask Gemini for the shortest path from start_actor to each of doctors, then check
+    each step on TMDB. Returns (results, None) or (None, flask_error_response)."""
     api_key = os.environ.get('GEMINI_API_KEY')
     if not api_key:
-        return jsonify({'error': 'Server configuration error: API key missing'}), 500
+        return None, (jsonify({'error': 'Server configuration error: API key missing'}), 500)
 
+    doctor_list = ', '.join(doctors)
     prompt = (
-        f"Find a connection path between two actors, \"{start_actor}\" and \"{target_doctor}\", "
-        f"through shared film or television projects. The path should be no more than 6 steps "
-        f"(where a step is a shared project leading to a co-star).\n"
-        f"For each step in the path, provide the actor, the project they were in, and the co-star "
-        f"they shared that project with.\n"
-        f"Format each step as:\n"
-        f"\"[Actor Name 1] was in \"[Project Title]\" with [Actor Name 2].\"\n"
-        f"If no direct path within 6 steps is easily found, state that clearly (e.g., \"No direct path found within 6 steps.\").\n"
-        f"The target actor, \"{target_doctor}\", is one of the actors who played Doctor Who. "
-        f"Here is a list of the main actors who played Doctor Who for your reference: {DOCTOR_ACTORS_STR}.\n\n"
-        f"Please provide the shortest possible path you can find."
+        f"For the actor \"{start_actor}\", find the SHORTEST connection path to EACH of these "
+        f"actors who played the Doctor in Doctor Who: {doctor_list}.\n"
+        f"A step is a real film or television project that two actors both appeared in as cast. "
+        f"The first step's actor is \"{start_actor}\", each step's actor is the previous step's coStar, "
+        f"and the last step's coStar must be the Doctor. "
+        f"Use at most {MAX_STEPS} steps per Doctor and prefer the fewest steps possible "
+        f"(1 step means they acted together directly). Use each person's full credited name.\n"
+        f"If \"{start_actor}\" is that Doctor, set found to false and steps to an empty list.\n"
+        f"Only use connections you are confident are real. If you cannot find a path within "
+        f"{MAX_STEPS} steps to a Doctor, set found to false and steps to an empty list.\n"
+        f"Return one entry per Doctor, using the Doctor's name exactly as written above."
     )
 
-    payload = {
-        "contents": [
-            {
-                "parts": [{"text": prompt}]
-            }
-        ]
+    generation_config = {
+        "responseMimeType": "application/json",
+        "responseSchema": ALL_DOCTORS_SCHEMA,
     }
     if GEMINI_THINKING_LEVEL:
-        payload["generationConfig"] = {
-            "thinkingConfig": {"thinkingLevel": GEMINI_THINKING_LEVEL}
-        }
+        generation_config["thinkingConfig"] = {"thinkingLevel": GEMINI_THINKING_LEVEL}
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": generation_config,
+    }
 
+    text, error = call_gemini(payload, api_key, timeout)
+    if error:
+        return None, error
+
+    results = parse_all_doctors_reply(text, doctors)
+    if results is None:
+        print(f"Unparseable reply from Gemini: {text[:500]!r}", flush=True)
+        return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
+
+    tmdb_error = verify_results(results, start_actor, os.environ.get('TMDB_API_KEY'))
+    if tmdb_error:
+        print(f"TMDB check skipped: {tmdb_error}", flush=True)
+    return results, None
+
+
+def call_gemini(payload, api_key, timeout):
+    """Send payload to Gemini. Returns (text, None) on success or (None, flask_error_response)."""
     # Sentinel: Pass API key via header instead of URL query string to prevent credential leakage in HTTP request logs
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    timeout_error = (None, (jsonify({'error': 'The AI service took too long to respond. Please try again.'}), 504))
 
     try:
         req = urllib.request.Request(
@@ -175,16 +214,16 @@ def connect_actors():
         )
         # Sentinel: Add timeout to prevent DoS from hanging external API calls
         # URL is a hard-coded https:// constant above, so B310 (file:/custom schemes) does not apply.
-        with urllib.request.urlopen(req, timeout=GEMINI_TIMEOUT) as response:  # nosec B310
+        with urllib.request.urlopen(req, timeout=timeout) as response:  # nosec B310
             result = json.loads(response.read().decode('utf-8'))
 
             if 'candidates' in result and len(result['candidates']) > 0:
                 content = result['candidates'][0].get('content', {})
                 parts = content.get('parts', [])
                 if parts:
-                    return jsonify({'connectionPath': parts[0].get('text', '')})
+                    return parts[0].get('text', ''), None
 
-            return jsonify({'error': 'Unexpected response from AI service'}), 502
+            return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
 
     except urllib.error.HTTPError as e:
         error_body = e.read().decode('utf-8')
@@ -193,20 +232,139 @@ def connect_actors():
             msg = error_json.get('error', {}).get('message', 'AI service error')
         except Exception:
             msg = f"HTTP error {e.code}"
-        return jsonify({'error': msg}), e.code
+        return None, (jsonify({'error': msg}), e.code)
     except (TimeoutError, socket.timeout) as e:
-        print(f"Gemini request timed out after {GEMINI_TIMEOUT}s: {e}", flush=True)
-        return jsonify({'error': 'The AI service took too long to respond. Please try again.'}), 504
+        print(f"Gemini request timed out after {timeout}s: {e}", flush=True)
+        return timeout_error
     except urllib.error.URLError as e:
         if isinstance(e.reason, (TimeoutError, socket.timeout)):
-            print(f"Gemini request timed out after {GEMINI_TIMEOUT}s: {e}", flush=True)
-            return jsonify({'error': 'The AI service took too long to respond. Please try again.'}), 504
+            print(f"Gemini request timed out after {timeout}s: {e}", flush=True)
+            return timeout_error
         print(f"Security/Error connecting to external API: {e!r}", flush=True)
-        return jsonify({'error': 'An internal error occurred'}), 500
+        return None, (jsonify({'error': 'An internal error occurred'}), 500)
     except Exception as e:
         # Sentinel: Log actual error but return generic message to avoid leaking internals
         print(f"Security/Error connecting to external API: {e!r}", flush=True)
-        return jsonify({'error': 'An internal error occurred'}), 500
+        return None, (jsonify({'error': 'An internal error occurred'}), 500)
+
+
+# Gemini is asked for a JSON reply in this shape when linking an actor to every Doctor.
+ALL_DOCTORS_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "results": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "doctor": {"type": "STRING"},
+                    "found": {"type": "BOOLEAN"},
+                    "steps": {
+                        "type": "ARRAY",
+                        "items": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "actor": {"type": "STRING"},
+                                "project": {"type": "STRING"},
+                                "coStar": {"type": "STRING"},
+                            },
+                            "required": ["actor", "project", "coStar"],
+                        },
+                    },
+                },
+                "required": ["doctor", "found", "steps"],
+            },
+        }
+    },
+    "required": ["results"],
+}
+
+MAX_STEPS = 6
+MAX_FIELD_LEN = 200
+
+
+def _clean_text(value):
+    return value.strip()[:MAX_FIELD_LEN] if isinstance(value, str) else ''
+
+
+def parse_all_doctors_reply(text, doctors=DOCTOR_ACTORS):
+    """Turn Gemini's JSON reply into one result per Doctor, in the order of doctors.
+
+    Doctors Gemini left out, or gave an empty or over-long path for, are reported as not linked.
+    """
+    try:
+        data = json.loads(text)
+    except (TypeError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get('results'), list):
+        return None
+
+    by_doctor = {}
+    for item in data['results']:
+        if not isinstance(item, dict):
+            continue
+        doctor = _clean_text(item.get('doctor'))
+        if doctor not in doctors or doctor in by_doctor:
+            continue
+        raw_steps = item.get('steps') if isinstance(item.get('steps'), list) else []
+        steps = []
+        for step in raw_steps:
+            if not isinstance(step, dict):
+                continue
+            cleaned = {k: _clean_text(step.get(k)) for k in ('actor', 'project', 'coStar')}
+            if all(cleaned.values()):
+                steps.append(cleaned)
+        found = item.get('found') is True and 0 < len(steps) <= MAX_STEPS
+        by_doctor[doctor] = steps if found else []
+
+    results = []
+    for doctor in doctors:
+        steps = by_doctor.get(doctor, [])
+        results.append({
+            'doctor': doctor,
+            'found': bool(steps),
+            'degrees': len(steps) if steps else None,
+            'steps': steps,
+        })
+    return results
+
+
+@app.route('/api/connect-all', methods=['POST'])
+def connect_all_doctors():
+    """Try to link one actor to every Doctor, with the fewest steps found for each."""
+    client_ip = request.remote_addr or 'unknown'
+    if not check_rate_limit(client_ip):
+        return jsonify({'error': 'Rate limit exceeded. Please try again later.'}), 429
+
+    data = request.json
+    if not data or not isinstance(data, dict):
+        return jsonify({'error': 'Invalid or missing request body'}), 400
+
+    start_actor = data.get('startActor', '')
+    if not isinstance(start_actor, str) or len(start_actor) > 100:
+        return jsonify({'error': 'Invalid input format or length exceeded'}), 400
+    start_actor = start_actor.strip()
+    if not start_actor:
+        return jsonify({'error': 'Missing startActor'}), 400
+
+    results, error = find_paths(start_actor, DOCTOR_ACTORS, GEMINI_ALL_TIMEOUT)
+    if error:
+        return error
+
+    linked = [r for r in results if r['found']]
+    verified = [r for r in linked if r['verification'] == 'verified']
+    return jsonify({
+        'startActor': start_actor,
+        'results': results,
+        'linkedCount': len(linked),
+        'verifiedCount': len(verified),
+        'tmdbChecked': any(r['verification'] != 'unchecked' for r in linked),
+        'totalDoctors': len(DOCTOR_ACTORS),
+        'allLinked': len(linked) == len(DOCTOR_ACTORS),
+        'allVerified': len(verified) == len(DOCTOR_ACTORS),
+        'totalDegrees': sum(r['degrees'] for r in linked),
+    })
+
 
 if __name__ == '__main__':
     # Sentinel: Disabled debug=True to prevent RCE and info disclosure

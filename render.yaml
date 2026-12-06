@@ -141,3 +141,5 @@ services:
     envVars:
       - key: GEMINI_API_KEY
         sync: false
+      - key: TMDB_API_KEY
+        sync: false

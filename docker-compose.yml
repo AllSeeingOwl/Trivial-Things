@@ -97,3 +97,4 @@ services:
       - "8012:5000"
     environment:
       - GEMINI_API_KEY
+      - TMDB_API_KEY

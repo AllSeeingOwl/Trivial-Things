@@ -3,13 +3,68 @@
 // List of the 14 main actors who played Doctor Who
 const doctorActors = ["William Hartnell", "Patrick Troughton", "Jon Pertwee", "Tom Baker", "Peter Davison", "Colin Baker", "Sylvester McCoy", "Paul McGann", "Christopher Eccleston", "David Tennant", "Matt Smith", "Peter Capaldi", "Jodie Whittaker", "Ncuti Gatwa"];
 
+// How a step or a Doctor's path fared when checked against TMDB
+const CHECK_STYLES = {
+  verified: {
+    label: 'Checked on TMDB',
+    className: 'bg-green-800 text-green-100'
+  },
+  corrected: {
+    label: 'Corrected by TMDB',
+    className: 'bg-blue-800 text-blue-100'
+  },
+  unverified: {
+    label: 'Not confirmed',
+    className: 'bg-yellow-800 text-yellow-100'
+  }
+};
+const CheckBadge = ({
+  status
+}) => {
+  const style = CHECK_STYLES[status];
+  if (!style) return null;
+  return /*#__PURE__*/React.createElement("span", {
+    className: `ml-2 text-xs font-semibold px-1.5 py-0.5 rounded whitespace-nowrap ${style.className}`
+  }, style.label);
+};
+
+// The path from the starting actor to one Doctor, step by step
+const PathSteps = ({
+  result
+}) => {
+  if (!result.found) {
+    return /*#__PURE__*/React.createElement("p", {
+      className: "mt-2 text-purple-200"
+    }, "No path within six steps was found.");
+  }
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("ol", {
+    className: "list-decimal list-inside mt-2 text-purple-100 space-y-2"
+  }, result.steps.map((step, i) => /*#__PURE__*/React.createElement("li", {
+    key: i
+  }, step.actor, " was in", ' ', step.check && step.check.tmdbUrl ? /*#__PURE__*/React.createElement("a", {
+    href: step.check.tmdbUrl,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "italic underline text-purple-200 hover:text-white"
+  }, step.project) : /*#__PURE__*/React.createElement("em", null, step.project), ' ', "with ", step.coStar, ".", step.check && /*#__PURE__*/React.createElement(CheckBadge, {
+    status: step.check.status
+  }), step.check && step.check.note && /*#__PURE__*/React.createElement("span", {
+    className: "block text-sm text-purple-300 ml-5"
+  }, step.check.note)))), result.note && /*#__PURE__*/React.createElement("p", {
+    className: "mt-2 text-sm text-yellow-200"
+  }, result.note));
+};
+const stepsLabel = r => r.found ? `${r.degrees} step${r.degrees === 1 ? '' : 's'}` : 'No link found';
+
 // Main App component for the Whovian Degrees game
 const App = () => {
   const [startActor, setStartActor] = React.useState(''); // State for the starting actor input
   const [targetDoctor, setTargetDoctor] = React.useState(''); // State for the selected target Doctor
-  const [connectionPath, setConnectionPath] = React.useState(''); // State to display the found connection path
+  const [singleResult, setSingleResult] = React.useState(null); // Result of linking to one Doctor
   const [loading, setLoading] = React.useState(false); // State for loading indicator
   const [message, setMessage] = React.useState(''); // State for general messages/errors
+  const [mode, setMode] = React.useState('one'); // 'one' = a single Doctor, 'all' = every Doctor
+  const [allResults, setAllResults] = React.useState(null); // Result of linking to every Doctor
 
   const portalUrl = React.useMemo(() => {
     if (typeof window !== 'undefined') {
@@ -28,12 +83,17 @@ const App = () => {
   const findConnection = async e => {
     if (e) e.preventDefault(); // Prevent default form submission behavior
 
+    if (mode === 'all') {
+      findAllConnections();
+      return;
+    }
     if (!startActor.trim() || !targetDoctor.trim()) {
       setMessage('Please enter a starting actor and select a target Doctor.');
       return;
     }
     setLoading(true); // Show loading indicator
-    setConnectionPath(''); // Clear previous path
+    setSingleResult(null); // Clear previous path
+    setAllResults(null);
     setMessage(''); // Clear previous messages
 
     try {
@@ -52,8 +112,8 @@ const App = () => {
       if (!response.ok) {
         throw new Error(result.error || `HTTP error! status: ${response.status}`);
       }
-      if (result.connectionPath) {
-        setConnectionPath(result.connectionPath);
+      if (result.result) {
+        setSingleResult(result);
       } else {
         setMessage('Could not find a connection. Please try again or with different actors.');
       }
@@ -66,12 +126,55 @@ const App = () => {
   };
 
   /**
+   * Tries to link the starting actor to every Doctor, with the fewest steps for each.
+   */
+  const findAllConnections = async () => {
+    if (!startActor.trim()) {
+      setMessage('Please enter a starting actor.');
+      return;
+    }
+    setLoading(true);
+    setSingleResult(null);
+    setAllResults(null);
+    setMessage('');
+    try {
+      const response = await fetch('/api/connect-all', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          startActor
+        })
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || `HTTP error! status: ${response.status}`);
+      }
+      setAllResults(result);
+    } catch (error) {
+      console.error('Error fetching connections:', error);
+      setMessage(`An error occurred while trying to find the connections: ${error.message || 'Please try again.'}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const changeMode = newMode => {
+    setMode(newMode);
+    setSingleResult(null);
+    setAllResults(null);
+    setMessage('');
+  };
+  const canSubmit = mode === 'all' ? !!startActor.trim() : !!(startActor.trim() && targetDoctor.trim());
+
+  /**
    * Resets the game state.
    */
   const resetGame = () => {
     setStartActor('');
     setTargetDoctor('');
-    setConnectionPath('');
+    setSingleResult(null);
+    setAllResults(null);
     setMessage('');
     setLoading(false);
   };
@@ -100,10 +203,27 @@ const App = () => {
     className: "text-3xl sm:text-4xl font-extrabold text-center mb-6 text-purple-300"
   }, "Whovian Degrees"), /*#__PURE__*/React.createElement("p", {
     className: "text-center text-purple-200 mb-8 max-w-prose mx-auto"
-  }, "Discover the interconnectedness of actors! Find a path from any actor to one of the 14 main Doctors in six steps or fewer."), /*#__PURE__*/React.createElement("form", {
+  }, "Discover the interconnectedness of actors! Find a path from any actor to one of the 14 main Doctors in six steps or fewer, or see if they link to all of them."), /*#__PURE__*/React.createElement("form", {
     onSubmit: findConnection,
     className: "space-y-6"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("fieldset", {
+    className: "flex justify-center",
+    disabled: loading
+  }, /*#__PURE__*/React.createElement("legend", {
+    className: "sr-only"
+  }, "Link to"), /*#__PURE__*/React.createElement("div", {
+    className: "inline-flex rounded-lg border border-purple-600 overflow-hidden"
+  }, [['one', 'One Doctor'], ['all', 'All Doctors']].map(([value, label]) => /*#__PURE__*/React.createElement("label", {
+    key: value,
+    className: `px-4 py-2 cursor-pointer font-semibold text-sm focus-within:ring-2 focus-within:ring-purple-400 ${mode === value ? 'bg-purple-600 text-white' : 'bg-gray-700 text-purple-200 hover:bg-gray-600'}`
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "radio",
+    name: "mode",
+    value: value,
+    checked: mode === value,
+    onChange: () => changeMode(value),
+    className: "sr-only"
+  }), label)))), /*#__PURE__*/React.createElement("div", {
     className: "space-y-4"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     htmlFor: "startActor",
@@ -116,7 +236,7 @@ const App = () => {
     disabled: loading,
     placeholder: "e.g., Tom Hanks",
     className: "w-full p-3 rounded-md bg-gray-700 border border-purple-600 focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none text-white placeholder-gray-400 disabled:opacity-50 disabled:cursor-not-allowed"
-  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+  })), mode === 'one' && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     htmlFor: "targetDoctor",
     className: "block text-purple-200 text-sm font-medium mb-2"
   }, "Target Doctor:"), /*#__PURE__*/React.createElement("select", {
@@ -131,13 +251,15 @@ const App = () => {
   }, "Select a Doctor"), doctorActors.map(doctor => /*#__PURE__*/React.createElement("option", {
     key: doctor,
     value: doctor
-  }, doctor))))), /*#__PURE__*/React.createElement("div", {
+  }, doctor)))), mode === 'all' && /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-purple-200"
+  }, "We'll try to link this actor to all ", doctorActors.length, " Doctors, using the fewest connections we can find for each.")), /*#__PURE__*/React.createElement("div", {
     className: "flex flex-col sm:flex-row justify-center gap-4 mb-8"
   }, /*#__PURE__*/React.createElement("button", {
     type: "submit",
-    disabled: loading || !startActor.trim() || !targetDoctor.trim(),
+    disabled: loading || !canSubmit,
     "aria-busy": loading,
-    title: !startActor.trim() || !targetDoctor.trim() ? "Please enter an actor and select a Doctor to find a connection" : "Find Connection",
+    title: canSubmit ? mode === 'all' ? 'Link to All Doctors' : 'Find Connection' : mode === 'all' ? 'Please enter an actor to link to every Doctor' : 'Please enter an actor and select a Doctor to find a connection',
     className: "w-full sm:w-auto px-6 py-3 flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg shadow-lg transition duration-300 ease-in-out transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800"
   }, loading ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("svg", {
     className: "animate-spin -ml-1 h-5 w-5 text-white",
@@ -156,7 +278,7 @@ const App = () => {
     className: "opacity-75",
     fill: "currentColor",
     d: "M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-  })), "Finding Connection...") : 'Find Connection'), /*#__PURE__*/React.createElement("button", {
+  })), mode === 'all' ? 'Linking to every Doctor...' : 'Finding Connection...') : mode === 'all' ? 'Link to All Doctors' : 'Find Connection'), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: resetGame,
     disabled: loading,
@@ -164,15 +286,51 @@ const App = () => {
   }, "Reset"))), message && /*#__PURE__*/React.createElement("div", {
     className: "bg-red-800 bg-opacity-50 p-3 rounded-md mb-6 text-red-200 text-center",
     role: "alert"
-  }, message), connectionPath && /*#__PURE__*/React.createElement("div", {
+  }, message), singleResult && /*#__PURE__*/React.createElement("div", {
     className: "bg-gray-700 bg-opacity-50 p-5 rounded-lg border border-purple-600 shadow-inner mt-6",
     role: "status",
     "aria-live": "polite"
   }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-xl font-semibold text-purple-300 mb-3"
-  }, "Connection Found!"), /*#__PURE__*/React.createElement("p", {
-    className: "whitespace-pre-wrap text-purple-100 leading-relaxed"
-  }, connectionPath)))));
+    className: "text-xl font-semibold text-purple-300 mb-1"
+  }, singleResult.result.found ? `Connection found: ${stepsLabel(singleResult.result)} to ${singleResult.result.doctor}` : `No connection found to ${singleResult.result.doctor}`), singleResult.result.found && singleResult.tmdbChecked && /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-purple-200"
+  }, singleResult.result.verification === 'verified' ? 'Every step was confirmed on TMDB.' : 'Some steps could not be confirmed on TMDB, so treat this path with caution.'), /*#__PURE__*/React.createElement(PathSteps, {
+    result: singleResult.result
+  })), allResults && /*#__PURE__*/React.createElement("div", {
+    className: "bg-gray-700 bg-opacity-50 p-5 rounded-lg border border-purple-600 shadow-inner mt-6",
+    role: "status",
+    "aria-live": "polite"
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "text-xl font-semibold text-purple-300 mb-2"
+  }, allResults.tmdbChecked ? allResults.allVerified ? `Yes! ${allResults.startActor} links to all ${allResults.totalDoctors} Doctors` : `${allResults.startActor} links to ${allResults.verifiedCount} of ${allResults.totalDoctors} Doctors` : allResults.allLinked ? `Yes! ${allResults.startActor} links to all ${allResults.totalDoctors} Doctors` : `${allResults.startActor} links to ${allResults.linkedCount} of ${allResults.totalDoctors} Doctors`), allResults.tmdbChecked && /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-purple-200 mb-1"
+  }, "Paths with every step confirmed on TMDB: ", allResults.verifiedCount, ".", allResults.linkedCount > allResults.verifiedCount && ` ${allResults.linkedCount - allResults.verifiedCount} more suggested but not confirmed.`), allResults.linkedCount > 0 && /*#__PURE__*/React.createElement("p", {
+    className: "text-purple-200 mb-4"
+  }, allResults.totalDegrees, " connection", allResults.totalDegrees === 1 ? '' : 's', " in total", ' ', "(average ", (allResults.totalDegrees / allResults.linkedCount).toFixed(1), " per Doctor linked)."), /*#__PURE__*/React.createElement("ul", {
+    className: "space-y-3"
+  }, allResults.results.map(r => /*#__PURE__*/React.createElement("li", {
+    key: r.doctor,
+    className: "bg-gray-800 bg-opacity-60 rounded-md p-3"
+  }, /*#__PURE__*/React.createElement("details", null, /*#__PURE__*/React.createElement("summary", {
+    className: "cursor-pointer flex justify-between items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "font-semibold text-purple-100"
+  }, r.doctor), /*#__PURE__*/React.createElement("span", {
+    className: "flex items-center"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: `text-sm font-semibold px-2 py-0.5 rounded ${r.found ? 'bg-green-700 text-green-100' : 'bg-red-800 text-red-100'}`
+  }, stepsLabel(r)), r.found && r.verification === 'unverified' && /*#__PURE__*/React.createElement(CheckBadge, {
+    status: "unverified"
+  }))), /*#__PURE__*/React.createElement(PathSteps, {
+    result: r
+  })))))), /*#__PURE__*/React.createElement("p", {
+    className: "mt-8 text-center text-xs text-gray-400"
+  }, "Paths are suggested by Google Gemini and checked against", ' ', /*#__PURE__*/React.createElement("a", {
+    href: "https://www.themoviedb.org/",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "underline hover:text-white"
+  }, "TMDB"), ".", ' ', "This product uses the TMDB API but is not endorsed or certified by TMDB."))));
 };
 
 // export default App; // Commented out for browser-side Babel standalone compatibility

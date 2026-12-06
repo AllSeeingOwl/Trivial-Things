@@ -5,7 +5,9 @@ A Flask web application that acts as a Doctor Who trivia game, utilizing the Gem
 ## Features
 
 - Challenges users to connect various actors to the Doctor.
-- Uses the Gemini API to verify and provide context for the connections.
+- **All Doctors mode**: type in any actor and see whether they can be linked to all 14 Doctors, with the fewest connections found for each (and which Doctors, if any, have no link within six steps).
+- Uses the Gemini API to suggest the connections.
+- Checks every step against [TMDB](https://www.themoviedb.org/): each step is marked *Checked on TMDB*, *Corrected by TMDB* (they did work together, but in a different title, which is shown instead) or *Not confirmed*.
 - Interactive and engaging web interface.
 
 ## Requirements
@@ -25,6 +27,11 @@ A Flask web application that acts as a Doctor Who trivia game, utilizing the Gem
    ```bash
    export GEMINI_API_KEY="your_api_key_here"
    ```
+4. Optional but recommended: get a free TMDB key (themoviedb.org → Settings → API) and set `TMDB_API_KEY`.
+   Either the v3 "API Key" or the v4 "API Read Access Token" works. Without it, paths are shown unchecked.
+   ```bash
+   export TMDB_API_KEY="your_tmdb_key_here"
+   ```
 
 ## Running the App
 
@@ -42,4 +49,9 @@ Then open your browser and go to:
 
 - The app will present a challenge to connect an actor to a specific Doctor.
 - Enter your guesses and reasoning.
+- Switch to **All Doctors** to link one actor to every Doctor at once. The results show how many Doctors they link to, the number of steps to each, and the full path for each Doctor.
 - The app will use the Gemini API to evaluate your answer and provide feedback.
+
+## Credits
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
