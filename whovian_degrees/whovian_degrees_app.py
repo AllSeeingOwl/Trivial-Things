@@ -32,6 +32,10 @@ DOCTOR_ACTORS = [
 DOCTOR_ACTORS_STR = ', '.join(DOCTOR_ACTORS)
 DOCTOR_ACTORS_SET = set(DOCTOR_ACTORS)
 
+# Gemini model used for path finding. Google retires older models, so this can be
+# overridden with the GEMINI_MODEL env var without a code change.
+GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash')
+
 # Sentinel: Simple in-memory rate limiter for the external AI API to prevent abuse and billing exhaustion
 IP_REQUESTS = {}
 RATE_LIMIT = 5  # Max requests per IP
@@ -145,7 +149,7 @@ def connect_actors():
     }
 
     # Sentinel: Pass API key via header instead of URL query string to prevent credential leakage in HTTP request logs
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
 
     try:
         req = urllib.request.Request(
