@@ -15,6 +15,8 @@ const App = () => {
     const [connectionPath, setConnectionPath] = React.useState(''); // State to display the found connection path
     const [loading, setLoading] = React.useState(false); // State for loading indicator
     const [message, setMessage] = React.useState(''); // State for general messages/errors
+    const [mode, setMode] = React.useState('one'); // 'one' = a single Doctor, 'all' = every Doctor
+    const [allResults, setAllResults] = React.useState(null); // Result of linking to every Doctor
 
     const portalUrl = React.useMemo(() => {
         if (typeof window !== 'undefined') {
@@ -33,6 +35,11 @@ const App = () => {
     const findConnection = async (e) => {
         if (e) e.preventDefault(); // Prevent default form submission behavior
 
+        if (mode === 'all') {
+            findAllConnections();
+            return;
+        }
+
         if (!startActor.trim() || !targetDoctor.trim()) {
             setMessage('Please enter a starting actor and select a target Doctor.');
             return;
@@ -40,6 +47,7 @@ const App = () => {
 
         setLoading(true); // Show loading indicator
         setConnectionPath(''); // Clear previous path
+        setAllResults(null);
         setMessage(''); // Clear previous messages
 
         try {
@@ -70,12 +78,55 @@ const App = () => {
     };
 
     /**
+     * Tries to link the starting actor to every Doctor, with the fewest steps for each.
+     */
+    const findAllConnections = async () => {
+        if (!startActor.trim()) {
+            setMessage('Please enter a starting actor.');
+            return;
+        }
+
+        setLoading(true);
+        setConnectionPath('');
+        setAllResults(null);
+        setMessage('');
+
+        try {
+            const response = await fetch('/api/connect-all', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ startActor })
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.error || `HTTP error! status: ${response.status}`);
+            }
+            setAllResults(result);
+        } catch (error) {
+            console.error('Error fetching connections:', error);
+            setMessage(`An error occurred while trying to find the connections: ${error.message || 'Please try again.'}`);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const changeMode = (newMode) => {
+        setMode(newMode);
+        setConnectionPath('');
+        setAllResults(null);
+        setMessage('');
+    };
+
+    const canSubmit = mode === 'all' ? !!startActor.trim() : !!(startActor.trim() && targetDoctor.trim());
+
+    /**
      * Resets the game state.
      */
     const resetGame = () => {
         setStartActor('');
         setTargetDoctor('');
         setConnectionPath('');
+        setAllResults(null);
         setMessage('');
         setLoading(false);
     };
@@ -104,10 +155,32 @@ const App = () => {
                         Whovian Degrees
                     </h1>
                     <p className="text-center text-purple-200 mb-8 max-w-prose mx-auto">
-                        Discover the interconnectedness of actors! Find a path from any actor to one of the 14 main Doctors in six steps or fewer.
+                        Discover the interconnectedness of actors! Find a path from any actor to one of the 14 main Doctors in six steps or fewer, or see if they link to all of them.
                     </p>
 
                     <form onSubmit={findConnection} className="space-y-6">
+                        <fieldset className="flex justify-center" disabled={loading}>
+                            <legend className="sr-only">Link to</legend>
+                            <div className="inline-flex rounded-lg border border-purple-600 overflow-hidden">
+                                {[['one', 'One Doctor'], ['all', 'All Doctors']].map(([value, label]) => (
+                                    <label
+                                        key={value}
+                                        className={`px-4 py-2 cursor-pointer font-semibold text-sm focus-within:ring-2 focus-within:ring-purple-400 ${mode === value ? 'bg-purple-600 text-white' : 'bg-gray-700 text-purple-200 hover:bg-gray-600'}`}
+                                    >
+                                        <input
+                                            type="radio"
+                                            name="mode"
+                                            value={value}
+                                            checked={mode === value}
+                                            onChange={() => changeMode(value)}
+                                            className="sr-only"
+                                        />
+                                        {label}
+                                    </label>
+                                ))}
+                            </div>
+                        </fieldset>
+
                         <div className="space-y-4">
                             <div>
                                 <label htmlFor="startActor" className="block text-purple-200 text-sm font-medium mb-2">
@@ -124,6 +197,7 @@ const App = () => {
                                 />
                             </div>
 
+                            {mode === 'one' && (
                             <div>
                                 <label htmlFor="targetDoctor" className="block text-purple-200 text-sm font-medium mb-2">
                                     Target Doctor:
@@ -143,14 +217,20 @@ const App = () => {
                                     ))}
                                 </select>
                             </div>
+                            )}
+                            {mode === 'all' && (
+                                <p className="text-sm text-purple-200">
+                                    We'll try to link this actor to all {doctorActors.length} Doctors, using the fewest connections we can find for each.
+                                </p>
+                            )}
                         </div>
 
                         <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
                             <button
                                 type="submit"
-                                disabled={loading || !startActor.trim() || !targetDoctor.trim()}
+                                disabled={loading || !canSubmit}
                                 aria-busy={loading}
-                                title={(!startActor.trim() || !targetDoctor.trim()) ? "Please enter an actor and select a Doctor to find a connection" : "Find Connection"}
+                                title={canSubmit ? (mode === 'all' ? 'Link to All Doctors' : 'Find Connection') : (mode === 'all' ? 'Please enter an actor to link to every Doctor' : 'Please enter an actor and select a Doctor to find a connection')}
                                 className="w-full sm:w-auto px-6 py-3 flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg shadow-lg transition duration-300 ease-in-out transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800"
                             >
                                 {loading ? (
@@ -159,10 +239,10 @@ const App = () => {
                                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                         </svg>
-                                        Finding Connection...
+                                        {mode === 'all' ? 'Linking to every Doctor...' : 'Finding Connection...'}
                                     </>
                                 ) : (
-                                    'Find Connection'
+                                    mode === 'all' ? 'Link to All Doctors' : 'Find Connection'
                                 )}
                             </button>
                             <button
@@ -188,6 +268,47 @@ const App = () => {
                             <p className="whitespace-pre-wrap text-purple-100 leading-relaxed">
                                 {connectionPath}
                             </p>
+                        </div>
+                    )}
+
+                    {allResults && (
+                        <div className="bg-gray-700 bg-opacity-50 p-5 rounded-lg border border-purple-600 shadow-inner mt-6" role="status" aria-live="polite">
+                            <h2 className="text-xl font-semibold text-purple-300 mb-2">
+                                {allResults.allLinked
+                                    ? `Yes! ${allResults.startActor} links to all ${allResults.totalDoctors} Doctors`
+                                    : `${allResults.startActor} links to ${allResults.linkedCount} of ${allResults.totalDoctors} Doctors`}
+                            </h2>
+                            {allResults.linkedCount > 0 && (
+                                <p className="text-purple-200 mb-4">
+                                    {allResults.totalDegrees} connection{allResults.totalDegrees === 1 ? '' : 's'} in total
+                                    {' '}(average {(allResults.totalDegrees / allResults.linkedCount).toFixed(1)} per Doctor linked).
+                                </p>
+                            )}
+                            <ul className="space-y-3">
+                                {allResults.results.map((r) => (
+                                    <li key={r.doctor} className="bg-gray-800 bg-opacity-60 rounded-md p-3">
+                                        <details>
+                                            <summary className="cursor-pointer flex justify-between items-center gap-2">
+                                                <span className="font-semibold text-purple-100">{r.doctor}</span>
+                                                <span className={`text-sm font-semibold px-2 py-0.5 rounded ${r.found ? 'bg-green-700 text-green-100' : 'bg-red-800 text-red-100'}`}>
+                                                    {r.found ? `${r.degrees} step${r.degrees === 1 ? '' : 's'}` : 'No link found'}
+                                                </span>
+                                            </summary>
+                                            {r.found ? (
+                                                <ol className="list-decimal list-inside mt-2 text-purple-100 space-y-1">
+                                                    {r.steps.map((step, i) => (
+                                                        <li key={i}>
+                                                            {step.actor} was in <em>{step.project}</em> with {step.coStar}.
+                                                        </li>
+                                                    ))}
+                                                </ol>
+                                            ) : (
+                                                <p className="mt-2 text-purple-200">No path within six steps was found.</p>
+                                            )}
+                                        </details>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     )}
                 </div>

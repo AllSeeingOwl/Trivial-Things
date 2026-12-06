@@ -5,6 +5,7 @@ A Flask web application that acts as a Doctor Who trivia game, utilizing the Gem
 ## Features
 
 - Challenges users to connect various actors to the Doctor.
+- **All Doctors mode**: type in any actor and see whether they can be linked to all 14 Doctors, with the fewest connections found for each (and which Doctors, if any, have no link within six steps).
 - Uses the Gemini API to verify and provide context for the connections.
 - Interactive and engaging web interface.
 
@@ -42,4 +43,5 @@ Then open your browser and go to:
 
 - The app will present a challenge to connect an actor to a specific Doctor.
 - Enter your guesses and reasoning.
+- Switch to **All Doctors** to link one actor to every Doctor at once. The results show how many Doctors they link to, the number of steps to each, and the full path for each Doctor.
 - The app will use the Gemini API to evaluate your answer and provide feedback.
