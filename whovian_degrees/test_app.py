@@ -104,5 +104,24 @@ class TestWhovianBackend(unittest.TestCase):
         self.assertNotIn("'unsafe-eval'", csp)
         self.assertIn("script-src 'self'", csp)
 
+    @patch.dict('os.environ', {'GEMINI_API_KEY': 'fake_api_key'})
+    @patch('urllib.request.urlopen')
+    def test_connect_actors_timeout(self, mock_urlopen):
+        """A slow Gemini reply returns a clear 504, not a generic 500."""
+        import socket
+        import urllib.error
+        for exc in (TimeoutError('timed out'), socket.timeout('timed out'),
+                    urllib.error.URLError(TimeoutError('timed out'))):
+            whovian_app.IP_REQUESTS.clear()
+            mock_urlopen.side_effect = exc
+            client = whovian_app.app.test_client()
+            response = client.post('/api/connect', json={
+                'startActor': 'Claire Foy',
+                'targetDoctor': 'Sylvester McCoy'
+            })
+            self.assertEqual(response.status_code, 504)
+            self.assertIn('too long', response.json['error'])
+        self.assertEqual(mock_urlopen.call_args[1]['timeout'], whovian_app.GEMINI_TIMEOUT)
+
 if __name__ == '__main__':
     unittest.main()
