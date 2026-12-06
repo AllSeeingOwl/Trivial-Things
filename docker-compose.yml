@@ -95,3 +95,5 @@ services:
     build: ./whovian_degrees
     ports:
       - "8012:5000"
+    environment:
+      - GEMINI_API_KEY
