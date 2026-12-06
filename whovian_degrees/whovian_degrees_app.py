@@ -2,6 +2,7 @@ import os
 import json
 import urllib.request
 import urllib.error
+import socket
 import time
 from flask import Flask, jsonify, request, render_template
 
@@ -35,6 +36,8 @@ DOCTOR_ACTORS_SET = set(DOCTOR_ACTORS)
 # Gemini model used for path finding. Google retires older models, so this can be
 # overridden with the GEMINI_MODEL env var without a code change.
 GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash')
+# Newer Gemini models can take well over 10s on multi-step path finding.
+GEMINI_TIMEOUT = 60
 
 # Sentinel: Simple in-memory rate limiter for the external AI API to prevent abuse and billing exhaustion
 IP_REQUESTS = {}
@@ -163,7 +166,7 @@ def connect_actors():
         )
         # Sentinel: Add timeout to prevent DoS from hanging external API calls
         # URL is a hard-coded https:// constant above, so B310 (file:/custom schemes) does not apply.
-        with urllib.request.urlopen(req, timeout=10) as response:  # nosec B310
+        with urllib.request.urlopen(req, timeout=GEMINI_TIMEOUT) as response:  # nosec B310
             result = json.loads(response.read().decode('utf-8'))
 
             if 'candidates' in result and len(result['candidates']) > 0:
@@ -182,9 +185,18 @@ def connect_actors():
         except Exception:
             msg = f"HTTP error {e.code}"
         return jsonify({'error': msg}), e.code
+    except (TimeoutError, socket.timeout) as e:
+        print(f"Gemini request timed out after {GEMINI_TIMEOUT}s: {e}", flush=True)
+        return jsonify({'error': 'The AI service took too long to respond. Please try again.'}), 504
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, (TimeoutError, socket.timeout)):
+            print(f"Gemini request timed out after {GEMINI_TIMEOUT}s: {e}", flush=True)
+            return jsonify({'error': 'The AI service took too long to respond. Please try again.'}), 504
+        print(f"Security/Error connecting to external API: {e!r}", flush=True)
+        return jsonify({'error': 'An internal error occurred'}), 500
     except Exception as e:
         # Sentinel: Log actual error but return generic message to avoid leaking internals
-        print(f"Security/Error connecting to external API: {e}")
+        print(f"Security/Error connecting to external API: {e!r}", flush=True)
         return jsonify({'error': 'An internal error occurred'}), 500
 
 if __name__ == '__main__':
