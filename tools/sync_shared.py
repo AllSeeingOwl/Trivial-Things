@@ -10,6 +10,8 @@ The canonical files live in shared/; run this after editing them.
   the portal and ASHWGA (static sites) use the font too.
 - shared/remote/: the phone remote (server, TV and phone scripts, styles, partials), used by
   the flashcard apps. What The Spell has its own older copy (rooms.py).
+- BANK_COPIES: Trivia Maze's own copies of the MCQ and open-answer question banks, whose
+  canonical files stay in mcq_flashcards/ and trivia_flashcards/.
 """
 import filecmp
 import shutil
@@ -30,6 +32,7 @@ PORTAL_NAV_APPS = [
     "quarterly_calendar",
     "sliding_rows_flashcards",
     "trivia_flashcards",
+    "trivia_maze",
     "tv_link",
     "what_the_spell",
     "where_in_the_world",
@@ -43,6 +46,8 @@ QUIZ_NIGHT_APPS = [
     "point_it_out",
     "sliding_rows_flashcards",
     "trivia_flashcards",
+    "trivia_maze",
+    "trivia_maze",
     "tv_link",
     "what_the_spell",
     "where_in_the_world",
@@ -52,6 +57,8 @@ REMOTE_APPS = [
     "mcq_flashcards",
     "sliding_rows_flashcards",
     "trivia_flashcards",
+    "trivia_maze",
+    "trivia_maze",
 ]
 
 # Kept for anything that imported the old name.
@@ -89,11 +96,18 @@ GROUPS = [
     )
 ]
 
+# Trivia Maze reads its own copies of the flashcard question banks.
+BANK_COPIES = [
+    (ROOT / "mcq_flashcards/MCQ Questions.csv", ROOT / "trivia_maze/banks/mcq.csv"),
+    (ROOT / "trivia_flashcards/Questions & All That.csv", ROOT / "trivia_maze/banks/open.csv"),
+]
+
 
 def targets():
     for apps, source, rel in GROUPS:
         for app in apps:
             yield SHARED / source, ROOT / app / rel
+    yield from BANK_COPIES
 
 
 def main(argv):
