@@ -6,11 +6,11 @@ Two to eight teams race through a maze shown on the TV. Every door is a trivia q
 
 1. On your phone, open `/host` and tap **Start a remote**. It shows a four-letter code. On the TV, open the app and enter the code (or open the `/?remote=CODE` link the phone shows).
 2. Set up the game on the phone: the teams (2 to 8, with names), how long the game is (15, 30 or 60 minutes) and which question bank to use.
-3. Teams take turns. On a team's turn the phone shows the doors it can try. Tap one and the question appears on the phone (with the answer, which the room can't see). **Show on TV** puts the question on the big screen.
-4. Say whether the team got it right. Marking the team's answer (or tapping their choice on a multiple-choice question) and then **Show on TV** reveals whether it was right. A right answer moves the team through the door; a wrong answer ends the turn, and the door stays open for anyone to try later. Then it is the next team's turn. **Undo** takes back the last result if you tapped the wrong button.
-5. The clock is a budget for the whole game, not a per-turn timer. When time runs out, or when you tap **End game**, the TV shows the standings by how many doors each team still has to go to reach the exit. A team that reaches the exit wins straight away.
+3. Teams take turns. On a team's turn the phone shows the doors it can try. Tap one: the question (and its choices) appears on the TV straight away. The answer is only on your phone.
+4. Tap the team's choice, or mark their answer Right or Wrong, then tap **Show on TV** to reveal the result and the answer. A right answer moves the team through the door; a wrong answer ends the turn, and the door stays open for anyone to try later. Then tap **Next team**. **Undo** takes back the last step: a door, a pick or judgement, a reveal, next team, or end game. Pausing the clock doesn't clear it.
+5. The clock is a budget for the whole game, not a per-turn timer. When time runs out the phone shows "Time's up" and prompts you to finish; the game carries on until you tap **End game** (now, or after the current question). Then the TV shows the standings by how many doors each team still has to go to reach the exit. A team that reaches the exit wins straight away and the standings appear at once.
 
-The phone warns you if the chosen bank is too small for the maze.
+The phone warns you if the chosen bank is too small for the game length. A question is never asked twice in a game, even if both banks contain it; if a bank runs out, the phone offers to switch to the other one.
 
 ## Question banks
 

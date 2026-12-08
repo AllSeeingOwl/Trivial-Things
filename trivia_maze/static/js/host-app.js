@@ -10,11 +10,8 @@
     const MAX_TEAMS = 8;
     const NAME_LENGTH = 24;
     const DIRECTION_ORDER = ['north', 'west', 'east', 'south'];
-    const RUN_OUT = /questions have run out\. Switch to (.+) to keep going\.$/;
 
     let state = null;
-    let switchTo = null;          // bank key offered after a run-out error
-    let currentBank = null;       // bank in play, as far as this phone knows (null after a reload)
     let clockBase = null;         // { remaining, at, paused } from the last state
     let ticker = null;
 
@@ -271,10 +268,14 @@
         $('mz-q-card').hidden = !q;
         if (q) renderQuestion(q);
 
-        // Run-out: offer the other bank until it's taken up or a question opens.
-        if (q || switchTo === currentBank) switchTo = null;
-        $('mz-switch-card').hidden = !switchTo;
-        if (switchTo && s.banks[switchTo]) $('mz-switch-btn').textContent = `Switch to ${s.banks[switchTo].label}`;
+        // Run-out: offer the other bank when this one has no questions left and the other has.
+        const other = q ? null : Object.keys(s.banks).find((k) => k !== s.bank);
+        const offer = other && s.banks[s.bank].left === 0 && s.banks[other].left > 0 ? other : null;
+        $('mz-switch-card').hidden = !offer;
+        if (offer) {
+            $('mz-switch-btn').dataset.bank = offer;
+            $('mz-switch-btn').textContent = `Switch to ${s.banks[offer].label}`;
+        }
 
         $('mz-undo-btn').disabled = !s.can_undo;
     }
@@ -358,13 +359,11 @@
         showPanel(s.phase);
         renderClock(s);
         if (s.phase === 'setup') {
-            switchTo = null;
             if (!$('mz-team-list').children.length) { addTeamRow(); addTeamRow(); }
             renderBanks(s);
         } else if (s.phase === 'playing') {
             renderPlay(s);
         } else {
-            switchTo = null;
             renderOver(s);
         }
     }
@@ -388,24 +387,9 @@
             $('host-live').classList.remove('is-busy');
             $('host-live').removeAttribute('aria-busy');
         }
-        if (result !== null) {
-            // host_view doesn't name the bank in play, so it is tracked from what this phone sent.
-            if (action === 'start' || action === 'switch_bank') currentBank = data.bank;
-            else if (action === 'new_game') currentBank = null;
-            // Any action that goes through takes the run-out offer away; a door tap brings it back.
-            if (switchTo) { switchTo = null; render(result); }
-        } else {
+        if (result === null) {
             const msg = $('host-message').textContent;
-            const m = RUN_OUT.exec(msg);
-            if (m && state) {
-                switchTo = Object.keys(state.banks).find((k) => state.banks[k].label === m[1]) || null;
-                if (switchTo) {
-                    render(state);
-                    $('mz-switch-card').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                }
-            } else if (msg) {
-                $('host-message').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-            }
+            if (msg) $('host-message').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         }
         return result;
     }
@@ -444,10 +428,9 @@
     $('mz-wrong-btn').addEventListener('click', () => send('judge', { right: false }));
     $('mz-reveal-btn').addEventListener('click', () => send('reveal'));
     $('mz-next-btn').addEventListener('click', () => send('next_turn'));
-    $('mz-switch-btn').addEventListener('click', async () => {
-        if (!switchTo) return;
-        const bank = switchTo;
-        await send('switch_bank', { bank });
+    $('mz-switch-btn').addEventListener('click', () => {
+        const bank = $('mz-switch-btn').dataset.bank;
+        if (bank) send('switch_bank', { bank });
     });
     $('mz-pause-btn').addEventListener('click', () => {
         if (state && state.clock) send(state.clock.paused ? 'resume' : 'pause');

@@ -25,7 +25,8 @@ MIN_TEAMS = 2
 MAX_TEAMS = len(TEAM_COLOURS)
 NAME_LENGTH = 24
 LENGTHS = (15, 30, 60)
-UNDOABLE = ('choose_door', 'pick', 'judge', 'reveal', 'next_turn')
+UNDOABLE = ('choose_door', 'pick', 'judge', 'reveal', 'next_turn', 'end_game')
+KEEPS_UNDO = ('undo', 'pause', 'resume')   # these leave the undo snapshot as it is
 
 
 def _is_int(value):
@@ -80,10 +81,19 @@ class MazeGame:
             return len(self._dedupe(q['choices'], q['answer'])) >= 2
         return True
 
+    @staticmethod
+    def _text_key(q):
+        return q['question'].strip().casefold()
+
     def _available(self, state, bank):
+        # A question already used in either bank is out, matched by its text, because the
+        # two banks share questions and the room has seen those answers.
         used = set(state['used'][bank])
+        seen = {self._text_key(self._by_id[i]) for ids in state['used'].values()
+                for i in ids if i in self._by_id}
         return [q for q in self.banks[bank]
-                if q['id'] not in used and self._usable(bank, q)]
+                if q['id'] not in used and self._text_key(q) not in seen
+                and self._usable(bank, q)]
 
     def _correct(self, q):
         if q['choices'] is None:
@@ -149,12 +159,14 @@ class MazeGame:
             'turn': state['turn'],
             'winner': state['winner'],
             'standings': self.standings(state) if state['phase'] == 'over' else None,
-            'question': self._question_view(state),
+            'question': self._question_view(state) if state['phase'] != 'over' else None,
         }
 
     def host_view(self, state):
         view = self.display_view(state)
         maze = state['maze']
+        view['bank'] = state['bank']
+        view['question'] = self._question_view(state)
         if maze is not None:
             view['cells'] = list(range(maze['size'] * maze['size']))
             view['doors'] = [list(d) for d in maze['doors']]
@@ -197,7 +209,12 @@ class MazeGame:
         handler(self, state, data)
         if undoable:
             state['undo'] = [snapshot]
-        elif action != 'undo':
+            if action == 'choose_door':
+                # Undoing a door keeps its question used: the TV already showed it.
+                bank, qid = state['question']['bank'], state['question']['id']
+                if qid not in snapshot['used'][bank]:
+                    snapshot['used'][bank].append(qid)
+        elif action not in KEEPS_UNDO:
             state['undo'] = []   # undo never jumps back across these
 
     def _start(self, state, data):
@@ -246,7 +263,6 @@ class MazeGame:
         if not _is_int(to) or to not in neighbours(state['maze'], here):
             raise RoomError('There is no door that way.')
         bank = state['bank']
-        used = set(state['used'][bank])
         pool = self._available(state, bank)
         reuse = None
         if not pool:

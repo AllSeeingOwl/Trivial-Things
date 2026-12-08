@@ -39,18 +39,24 @@ def tv(client, code):
 
 def test_tv_never_gets_answer_over_http(client):
     code, host, state = start(client)
-    act(client, code, host, action='start', teams=['A', 'B'], minutes=15, bank='mcq')
-    act(client, code, host, action='switch_bank', bank='open')
+    assert act(client, code, host, action='start', teams=['A', 'B'], minutes=15,
+               bank='mcq').status_code == 200
+    assert act(client, code, host, action='switch_bank', bank='open').status_code == 200
     opts = client.get(f'/api/rooms/{code}/host', headers=host).get_json()['options']
-    phone = act(client, code, host, action='choose_door', to=opts[0]['to']).get_json()
+    door = act(client, code, host, action='choose_door', to=opts[0]['to'])
+    assert door.status_code == 200
+    phone = door.get_json()
     assert phone['question']['answer'].encode() not in client.get(f'/api/rooms/{code}').data
 
 
 def test_tv_json_has_no_correct_or_judged_after_pick(client):
     code, host, _ = start(client)
-    act(client, code, host, action='start', teams=['A', 'B'], minutes=15, bank='mcq')
+    assert act(client, code, host, action='start', teams=['A', 'B'], minutes=15,
+               bank='mcq').status_code == 200
     opts = client.get(f'/api/rooms/{code}/host', headers=host).get_json()['options']
-    phone = act(client, code, host, action='choose_door', to=opts[0]['to']).get_json()
+    door = act(client, code, host, action='choose_door', to=opts[0]['to'])
+    assert door.status_code == 200
+    phone = door.get_json()
     assert phone['question']['correct'] is not None
     assert act(client, code, host, action='pick', choice=0).status_code == 200
     shown = tv(client, code).get_json()

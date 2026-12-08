@@ -465,7 +465,8 @@ def test_undo_restores_one_step(game, started):
     assert game.host_view(s)['can_undo'] is True
     play(game, s, 'undo')
     assert s['question'] is None and s['turn'] == 0
-    assert s['used']['mcq'] == [] and game.host_view(s)['banks']['mcq']['left'] == before
+    # the question was already on the TV, so it stays used
+    assert len(s['used']['mcq']) == 1 and game.host_view(s)['banks']['mcq']['left'] == before - 1
     assert game.host_view(s)['can_undo'] is False
     with pytest.raises(RoomError):
         play(game, s, 'undo')
@@ -496,12 +497,9 @@ def test_undo_after_win_restores_play(game, started):
     assert game.display_view(s)['standings'] is None
 
 
-@pytest.mark.parametrize('action,data', [('pause', {}), ('resume', {}), ('end_game', {}),
-                                          ('switch_bank', {'bank': 'open'})])
+@pytest.mark.parametrize('action,data', [('switch_bank', {'bank': 'open'})])
 def test_non_undoable_actions_clear_undo(game, action, data):
     s = _start(game)
-    if action == 'resume':
-        play(game, s, 'pause')
     answer_wrong(game, s)
     assert game.host_view(s)['can_undo'] is True
     if action == 'switch_bank':
@@ -511,6 +509,38 @@ def test_non_undoable_actions_clear_undo(game, action, data):
     assert s['undo'] == [] and game.host_view(s)['can_undo'] is False
     with pytest.raises(RoomError):
         play(game, s, 'undo')
+
+
+@pytest.mark.parametrize('action', ['pause', 'resume'])
+def test_pause_and_resume_keep_undo(game, action):
+    s = _start(game)
+    if action == 'resume':
+        play(game, s, 'pause')
+    answer_wrong(game, s)
+    play(game, s, action)
+    assert game.host_view(s)['can_undo'] is True
+
+
+def test_reveal_pause_undo_restores_the_question(game, started):
+    s = started
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    q = game.host_view(s)['question']
+    play(game, s, 'pick', choice=(q['correct'] + 1) % len(q['choices']))
+    play(game, s, 'reveal')
+    play(game, s, 'pause')
+    play(game, s, 'undo')
+    q = game.host_view(s)['question']
+    assert q['revealed'] is False and q['picked'] is not None
+    assert game.host_view(s)['clock']['paused'] is True
+
+
+def test_end_game_can_be_undone(game, started):
+    s = started
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    play(game, s, 'end_game')
+    assert s['phase'] == 'over' and game.display_view(s)['question'] is None
+    play(game, s, 'undo')
+    assert s['phase'] == 'playing' and s['question'] is not None
 
 
 def test_failed_action_keeps_undo(game, started):
@@ -626,6 +656,85 @@ def test_both_banks_out_reuses_oldest():
     assert s['used']['mcq'] == [first, second]
     _burn(g, s, 1)
     assert s['used']['mcq'] == [second, first]
+
+
+def _tv_is_safe(game, s, answer):
+    tv = game.display_view(s)
+    text = json.dumps(tv)
+    assert answer not in text
+    assert 'correct' not in text and 'judged' not in text
+    if tv['question'] is not None:
+        assert tv['question']['revealed'] is False
+        assert set(tv['question']) == {'text', 'choices', 'picked', 'door', 'revealed'}
+
+
+def test_tv_is_safe_after_undo_of_a_reveal(game, started_open):
+    s = started_open
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    answer = game.host_view(s)['question']['answer']
+    play(game, s, 'judge', right=True)
+    play(game, s, 'reveal')
+    assert answer in json.dumps(game.display_view(s))
+    play(game, s, 'undo')
+    _tv_is_safe(game, s, answer)
+
+
+def test_tv_is_safe_after_end_game_with_question_open(game, started_open):
+    s = started_open
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    answer = game.host_view(s)['question']['answer']
+    play(game, s, 'judge', right=True)
+    play(game, s, 'end_game')
+    _tv_is_safe(game, s, answer)
+    assert game.display_view(s)['question'] is None
+    assert game.host_view(s)['question']['answer'] == answer   # the phone still has it
+
+
+def test_tv_is_safe_after_new_game(game, started_open):
+    s = started_open
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    answer = game.host_view(s)['question']['answer']
+    play(game, s, 'new_game')
+    _tv_is_safe(game, s, answer)
+    assert game.display_view(s)['question'] is None and game.display_view(s)['phase'] == 'setup'
+
+
+def test_host_view_names_the_bank(game, started):
+    assert game.host_view(started)['bank'] == 'mcq'
+    assert 'bank' not in game.display_view(started)
+    play(game, started, 'switch_bank', bank='open')
+    assert game.host_view(started)['bank'] == 'open'
+
+
+def test_shared_question_text_is_never_drawn_again_after_a_switch():
+    banks = _banks()
+    banks['mcq'] = banks['mcq'][:2]
+    banks['open'] = banks['open'][:5] + [
+        {'id': 'open:shared', 'question': f'  {banks["mcq"][0]["question"].upper()} ',
+         'answer': 'x'}]
+    banks['open'][0]['question'] = banks['mcq'][1]['question']
+    g = MazeGame(banks, rng=random.Random(0))
+    s = _start(g)
+    _burn(g, s, 2)
+    assert g.host_view(s)['banks']['open']['left'] == 4       # 6 minus the two repeats
+    play(g, s, 'switch_bank', bank='open')
+    for _ in range(4):
+        play(g, s, 'choose_door', to=g.host_view(s)['options'][0]['to'])
+        play(g, s, 'judge', right=False)
+        play(g, s, 'reveal')
+        play(g, s, 'next_turn')
+    seen = {g._text_key(g._by_id[i]) for ids in s['used'].values() for i in ids}
+    assert len(seen) == 6 and len(s['used']['open']) == 4
+    assert 'open:shared' not in s['used']['open'] and 'open:0_A' not in s['used']['open']
+
+
+def test_undo_of_a_door_keeps_the_question_used_even_when_reused():
+    g = _small(2, 0)
+    s = _start(g)
+    _burn(g, s, 2)
+    play(g, s, 'choose_door', to=g.host_view(s)['options'][0]['to'])
+    play(g, s, 'undo')
+    assert len(s['used']['mcq']) == 2
 
 
 def test_tv_view_has_no_clock_or_undo(game, started):
