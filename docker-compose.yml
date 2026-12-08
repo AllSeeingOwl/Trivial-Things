@@ -98,3 +98,8 @@ services:
     environment:
       - GEMINI_API_KEY
       - TMDB_API_KEY
+
+  trivia_maze:
+    build: ./trivia_maze
+    ports:
+      - "8018:5000"

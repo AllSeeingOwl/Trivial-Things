@@ -1,10 +1,10 @@
 # Trivia and Flashcards Apps
 
-Welcome to the Trivia and Flashcards repository! This collection features fifteen interactive, web-based applications designed to help you study, run trivia nights, play educational games, or put things on a TV. Each application focuses on a unique style of learning and questioning.
+Welcome to the Trivia and Flashcards repository! This collection features sixteen interactive, web-based applications designed to help you study, run trivia nights, play educational games, or put things on a TV. Each application focuses on a unique style of learning and questioning.
 
 ## The Applications
 
-The repository is organized into fifteen distinct applications (twelve Flask, one Next.js, two static HTML pages):
+The repository is organized into sixteen distinct applications (thirteen Flask, one Next.js, two static HTML pages):
 
 ### 1. Trivia Flashcards (`trivia_flashcards/`)
 A flashcard web app perfect for classic trivia and quiz games.
@@ -91,6 +91,12 @@ Quiz buzzers on everyone's own phone. Each phone has its own sound, and only the
 *   **Limits**: games are held in memory and end after four hours with nothing happening. Up to 30 players per game and 200 games at once. Wrong codes from one address are limited to 20 every 10 minutes. Pages follow the game live through Server-Sent Events, and a reloaded page picks up where it left off.
 *   **Running**: `cd buzzer && pip install -r requirements.txt && python3 buzzer_app.py` (runs on port 5000 by default; port 8017 under `docker compose up`).
 
+### 16. Trivia Maze (`trivia_maze/`)
+Two to eight teams race through a maze on the TV. Every door is a trivia question, and the first team out wins.
+*   **Features**: The quizmaster sets up the game on their phone: team names, a 15, 30 or 60 minute game and a question bank (the multiple-choice questions or the open-answer ones). Teams take turns. The phone shows the doors the team could try; the quizmaster taps one and reads out its question. A right answer takes the team through the door; a wrong answer ends the turn and the door stays open for anyone to try later. The clock is a budget for the whole game, and **End game** shows the standings by how many doors each team still has to go to the exit. The phone warns if a question bank is too small for the maze. The multiple-choice bank is small for now.
+*   **Phone remote**: the game is run from `/host` on the quizmaster's phone and shown on the TV. See [Phone remote](#phone-remote) below.
+*   **Running**: `cd trivia_maze && python3 trivia_maze_app.py` (runs on port 5000 by default, or set `PORT`; port 8018 under `docker compose up`). See `trivia_maze/README.md`.
+
 ## Tech Stack
 
 Most applications in this repository share a similar underlying architecture, with one exception:
@@ -158,7 +164,7 @@ Each of those apps has a `tailwind.config.js` listing the files to scan. The sam
 
 ### Phone remote
 
-Trivia Flashcards, MCQ Flashcards, Sliding Rows and What The Spell can be run from the quizmaster's phone while the board is on a TV, so the room doesn't see answers early:
+Trivia Flashcards, MCQ Flashcards, Sliding Rows, What The Spell and Trivia Maze can be run from the quizmaster's phone while the board is on a TV, so the room doesn't see answers early:
 
 1. On your phone, open the app's `/host` page and tap **Start a remote**. It shows a four-letter code.
 2. On the TV, open the app and choose **Use a phone as the remote**, then type the code (or open the `/?remote=CODE` link the phone shows).
@@ -170,9 +176,10 @@ Trivia Flashcards, MCQ Flashcards, Sliding Rows and What The Spell can be run fr
 | MCQ Flashcards | the question and its choices | which choice is right; tap the team's pick, then Show answer on TV |
 | Sliding Rows | each row once you show it | every question and answer; Show question / Show answer per row, Next chain |
 | What The Spell | which tile is chosen | the word and its spelling; Show on TV (each remote also shuffles the grid) |
+| Trivia Maze | the maze, each team's marker, whose turn it is and the question | game setup, the door buttons, the answer and Right / Wrong; Show on TV, the clock, Undo, End game |
 
 The server never sends the TV an answer before it's shown, so it can't be read from the TV's page either, and only the phone that started the remote can control it. Skip, Eliminate, Reset and finished chains update the same used/unused state as the board's own buttons. Remotes live in each app's memory and end after 12 idle hours or a restart.
 
-The shared code is in `shared/remote/` (server, TV and phone scripts, styles and template partials) and is copied into the flashcard apps by `python3 tools/sync_shared.py`; What The Spell keeps its own earlier version. Each app adds a small *game* class that decides what the TV may see. On the TV the boards are written for older smart-TV browsers and checked with `npm run check:tv` in `tools/frontend` (see "Smart TVs" in `what_the_spell/README.md` for TVs without a browser).
+The shared code is in `shared/remote/` (server, TV and phone scripts, styles and template partials) and is copied into the flashcard apps and Trivia Maze by `python3 tools/sync_shared.py`; What The Spell keeps its own earlier version. The same script copies the two question files (`mcq_flashcards/MCQ Questions.csv` and `trivia_flashcards/Questions & All That.csv`) into `trivia_maze/banks/`. Each app adds a small *game* class that decides what the TV may see. On the TV the boards are written for older smart-TV browsers and checked with `npm run check:tv` in `tools/frontend` (see "Smart TVs" in `what_the_spell/README.md` for TVs without a browser).
 
 *Note: Ensure you are running each application from within its respective directory so that it can locate its associated data files and dependencies correctly.*

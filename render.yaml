@@ -143,3 +143,10 @@ services:
         sync: false
       - key: TMDB_API_KEY
         sync: false
+
+  - type: web
+    name: trivial-things-trivia-maze
+    env: docker
+    dockerContext: trivia_maze
+    dockerfilePath: trivia_maze/Dockerfile
+    plan: free
