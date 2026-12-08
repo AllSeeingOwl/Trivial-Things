@@ -47,7 +47,6 @@ QUIZ_NIGHT_APPS = [
     "sliding_rows_flashcards",
     "trivia_flashcards",
     "trivia_maze",
-    "trivia_maze",
     "tv_link",
     "what_the_spell",
     "where_in_the_world",
@@ -57,7 +56,6 @@ REMOTE_APPS = [
     "mcq_flashcards",
     "sliding_rows_flashcards",
     "trivia_flashcards",
-    "trivia_maze",
     "trivia_maze",
 ]
 
