@@ -14,6 +14,7 @@
 
     let state = null;
     let switchTo = null;          // bank key offered after a run-out error
+    let currentBank = null;       // bank in play, as far as this phone knows (null after a reload)
     let clockBase = null;         // { remaining, at, paused } from the last state
     let ticker = null;
 
@@ -271,7 +272,7 @@
         if (q) renderQuestion(q);
 
         // Run-out: offer the other bank until it's taken up or a question opens.
-        if (q) switchTo = null;
+        if (q || switchTo === currentBank) switchTo = null;
         $('mz-switch-card').hidden = !switchTo;
         if (switchTo && s.banks[switchTo]) $('mz-switch-btn').textContent = `Switch to ${s.banks[switchTo].label}`;
 
@@ -370,9 +371,30 @@
 
     // --- events -------------------------------------------------------------------------
 
+    // One action at a time: while one waits for its answer, further taps are ignored (so a
+    // double tap can't send a second action or flip an mcq pick back) and the buttons dim.
+    let busy = false;
+
     async function send(action, data) {
-        const result = await RemoteHost.act(action, data);
-        if (result === null) {
+        if (busy) return null;
+        busy = true;
+        $('host-live').classList.add('is-busy');
+        $('host-live').setAttribute('aria-busy', 'true');
+        let result = null;
+        try {
+            result = await RemoteHost.act(action, data);
+        } finally {
+            busy = false;
+            $('host-live').classList.remove('is-busy');
+            $('host-live').removeAttribute('aria-busy');
+        }
+        if (result !== null) {
+            // host_view doesn't name the bank in play, so it is tracked from what this phone sent.
+            if (action === 'start' || action === 'switch_bank') currentBank = data.bank;
+            else if (action === 'new_game') currentBank = null;
+            // Any action that goes through takes the run-out offer away; a door tap brings it back.
+            if (switchTo) { switchTo = null; render(result); }
+        } else {
             const msg = $('host-message').textContent;
             const m = RUN_OUT.exec(msg);
             if (m && state) {
@@ -425,7 +447,7 @@
     $('mz-switch-btn').addEventListener('click', async () => {
         if (!switchTo) return;
         const bank = switchTo;
-        if (await send('switch_bank', { bank })) { switchTo = null; render(state); }
+        await send('switch_bank', { bank });
     });
     $('mz-pause-btn').addEventListener('click', () => {
         if (state && state.clock) send(state.clock.paused ? 'resume' : 'pause');

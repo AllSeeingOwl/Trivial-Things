@@ -136,3 +136,6 @@
 .mz-standings li { padding: 0.5em 0.8em; background: var(--qn-surface-2); border-radius: var(--qn-radius-sm);
     border-left: 6px solid var(--team); overflow-wrap: anywhere; }
 .mz-standings li.is-winner { box-shadow: 0 0 0 2px var(--team); }
+
+/* While an action waits for the server, the controls are dimmed and don't take taps. */
+#host-live.is-busy button:not(#host-end-btn) { opacity: 0.6; pointer-events: none; }
