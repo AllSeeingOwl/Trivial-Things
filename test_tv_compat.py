@@ -19,12 +19,14 @@ BOARD_JS = [(ROOT / "what_the_spell" / "static" / "js" / name) for name in ("scr
     ROOT / "shared" / "remote" / "remote-follow.js",
 ] + [ROOT / app / "static" / "js" / "remote-tv.js" for app in ("trivia_flashcards", "mcq_flashcards", "sliding_rows_flashcards")] + [
     ROOT / "tv_link" / "static" / "js" / "tv.js",
+    ROOT / "trivia_maze" / "static" / "js" / "remote-tv.js",
 ]
 REMOTE_TV_CSS = {
     path.relative_to(ROOT).as_posix(): css_without_comments(path)
     for path in [ROOT / "shared" / "remote" / "remote.css"] + [
         ROOT / app / "static" / "css" / "remote-view.css"
-        for app in ("trivia_flashcards", "mcq_flashcards", "sliding_rows_flashcards")]
+        for app in ("trivia_flashcards", "mcq_flashcards", "sliding_rows_flashcards")] + [
+        ROOT / "trivia_maze" / "static" / "css" / "maze-tv.css"]
 }
 
 

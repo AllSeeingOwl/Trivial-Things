@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz-night.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/remote.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/maze-tv.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/portal-nav.css') }}">
 </head>
 <body class="quiz-night">
@@ -14,15 +15,31 @@
 
     <header>
         <h1>Trivia Maze</h1>
+        <p class="mz-intro">Teams race through a hidden maze on this screen, answering a question at every door.</p>
     </header>
 
     {% include '_remote_connect.html' %}
 
     <main id="main-content" tabindex="-1">
-        <!-- Filled in while this screen follows a phone remote. -->
-        <section id="remote-view" class="remote-view" hidden aria-label="Trivia Maze"></section>
+        <!-- Filled by remote-tv.js while this screen follows a phone remote. -->
+        <section id="remote-view" class="remote-view mz-view" hidden aria-label="Trivia Maze">
+            <div class="mz-board-wrap">
+                <svg id="mz-board" class="mz-board" role="img" aria-label="The maze"></svg>
+            </div>
+            <div class="mz-panel">
+                <p id="mz-turn" class="mz-turn" aria-live="polite"></p>
+                <div id="mz-question" class="mz-question" hidden>
+                    <p id="mz-question-text" class="mz-question-text"></p>
+                    <ol id="mz-choices" class="mz-choices"></ol>
+                </div>
+                <p id="mz-result" class="mz-result" aria-live="polite"></p>
+                <ol id="mz-standings" class="mz-standings" hidden></ol>
+                <ul id="mz-teams" class="mz-teams" hidden aria-label="Teams"></ul>
+            </div>
+        </section>
     </main>
 
     <script src="{{ url_for('static', filename='js/remote-follow.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/remote-tv.js') }}"></script>
 </body>
 </html>
