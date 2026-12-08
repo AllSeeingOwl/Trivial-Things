@@ -80,6 +80,7 @@ main { width: 100%; display: flex; flex-direction: column; align-items: center; 
 }
 .mz-marker { fill: #fff; fill: var(--team); stroke: var(--qn-bg); stroke-width: 3; }
 .mz-marker.is-turn { stroke: #fff; stroke-width: 5; }
+.mz-marker-num { fill: #0b0f18; fill: var(--qn-ink); font-family: var(--qn-font); font-weight: 700; }
 
 /* Whose turn, the question and what happened. */
 .mz-turn { font-size: 5.4vh; font-weight: 700; line-height: 1.15; margin: 0 0 2vh; word-wrap: break-word; }
@@ -144,10 +145,15 @@ main { width: 100%; display: flex; flex-direction: column; align-items: center; 
 .mz-dot {
     flex: none;
     display: inline-block;
-    width: 1em;
-    height: 1em;
+    width: 1.3em;
+    height: 1.3em;
+    line-height: 1.3em;
     margin-right: 0.5em;
     border-radius: 50%;
+    text-align: center;
+    font-size: 0.85em;
+    color: #0b0f18;
+    color: var(--qn-ink);
     background: #fff;
     background: var(--team);
 }

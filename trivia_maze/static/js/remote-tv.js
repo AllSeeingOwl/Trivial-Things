@@ -173,12 +173,12 @@
         var cols = Math.min(n, 4);
         var rows = Math.ceil(n / cols);
         var labelled = cell === state.start || cell === state.exit;
-        var top = labelled ? 44 : 8;
+        var top = labelled ? 42 : 8;
         var height = UNIT - 6 - top;
-        var stepX = (UNIT - 8) / cols;
+        var stepX = (UNIT - 4) / cols;
         var stepY = height / rows;
-        var r = Math.min(24, stepX / 2 - 2, stepY / 2 - 2);
-        var left = (cell % size) * UNIT + 4;
+        var r = Math.max(Math.min(24, stepX / 2 - 1, stepY / 2 - 1), 6);
+        var left = (cell % size) * UNIT + 2;
         var y0 = Math.floor(cell / size) * UNIT + top;
         for (var k = 0; k < n; k++) {
             var idx = teamIndexes[k];
@@ -188,12 +188,13 @@
             var offset = (cols - inRow) * stepX / 2;   // centre a short last row
             var cls = 'mz-marker team-' + team.colour;
             if (state.phase === 'playing' && idx === state.turn) cls += ' is-turn';
-            svg('circle', {
-                cx: left + offset + stepX * (k % cols) + stepX / 2,
-                cy: y0 + stepY * row + stepY / 2,
-                r: Math.max(r, 6),
-                'class': cls
-            }, parent);
+            var cx = left + offset + stepX * (k % cols) + stepX / 2;
+            var cy = y0 + stepY * row + stepY / 2;
+            svg('circle', { cx: cx, cy: cy, r: r, 'class': cls }, parent);
+            // The team's number, so teams aren't told apart by colour alone.
+            var num = svg('text', { x: cx, y: cy + r * 0.5, 'font-size': Math.round(r * 1.45),
+                'class': 'mz-marker-num', 'text-anchor': 'middle' }, parent);
+            num.textContent = String(idx + 1);
         }
     }
 
@@ -210,7 +211,7 @@
 
         if (!q) {
             box.hidden = true;
-            if (team) setText(result, [teamSpan(team, team.name), ' is choosing a door.']);
+            if (team) result.textContent = 'Choosing a door.';
             else result.textContent = '';
             return;
         }
@@ -226,8 +227,8 @@
             if (q.picked === i) cls += ' is-picked';
             if (q.revealed && choices[i] === q.answer) cls += ' is-correct';
             if (q.revealed && q.picked === i) {
-                cls += q.right ? ' is-right' : ' is-wrong';
-                mark = q.right ? ' ✓' : ' ✗';
+                if (!q.right) cls += ' is-wrong';
+                mark = q.right ? ' \u2713' : ' \u2717';
             }
             item.className = cls;
             var letter = document.createElement('span');
@@ -244,10 +245,10 @@
         if (q.revealed) {
             if (q.right) {
                 result.className = 'mz-result is-right';
-                setText(result, ['✓ Correct! ', teamSpan(team, team.name), ' moves through.']);
+                result.textContent = '\u2713 Correct! Through the door.';
             } else {
                 result.className = 'mz-result is-wrong';
-                result.textContent = '✗ Not this time. The answer was ' + q.answer + '.';
+                result.textContent = '\u2717 Not this time. The answer was ' + q.answer + '.';
             }
         } else if (q.choices) {
             result.textContent = q.picked === null || q.picked === undefined
@@ -267,6 +268,7 @@
             item.className = 'team-' + state.teams[i].colour + (i === state.turn ? ' is-turn' : '');
             var dot = document.createElement('span');
             dot.className = 'mz-dot';
+            dot.textContent = String(i + 1);
             item.appendChild(dot);
             item.appendChild(document.createTextNode(state.teams[i].name));
             list.appendChild(item);
@@ -284,7 +286,7 @@
             item.className = 'team-' + row.colour + (row.escaped ? ' is-winner' : '');
             var where = row.escaped ? 'escaped!'
                 : row.doors_left + (row.doors_left === 1 ? ' door' : ' doors') + ' from the exit';
-            setText(item, [teamSpan(row, row.place + '. ' + row.name), ' — ' + where]);
+            setText(item, [teamSpan(row, row.place + '. ' + row.name), ' \u2014 ' + where]);
             list.appendChild(item);
         }
     }
@@ -313,7 +315,7 @@
             byId('mz-result').textContent = '';
         } else {
             var team = state.teams[state.turn];
-            setText(turn, [teamSpan(team, team.name + "'s turn")]);
+            setText(turn, ['Your turn: ', teamSpan(team, team.name)]);
             showQuestion(state);
         }
         showTeams(state);
