@@ -85,21 +85,38 @@ The quizmaster picked option 1.
   locked: trying it again on a later turn draws a new question.
 - The first team to reach the exit wins. Everyone's marker is always visible, so the room
   can see who is ahead.
+- **The chosen length is a time budget, not a promise that someone escapes.** The phone
+  shows a clock counting down from the chosen length. When it reaches zero, the phone
+  prompts "Time's up" and the quizmaster ends the game, either straight away or after
+  finishing the current question. If a team reaches the exit before then, the game ends
+  with that team as the winner.
+- When the game ends, the TV shows the standings: teams that escaped first, in the order
+  they did, then the rest ranked by how many doors they still are from the exit (fewest
+  first). Teams the same distance away share a place.
 - Each question is used at most once per game, so nobody gains from hearing an answer that
   was given to another team.
 
 ### Game length and maze size
 
-- The quizmaster picks a length (about 15, 30 or 60 minutes) and the number of teams. The
-  app picks the maze size from both and shows a rough estimate on the phone before
-  starting (for example "~15 min with 4 teams").
-- Guide sizes for about 4 teams: Small ≈ 5×5 rooms with a short route and few dead ends,
-  Medium ≈ 7×7 with some dead ends, Large ≈ 9×9 with real backtracking.
-- A fresh maze is generated for every game.
+- The quizmaster picks a length (15, 30 or 60 minutes) and the number of teams. The app
+  picks the maze size from both.
+- Sizes are kept big enough to feel like a maze. Because the length is a budget, it's
+  expected that most games end on the clock with standings rather than with an escape.
+  Guide sizes for about 4 teams: 15 min ≈ 5×5 rooms with few dead ends, 30 min ≈ 7×7 with
+  some dead ends, 60 min ≈ 9×9 with real backtracking. With more teams, each team gets
+  fewer turns, so the maze shrinks a step. The aim is that the leading team gets close to
+  the exit around the time the clock runs out, so the race is tense at the end.
+- Start and exit are in opposite corners. A fresh maze is generated for every game.
 
 ### Question banks
 
-- The bank is chosen per game on the phone. **Multiple choice is the default.**
+- The bank is chosen per game on the phone. **Multiple choice is the default.** The
+  multiple-choice bank is small today (about 7 questions), and the quizmaster plans to
+  grow it.
+- **Setup warns when a bank is too small.** From the length chosen, the app estimates
+  how many questions the game needs (about 2 a minute, so ~30 for 15 minutes). If the
+  chosen bank has fewer, the setup screen says so, gives both numbers, and suggests the
+  open-answer bank. The quizmaster can still start the game.
   - **Multiple choice** (`mcq_flashcards/MCQ Questions.csv`: Question, Correct Answer,
     Wrong 1–3, USED): the TV shows the question and four shuffled choices labelled A–D.
     The team calls a letter, the quizmaster taps it on the phone, then reveals. The TV
@@ -138,7 +155,7 @@ The quizmaster picked option 1.
 - Several teams can share a room. Markers sit side by side.
 - A team may choose any doorway out of its current room, including going back the way it
   came.
-- If the chosen bank runs out mid-game, the phone tells the quizmaster and offers to
+- If the chosen bank runs out mid-game anyway, the phone tells the quizmaster and offers to
   continue with the other bank. If both run out, questions repeat, least-recently used
   first.
 - The phone has an **Undo last** button for a mis-tapped Right/Wrong or door, covering
@@ -146,6 +163,9 @@ The quizmaster picked option 1.
 - The phone has **End game**, which shows the standings on the TV, ranked by finishing
   order and then by how many doors each team still is from the exit.
 - There's no question timer. The quizmaster controls the pace.
+- The game clock is on the phone only, as agreed. The TV doesn't show it. The clock can be
+  paused (for a break or a dispute) and keeps running across phone reloads, because it
+  lives in the room state on the server.
 - Local port 8018 in `docker-compose.yml`. A Render service `trivial-things-trivia-maze`
   and a portal card. The app is added to the PORTAL_NAV, QUIZ_NIGHT and REMOTE groups in
   `tools/sync_shared.py`.
