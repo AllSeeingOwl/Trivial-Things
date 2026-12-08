@@ -1,0 +1,176 @@
+/* Trivia Maze: the TV page. Loaded after style.css. There is no standalone board: on its own
+   the page shows a heading, a line about the game and the "Use a phone" button; while it
+   follows the quizmaster's phone it shows the maze, the question and the standings.
+   Kept within the older-TV baseline (tools/frontend `npm run check:tv`): flexbox with margins,
+   no grid or flex gap, sizes from vh so it reads across a room. */
+
+body.quiz-night {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    --portal-nav-inset: 20px; /* matches the padding, so the portal bar spans the page */
+}
+main { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.mz-intro { font-size: var(--qn-step-1); color: var(--qn-muted); margin: 0 0 1.2em; }
+
+/* Team colours: bright, and far apart from each other on the dark stage. */
+.team-blue { --team: #60a5fa; }
+.team-orange { --team: #fb923c; }
+.team-green { --team: #a3e635; }
+.team-pink { --team: #f472b6; }
+.team-yellow { --team: #fde047; }
+.team-purple { --team: #c084fc; }
+.team-teal { --team: #2dd4bf; }
+.team-red { --team: #f87171; }
+.mz-team { color: #fff; color: var(--team); font-weight: 700; }
+
+/* ---- Following a phone remote ---- */
+.remote-on .mz-intro { display: none; }
+.remote-on header h1 { font-size: 4.2vh; margin: 0 0 0.3em; }
+.remote-on header h1::after { display: none; }
+.remote-on .remote-connect { margin-bottom: 1.5vh; }
+.remote-on main > #remote-view { display: flex; }
+
+.mz-view {
+    width: 100%;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+}
+.mz-board-wrap { flex: none; margin-right: 3vw; }
+.mz-board { display: block; width: 76vh; height: 76vh; }
+.mz-panel {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 60rem;
+    display: flex;
+    flex-direction: column;
+}
+.mz-panel [hidden] { display: none; }
+
+/* Before the game: just the waiting message, centred. */
+.mz-view.is-setup { align-items: center; justify-content: center; min-height: 60vh; text-align: center; }
+.mz-view.is-setup .mz-board-wrap { display: none; }
+.mz-view.is-setup .mz-turn { font-size: 5vh; color: var(--qn-muted); }
+
+/* The maze. Fills and strokes come from here, never from style attributes. */
+.mz-floor { fill: #2a3552; }
+.mz-floor.is-start { fill: #24405e; }
+.mz-floor.is-exit { fill: #1f4d3f; }
+.mz-unknown { fill: #070a12; stroke: #1b2236; stroke-width: 2; }
+.mz-unknown-mark { fill: #2b3550; font-family: var(--qn-font); font-size: 40px; font-weight: 700; }
+.mz-wall { stroke: #e2e8f0; stroke-width: 8; stroke-linecap: square; }
+.mz-jamb { stroke: #94a3b8; stroke-width: 4; stroke-linecap: round; }
+.mz-door-active { stroke: var(--qn-accent); stroke-width: 14; stroke-linecap: round; }
+.mz-door-active.is-right { stroke: var(--qn-correct); }
+.mz-door-active.is-wrong { stroke: var(--qn-wrong); }
+.mz-label {
+    fill: var(--qn-text);
+    font-family: var(--qn-font);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.mz-marker { fill: #fff; fill: var(--team); stroke: var(--qn-bg); stroke-width: 3; }
+.mz-marker.is-turn { stroke: #fff; stroke-width: 5; }
+.mz-marker-num { fill: #0b0f18; fill: var(--qn-ink); font-family: var(--qn-font); font-weight: 700; }
+
+/* Whose turn, the question and what happened. */
+.mz-turn { font-size: 5.4vh; font-weight: 700; line-height: 1.15; margin: 0 0 2vh; word-wrap: break-word; }
+.mz-question {
+    background: var(--qn-surface);
+    border: 2px solid var(--qn-line);
+    border-top: 8px solid var(--qn-accent);
+    border-radius: var(--qn-radius);
+    padding: 2.4vh 1.8vw;
+    margin: 0 0 2vh;
+}
+.mz-question-text { font-size: 4.4vh; font-weight: 700; line-height: 1.2; margin: 0; word-wrap: break-word; }
+.mz-choices { list-style: none; margin: 2vh 0 0; padding: 0; }
+.mz-choice {
+    display: flex;
+    align-items: center;
+    margin: 0 0 1vh;
+    padding: 0.9vh 1vw;
+    font-size: 3.3vh;
+    font-weight: 700;
+    background: var(--qn-surface-2);
+    border: 3px solid var(--qn-line);
+    border-radius: var(--qn-radius-sm);
+    word-wrap: break-word;
+}
+.mz-choice:last-child { margin-bottom: 0; }
+.mz-choice-text { min-width: 0; }
+.mz-letter {
+    flex: none;
+    display: inline-block;
+    width: 1.6em;
+    height: 1.6em;
+    line-height: 1.6em;
+    margin-right: 0.6em;
+    border-radius: 50%;
+    text-align: center;
+    background: var(--qn-bg);
+    color: var(--qn-accent);
+    font-size: 0.8em;
+}
+.mz-choice.is-picked { border-color: var(--qn-accent); box-shadow: 0 0 0 3px var(--qn-accent); }
+.mz-choice.is-correct { background: var(--qn-correct); border-color: var(--qn-correct); color: var(--qn-ink); }
+.mz-choice.is-wrong { background: var(--qn-wrong); border-color: var(--qn-wrong); color: var(--qn-ink); }
+.mz-choice.is-correct .mz-letter, .mz-choice.is-wrong .mz-letter { background: var(--qn-ink); color: var(--qn-text); }
+.mz-result { font-size: 4.2vh; font-weight: 700; line-height: 1.2; color: var(--qn-muted); margin: 0 0 2vh; min-height: 1.2em; }
+.mz-result.is-right { color: var(--qn-correct); }
+.mz-result.is-wrong { color: var(--qn-wrong); }
+
+/* Who is playing, with their colours. */
+.mz-teams { list-style: none; margin: 1vh 0 0; padding: 0; display: flex; flex-wrap: wrap; }
+.mz-teams li {
+    display: flex;
+    align-items: center;
+    margin: 0 1vw 1vh 0;
+    padding: 0.4vh 0.9vw;
+    font-size: 2.6vh;
+    font-weight: 700;
+    border: 3px solid transparent;
+    border-radius: 999px;
+}
+.mz-teams li.is-turn { border-color: #fff; border-color: var(--team); }
+.mz-dot {
+    flex: none;
+    display: inline-block;
+    width: 1.3em;
+    height: 1.3em;
+    line-height: 1.3em;
+    margin-right: 0.5em;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 0.85em;
+    color: #0b0f18;
+    color: var(--qn-ink);
+    background: #fff;
+    background: var(--team);
+}
+
+/* Final standings, winner first. */
+.mz-standings { list-style: none; margin: 0; padding: 0; }
+.mz-standings li {
+    margin: 0 0 1.2vh;
+    padding: 1vh 1.4vw;
+    font-size: 3.6vh;
+    line-height: 1.2;
+    font-weight: 700;
+    background: var(--qn-surface);
+    border-left: 10px solid #fff;
+    border-left-color: var(--team);
+    border-radius: var(--qn-radius-sm);
+    word-wrap: break-word;
+}
+.mz-standings li.is-winner { background: var(--qn-surface-2); font-size: 4.6vh; }
+.mz-view.is-over .mz-result { display: none; }

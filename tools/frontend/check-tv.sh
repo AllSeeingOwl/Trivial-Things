@@ -3,6 +3,7 @@
 #   - What The Spell's board
 #   - the Trivia, MCQ and Sliding Rows boards while they follow a phone remote
 #   - TV Link's TV page
+#   - Trivia Maze's TV page
 # Scripts must be ES5 and use only APIs those browsers have; stylesheets may only use newer
 # features with a fallback (see ALLOWED in doiuse-check.mjs).
 set -euo pipefail
@@ -17,6 +18,7 @@ JS=(
   mcq_flashcards/static/js/remote-tv.js
   sliding_rows_flashcards/static/js/remote-tv.js
   tv_link/static/js/tv.js
+  trivia_maze/static/js/remote-tv.js
 )
 CSS=(
   shared/quiz_night/quiz-night.css
@@ -28,6 +30,7 @@ CSS=(
   sliding_rows_flashcards/static/css/remote-view.css
   tv_link/static/css/style.css
   tv_link/static/css/tv.css
+  trivia_maze/static/css/maze-tv.css
 )
 
 npx es-check es5 "${JS[@]/#/$ROOT/}"

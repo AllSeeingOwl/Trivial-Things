@@ -35,6 +35,7 @@
 [data-app="calendar"]   { --app: #fca5a5; }
 [data-app="rhrn"]       { --app: #e5e7eb; }
 [data-app="whovian"]    { --app: #7ea8ff; }
+[data-app="maze"]       { --app: #d4a373; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
