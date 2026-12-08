@@ -4,7 +4,7 @@ import random
 import pytest
 
 from game import TEAM_COLOURS, MazeGame
-from maze import neighbours
+from maze import distances, neighbours
 from remote import RoomError
 
 
@@ -340,18 +340,6 @@ def test_no_question_repeats_in_a_game(game, started):     # 40 turns, all ids i
     assert len(s['used']['mcq']) == 40 and len(set(s['used']['mcq'])) == 40
 
 
-def test_running_out_of_questions_is_refused():
-    g = MazeGame({'mcq': _banks()['mcq'][:2], 'open': []}, rng=random.Random(0))
-    s = g.new_state()
-    g.act(s, 'start', {'teams': ['A', 'B'], 'minutes': 15, 'bank': 'mcq'})
-    for _ in range(2):
-        answer_wrong(g, s)
-        play(g, s, 'next_turn')
-    with pytest.raises(RoomError):
-        play(g, s, 'choose_door', to=g.host_view(s)['options'][0]['to'])
-    assert s['question'] is None
-
-
 def test_new_game_resets(game, started):
     answer_right(game, started)
     play(game, started, 'new_game')
@@ -417,5 +405,273 @@ def test_host_view_keys(game, started):
     host = game.host_view(s)
     assert set(host['question']) >= {'text', 'choices', 'picked', 'door', 'revealed',
                                       'answer', 'correct', 'judged'}
-    assert host['clock'] is None and host['can_undo'] is False
+    assert host['clock'] == {'remaining': 900, 'paused': False, 'time_up': False}
+    assert host['can_undo'] is True
     json.dumps(host)
+
+
+# --- clock, undo, standings, running out -------------------------------------------------
+
+@pytest.fixture
+def t():
+    return [1000.0]
+
+
+@pytest.fixture
+def game_t(t):
+    return MazeGame(_banks(), now=lambda: t[0], rng=random.Random(0))
+
+
+def _remaining(g, s):
+    return g.host_view(s)['clock']['remaining']
+
+
+def test_clock_counts_down_and_flags_time_up(game_t, t):
+    s = _start(game_t)
+    assert s['clock'] == {'duration': 900, 'started': 1000.0, 'banked': 0}
+    t[0] += 60
+    assert _remaining(game_t, s) == 840
+    assert game_t.host_view(s)['clock'] == {'remaining': 840, 'paused': False, 'time_up': False}
+    t[0] += 900
+    assert game_t.host_view(s)['clock'] == {'remaining': 0, 'paused': False, 'time_up': True}
+
+
+def test_clock_pause_resume(game_t, t):
+    s = _start(game_t)
+    t[0] += 60
+    play(game_t, s, 'pause')
+    t[0] += 500
+    assert _remaining(game_t, s) == 840 and game_t.host_view(s)['clock']['paused'] is True
+    with pytest.raises(RoomError):
+        play(game_t, s, 'pause')
+    play(game_t, s, 'resume')
+    with pytest.raises(RoomError):
+        play(game_t, s, 'resume')
+    t[0] += 40
+    assert _remaining(game_t, s) == 800
+
+
+def test_pause_resume_only_while_playing(game):
+    s = game.new_state()
+    for a in ('pause', 'resume', 'end_game', 'undo', 'switch_bank'):
+        with pytest.raises(RoomError):
+            play(game, s, a, bank='open')
+
+
+def test_undo_restores_one_step(game, started):
+    s = started
+    before = game.host_view(s)['banks']['mcq']['left']
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    assert game.host_view(s)['can_undo'] is True
+    play(game, s, 'undo')
+    assert s['question'] is None and s['turn'] == 0
+    assert s['used']['mcq'] == [] and game.host_view(s)['banks']['mcq']['left'] == before
+    assert game.host_view(s)['can_undo'] is False
+    with pytest.raises(RoomError):
+        play(game, s, 'undo')
+
+
+def test_undo_keeps_the_clock(game_t, t):
+    s = _start(game_t)
+    play(game_t, s, 'choose_door', to=game_t.host_view(s)['options'][0]['to'])
+    t[0] += 100
+    play(game_t, s, 'undo')
+    assert _remaining(game_t, s) == 800
+
+
+def test_undo_after_win_restores_play(game, started):
+    s = started
+    ex = s['maze']['exit']
+    near = neighbours(s['maze'], ex)[0]
+    s['teams'][0]['cell'] = near
+    play(game, s, 'choose_door', to=ex)
+    play(game, s, 'pick', choice=game.host_view(s)['question']['correct'])
+    play(game, s, 'reveal')
+    assert s['phase'] == 'over'
+    play(game, s, 'undo')
+    assert s['phase'] == 'playing' and s['winner'] is None
+    assert s['teams'][0]['cell'] == near and ex not in s['visited']
+    q = game.host_view(s)['question']
+    assert q['revealed'] is False and q['picked'] == q['correct']
+    assert game.display_view(s)['standings'] is None
+
+
+@pytest.mark.parametrize('action,data', [('pause', {}), ('resume', {}), ('end_game', {}),
+                                          ('switch_bank', {'bank': 'open'})])
+def test_non_undoable_actions_clear_undo(game, action, data):
+    s = _start(game)
+    if action == 'resume':
+        play(game, s, 'pause')
+    answer_wrong(game, s)
+    assert game.host_view(s)['can_undo'] is True
+    if action == 'switch_bank':
+        play(game, s, 'next_turn')
+        assert s['undo']
+    play(game, s, action, **data)
+    assert s['undo'] == [] and game.host_view(s)['can_undo'] is False
+    with pytest.raises(RoomError):
+        play(game, s, 'undo')
+
+
+def test_failed_action_keeps_undo(game, started):
+    s = started
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    with pytest.raises(RoomError):
+        play(game, s, 'next_turn')
+    assert game.host_view(s)['can_undo'] is True
+
+
+def test_new_game_clears_clock_and_undo(game, started):
+    answer_right(game, started)
+    play(game, started, 'new_game')
+    assert started['clock'] is None and started['undo'] == []
+
+
+def _team_distances(game, s, doors):
+    d = distances(s['maze'], s['maze']['exit'])
+    by = {}
+    for cell, n in d.items():
+        by.setdefault(n, cell)
+    for team, n in zip(s['teams'], doors):
+        team['cell'] = by[n]
+
+
+def test_end_game_and_standings(game):
+    s = _start(game, teams=['A', 'B', 'C', 'D'])
+    _team_distances(game, s, [3, 1, 1, 5])
+    assert game.display_view(s)['standings'] is None and game.host_view(s)['standings'] is None
+    play(game, s, 'end_game')
+    assert s['phase'] == 'over' and s['winner'] is None
+    for view in (game.display_view(s), game.host_view(s)):
+        st = view['standings']
+        assert [r['place'] for r in st] == [1, 1, 3, 4]
+        assert [r['doors_left'] for r in st] == [1, 1, 3, 5]
+        assert [r['name'] for r in st] == ['B', 'C', 'A', 'D']
+        assert not any(r['escaped'] for r in st)
+        assert set(st[0]) == {'name', 'colour', 'place', 'doors_left', 'escaped'}
+    json.dumps(game.display_view(s))
+    with pytest.raises(RoomError):
+        play(game, s, 'end_game')
+    with pytest.raises(RoomError):
+        play(game, s, 'pause')
+
+
+def test_winner_heads_standings(game, started):
+    s = started
+    s['teams'][1]['cell'] = neighbours(s['maze'], s['maze']['exit'])[0]
+    s['turn'] = 1
+    ex = s['maze']['exit']
+    play(game, s, 'choose_door', to=ex)
+    play(game, s, 'pick', choice=game.host_view(s)['question']['correct'])
+    play(game, s, 'reveal')
+    st = game.display_view(s)['standings']
+    assert st[0]['name'] == 'Foxes' and st[0]['escaped'] is True
+    assert st[0]['doors_left'] == 0 and st[0]['place'] == 1
+    assert st[1]['name'] == 'Owls' and st[1]['escaped'] is False and st[1]['place'] == 2
+    assert st[1]['doors_left'] == distances(s['maze'], ex)[0]
+
+
+def _small(mcq, opn):
+    return MazeGame({'mcq': _banks()['mcq'][:mcq], 'open': _banks()['open'][:opn]},
+                    rng=random.Random(0))
+
+
+def _burn(g, s, n):
+    for _ in range(n):
+        answer_wrong(g, s)
+        play(g, s, 'next_turn')
+
+
+def test_bank_runs_out_offers_switch():
+    g = _small(2, 50)
+    s = _start(g)
+    _burn(g, s, 2)
+    to = g.host_view(s)['options'][0]['to']
+    with pytest.raises(RoomError, match='Open answer') as e:
+        play(g, s, 'choose_door', to=to)
+    assert str(e.value) == ('The Multiple choice questions have run out. '
+                            'Switch to Open answer to keep going.')
+    assert s['question'] is None
+    with pytest.raises(RoomError):
+        play(g, s, 'switch_bank', bank='mcq')              # already on it
+    play(g, s, 'switch_bank', bank='open')
+    play(g, s, 'choose_door', to=to)
+    assert s['question']['bank'] == 'open'
+    with pytest.raises(RoomError):
+        play(g, s, 'switch_bank', bank='mcq')              # question open
+
+
+def test_switch_bank_validation(game, started):
+    for bad in (None, 1, ['open'], 'pictures', {}, True):
+        with pytest.raises(RoomError):
+            game.act(started, 'switch_bank', {'bank': bad})
+    with pytest.raises(RoomError):
+        game.act(started, 'switch_bank', {})
+    g = _small(50, 0)
+    s = _start(g)
+    with pytest.raises(RoomError):
+        play(g, s, 'switch_bank', bank='open')             # nothing left there
+    assert s['bank'] == 'mcq'
+
+
+def test_both_banks_out_reuses_oldest():
+    g = _small(2, 0)
+    s = _start(g)
+    _burn(g, s, 2)
+    first, second = s['used']['mcq']
+    play(g, s, 'choose_door', to=g.host_view(s)['options'][0]['to'])
+    assert s['question']['id'] == first
+    assert s['used']['mcq'] == [second, first]
+    play(g, s, 'undo')
+    assert s['used']['mcq'] == [first, second]
+    _burn(g, s, 1)
+    assert s['used']['mcq'] == [second, first]
+
+
+def test_tv_view_has_no_clock_or_undo(game, started):
+    play(game, started, 'choose_door', to=game.host_view(started)['options'][0]['to'])
+    tv = game.display_view(started)
+    assert 'clock' not in tv and 'can_undo' not in tv and 'undo' not in tv
+    assert set(tv) == {'phase', 'size', 'start', 'exit', 'cells', 'doors', 'teams', 'turn',
+                       'winner', 'standings', 'question'}
+
+
+# --- multiple choice answer checking -----------------------------------------------------
+
+def _dupe_game(choices, answer='Paris', n=1):
+    qs = [{'id': f'mcq:{i}', 'question': f'Q{i}?', 'answer': answer, 'choices': list(choices)}
+          for i in range(n)]
+    return MazeGame({'mcq': qs, 'open': _banks()['open']}, rng=random.Random(0))
+
+
+def test_duplicate_choices_are_removed_and_scored_by_text():
+    g = _dupe_game(['Paris', 'paris', 'Rome', 'ROME', 'Oslo'])
+    s = _start(g)
+    play(g, s, 'choose_door', to=g.host_view(s)['options'][0]['to'])
+    q = s['question']
+    assert sorted(c.casefold() for c in q['choices']) == ['oslo', 'paris', 'rome']
+    host = g.host_view(s)['question']
+    assert q['choices'][host['correct']] == 'Paris'
+    play(g, s, 'pick', choice=host['correct'])
+    play(g, s, 'reveal')
+    assert s['question']['right'] is True
+    play(g, s, 'undo')
+    wrong = (host['correct'] + 1) % 3
+    play(g, s, 'pick', choice=wrong)
+    play(g, s, 'reveal')
+    assert s['question']['right'] is False
+
+
+def test_question_with_fewer_than_two_choices_is_skipped():
+    qs = [{'id': 'mcq:bad', 'question': 'Q?', 'answer': 'Paris',
+           'choices': ['Paris', 'paris', 'PARIS']},
+          {'id': 'mcq:ok', 'question': 'Q2?', 'answer': 'A', 'choices': ['A', 'B']}]
+    g = MazeGame({'mcq': qs, 'open': _banks()['open']}, rng=random.Random(0))
+    s = _start(g)
+    assert g.host_view(s)['banks']['mcq']['left'] == 1
+    for _ in range(1):
+        answer_wrong(g, s)
+        play(g, s, 'next_turn')
+    assert s['used']['mcq'] == ['mcq:ok']
+    with pytest.raises(RoomError, match='Open answer'):
+        play(g, s, 'choose_door', to=g.host_view(s)['options'][0]['to'])

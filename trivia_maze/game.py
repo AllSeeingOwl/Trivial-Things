@@ -6,15 +6,17 @@ part of the maze no team has reached yet. The phone gets ``host_view``, which ha
 
 A door is never locked: a wrong answer only ends the turn.
 """
+import copy
+import math
 import random
 import time
 
 try:
-    from maze import choose_size, direction, generate, neighbours
+    from maze import choose_size, direction, distances, generate, neighbours
     from questions import BANK_LABELS, questions_needed
     from remote import RoomError
 except ModuleNotFoundError:
-    from trivia_maze.maze import choose_size, direction, generate, neighbours
+    from trivia_maze.maze import choose_size, direction, distances, generate, neighbours
     from trivia_maze.questions import BANK_LABELS, questions_needed
     from trivia_maze.remote import RoomError
 
@@ -23,6 +25,7 @@ MIN_TEAMS = 2
 MAX_TEAMS = len(TEAM_COLOURS)
 NAME_LENGTH = 24
 LENGTHS = (15, 30, 60)
+UNDOABLE = ('choose_door', 'pick', 'judge', 'reveal', 'next_turn')
 
 
 def _is_int(value):
@@ -59,10 +62,56 @@ class MazeGame:
         maze = state['maze']
         return sorted(set(state['visited']) | {maze['start'], maze['exit']})
 
+    @staticmethod
+    def _dedupe(choices, answer):
+        """Drop repeated choices (ignoring case), keeping the first; if a repeat is the
+        answer written exactly, that spelling wins so the answer stays among the choices."""
+        seen = {}
+        for c in choices:
+            key = c.casefold()
+            if key not in seen:
+                seen[key] = c
+            elif c == answer:
+                seen[key] = c
+        return list(seen.values())
+
+    def _usable(self, bank, q):
+        if bank == 'mcq':
+            return len(self._dedupe(q['choices'], q['answer'])) >= 2
+        return True
+
+    def _available(self, state, bank):
+        used = set(state['used'][bank])
+        return [q for q in self.banks[bank]
+                if q['id'] not in used and self._usable(bank, q)]
+
     def _correct(self, q):
         if q['choices'] is None:
             return None
-        return q['choices'].index(self._by_id[q['id']]['answer'])
+        answer = self._by_id[q['id']]['answer']
+        return next((i for i, c in enumerate(q['choices']) if c == answer), None)
+
+    def _remaining(self, state):
+        clock = state['clock']
+        elapsed = clock['banked']
+        if clock['started'] is not None:
+            elapsed += self.now() - clock['started']
+        return max(0, math.ceil(clock['duration'] - elapsed))
+
+    def standings(self, state):
+        exit_cell = state['maze']['exit']
+        dist = distances(state['maze'], exit_cell)
+        rows = []
+        for i, t in enumerate(state['teams']):
+            escaped = state['winner'] == i
+            rows.append((0 if escaped else dist.get(t['cell'], 0), i, t, escaped))
+        rows.sort(key=lambda r: (r[0], r[1]))
+        out = []
+        for n, (d, _, t, escaped) in enumerate(rows):
+            place = out[-1]['place'] if out and out[-1]['doors_left'] == d else n + 1
+            out.append({'name': t['name'], 'colour': t['colour'], 'place': place,
+                        'doors_left': d, 'escaped': escaped})
+        return out
 
     def _question_view(self, state):
         q = state['question']
@@ -99,7 +148,7 @@ class MazeGame:
                       for t in state['teams']],
             'turn': state['turn'],
             'winner': state['winner'],
-            'standings': None,  # Task 4
+            'standings': self.standings(state) if state['phase'] == 'over' else None,
             'question': self._question_view(state),
         }
 
@@ -121,11 +170,14 @@ class MazeGame:
                        for n in neighbours(maze, here)]
         view['options'] = options
         view['banks'] = {key: {'label': label, 'total': len(self.banks[key]),
-                               'left': len(self.banks[key]) - len(state['used'][key])}
+                               'left': len(self._available(state, key))}
                          for key, label in BANK_LABELS.items()}
         view['needed'] = {str(m): questions_needed(m) for m in LENGTHS}
-        view['clock'] = None   # Task 4
-        view['can_undo'] = False   # Task 4
+        clock = state['clock']
+        view['clock'] = None if clock is None else {
+            'remaining': self._remaining(state), 'paused': clock['started'] is None,
+            'time_up': self._remaining(state) <= 0}
+        view['can_undo'] = bool(state['undo'])
         return view
 
     # --- actions -------------------------------------------------------------------------
@@ -138,7 +190,15 @@ class MazeGame:
         handler = self._ACTIONS.get(action) if isinstance(action, str) else None
         if handler is None:
             raise RoomError('Unknown action.')
+        undoable = action in UNDOABLE
+        if undoable:
+            snapshot = {k: copy.deepcopy(v) for k, v in state.items()
+                        if k not in ('undo', 'clock')}
         handler(self, state, data)
+        if undoable:
+            state['undo'] = [snapshot]
+        elif action != 'undo':
+            state['undo'] = []   # undo never jumps back across these
 
     def _start(self, state, data):
         if state['phase'] != 'setup':
@@ -173,6 +233,7 @@ class MazeGame:
             'used': {key: [] for key in BANK_LABELS},
             'question': None,
             'winner': None,
+            'clock': {'duration': minutes * 60, 'started': self.now(), 'banked': 0},
         })
 
     def _choose_door(self, state, data):
@@ -186,14 +247,25 @@ class MazeGame:
             raise RoomError('There is no door that way.')
         bank = state['bank']
         used = set(state['used'][bank])
-        pool = [q for q in self.banks[bank] if q['id'] not in used]
+        pool = self._available(state, bank)
+        reuse = None
         if not pool:
-            raise RoomError('There are no questions left in this bank.')
-        q = self.rng.choice(pool)
+            other = next(k for k in BANK_LABELS if k != bank)
+            if self._available(state, other):
+                raise RoomError(f'The {BANK_LABELS[bank]} questions have run out. '
+                                f'Switch to {BANK_LABELS[other]} to keep going.')
+            # both banks are out: reuse the least recently used question of this bank
+            reuse = next((self._by_id[i] for i in state['used'][bank]
+                          if i in self._by_id and self._usable(bank, self._by_id[i])), None)
+            if reuse is None:
+                raise RoomError('There are no questions left in this bank.')
+        q = reuse or self.rng.choice(pool)
         choices = None
         if bank == 'mcq':
-            choices = list(q['choices'])
+            choices = self._dedupe(q['choices'], q['answer'])
             self.rng.shuffle(choices)
+        if reuse:
+            state['used'][bank].remove(q['id'])
         state['used'][bank].append(q['id'])
         state['question'] = {'id': q['id'], 'bank': bank, 'door': [here, to],
                              'choices': choices, 'picked': None, 'judged': None,
@@ -232,7 +304,7 @@ class MazeGame:
         if q['choices'] is not None:
             if q['picked'] is None:
                 raise RoomError("Pick the team's answer first.")
-            right = q['picked'] == self._correct(q)
+            right = q['choices'][q['picked']] == self._by_id[q['id']]['answer']
         else:
             if q['judged'] is None:
                 raise RoomError('Mark the answer right or wrong first.')
@@ -254,6 +326,52 @@ class MazeGame:
         state['question'] = None
         state['turn'] = (state['turn'] + 1) % len(state['teams'])
 
+    def _pause(self, state, data):
+        clock = state['clock']
+        if state['phase'] != 'playing':
+            raise RoomError('There is no game under way.')
+        if clock['started'] is None:
+            raise RoomError('The clock is already paused.')
+        clock['banked'] += self.now() - clock['started']
+        clock['started'] = None
+
+    def _resume(self, state, data):
+        clock = state['clock']
+        if state['phase'] != 'playing':
+            raise RoomError('There is no game under way.')
+        if clock['started'] is not None:
+            raise RoomError('The clock is already running.')
+        clock['started'] = self.now()
+
+    def _end_game(self, state, data):
+        if state['phase'] != 'playing':
+            raise RoomError('There is no game under way.')
+        state['phase'] = 'over'
+
+    def _undo(self, state, data):
+        if not state['undo']:
+            raise RoomError('There is nothing to undo.')
+        snapshot = state['undo'][0]
+        clock = state['clock']
+        state.clear()
+        state.update(copy.deepcopy(snapshot))
+        state['clock'] = clock
+        state['undo'] = []
+
+    def _switch_bank(self, state, data):
+        bank = data.get('bank')
+        if not isinstance(bank, str) or bank not in BANK_LABELS:
+            raise RoomError('Choose a question bank.')
+        if state['phase'] != 'playing':
+            raise RoomError('There is no game under way.')
+        if state['question'] is not None:
+            raise RoomError('Finish this question first.')
+        if bank == state['bank']:
+            raise RoomError(f'Already using the {BANK_LABELS[bank]} questions.')
+        if not self._available(state, bank):
+            raise RoomError(f'The {BANK_LABELS[bank]} bank has no questions left.')
+        state['bank'] = bank
+
     def _new_game(self, state, data):
         state.clear()
         state.update(self.new_state())
@@ -265,5 +383,10 @@ class MazeGame:
         'judge': _judge,
         'reveal': _reveal,
         'next_turn': _next_turn,
+        'pause': _pause,
+        'resume': _resume,
+        'end_game': _end_game,
+        'undo': _undo,
+        'switch_bank': _switch_bank,
         'new_game': _new_game,
     }
