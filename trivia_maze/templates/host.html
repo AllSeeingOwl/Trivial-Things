@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz-night.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/remote-host.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/host.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/portal-nav.css') }}">
 </head>
 <body class="quiz-night host-page">
@@ -22,12 +23,98 @@
 
         <div id="host-live" hidden>
             {% include '_remote_host_pair.html' %}
-            <!-- The game controls are added here. -->
+
+            <!-- Setup: teams, length and question bank. -->
+            <section id="mz-setup" class="host-card qn-panel mz-setup" aria-labelledby="mz-setup-title" hidden>
+                <h2 id="mz-setup-title">New game</h2>
+
+                <fieldset class="mz-field">
+                    <legend>Teams</legend>
+                    <ol id="mz-team-list" class="mz-team-list"></ol>
+                    <button type="button" id="mz-add-team" class="qn-skip mz-add-team">Add team</button>
+                </fieldset>
+
+                <fieldset class="mz-field">
+                    <legend>Length</legend>
+                    <div class="mz-radios">
+                        <label class="mz-radio"><input type="radio" name="mz-minutes" value="15" checked> 15 min</label>
+                        <label class="mz-radio"><input type="radio" name="mz-minutes" value="30"> 30 min</label>
+                        <label class="mz-radio"><input type="radio" name="mz-minutes" value="60"> 60 min</label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="mz-field">
+                    <legend>Questions</legend>
+                    <div id="mz-bank-options" class="mz-radios mz-radios-stack"></div>
+                    <p id="mz-bank-warning" class="mz-warning" role="status" hidden></p>
+                </fieldset>
+
+                <button type="button" id="mz-start-btn" class="qn-go mz-primary">Start the game</button>
+            </section>
+
+            <!-- Playing: clock, whose turn, the map, the doors and the question. -->
+            <section id="mz-play" class="mz-play" aria-label="Game controls" hidden>
+                <div class="host-card qn-panel mz-clock-card">
+                    <p id="mz-timeup" class="mz-timeup" role="alert" hidden>Time's up</p>
+                    <div class="mz-clock-row">
+                        <p id="mz-clock" class="mz-clock" aria-label="Time left">00:00</p>
+                        <button type="button" id="mz-pause-btn" class="qn-skip mz-pause">Pause</button>
+                    </div>
+                </div>
+
+                <div class="host-card qn-panel">
+                    <p id="mz-turn" class="mz-turn" aria-live="polite"></p>
+                    <svg id="mz-map" class="mz-map" role="img" aria-label="The whole maze"></svg>
+                </div>
+
+                <div id="mz-doors-card" class="host-card qn-panel" hidden>
+                    <p class="host-label">Which door?</p>
+                    <div id="mz-doors" class="mz-doors"></div>
+                </div>
+
+                <div id="mz-q-card" class="host-card qn-panel mz-q-card" hidden>
+                    <p class="host-label">Question</p>
+                    <p id="mz-q-text" class="mz-q-text"></p>
+                    <p class="mz-answer"><span class="host-label">Answer</span> <span id="mz-q-answer" class="host-answer"></span></p>
+                    <p id="mz-choices-label" class="host-label">Tap the team's answer <span class="small">(✓ is right; only you see it)</span></p>
+                    <div id="mz-choices" class="mz-choices"></div>
+                    <div id="mz-judge" class="mz-judge">
+                        <button type="button" id="mz-right-btn" class="mz-judge-btn mz-right" aria-pressed="false">Right</button>
+                        <button type="button" id="mz-wrong-btn" class="mz-judge-btn mz-wrong" aria-pressed="false">Wrong</button>
+                    </div>
+                    <p id="mz-tv-state" class="host-tv-state" role="status" aria-live="polite"></p>
+                    <button type="button" id="mz-reveal-btn" class="qn-go mz-primary">Show on TV</button>
+                    <button type="button" id="mz-next-btn" class="qn-go mz-primary">Next team</button>
+                </div>
+
+                <div id="mz-switch-card" class="host-card qn-panel mz-switch-card" hidden>
+                    <button type="button" id="mz-switch-btn" class="qn-go mz-primary"></button>
+                </div>
+
+                <div class="host-card qn-panel host-admin">
+                    <button type="button" id="mz-undo-btn" class="qn-skip">Undo</button>
+                    <button type="button" id="mz-end-btn" class="qn-reset mz-end">End game</button>
+                </div>
+            </section>
+
+            <!-- Over: the standings. -->
+            <section id="mz-over" class="host-card qn-panel mz-over" aria-labelledby="mz-over-title" hidden>
+                <h2 id="mz-over-title">Game over</h2>
+                <p id="mz-winner" class="mz-winner"></p>
+                <ol id="mz-standings" class="mz-standings"></ol>
+                <button type="button" id="mz-over-undo-btn" class="qn-skip" hidden>Undo</button>
+                <button type="button" id="mz-new-btn" class="qn-go mz-primary">New game</button>
+            </section>
+
+            <section class="host-card qn-panel host-admin" aria-label="Remote settings">
+                <button type="button" id="host-end-btn" class="qn-reset">Stop using this phone</button>
+            </section>
         </div>
 
         <p id="host-message" class="host-message" role="alert"></p>
     </main>
 
     <script src="{{ url_for('static', filename='js/remote-host.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/host-app.js') }}"></script>
 </body>
 </html>

@@ -1,0 +1,138 @@
+/* Trivia Maze: phone remote page (/host). Loaded after remote-host.css.
+   Phones run current browsers, so this isn't held to the smart-TV baseline.
+   Used one-handed at a quiz: every tap target is at least 44px tall. */
+.host-page main button { min-height: 2.75rem; }
+.host-page .qn-reset { min-height: 2.75rem; }
+.mz-primary { width: 100%; font-size: var(--qn-step-1); min-height: 3.5rem; }
+.host-card h2 { margin: 0 0 0.6em; }
+
+/* Team colours: the same as the TV, so a team looks the same on both screens. */
+.team-blue { --team: #60a5fa; }
+.team-orange { --team: #fb923c; }
+.team-green { --team: #a3e635; }
+.team-pink { --team: #f472b6; }
+.team-yellow { --team: #fde047; }
+.team-purple { --team: #c084fc; }
+.team-teal { --team: #2dd4bf; }
+.team-red { --team: #f87171; }
+.mz-team { color: var(--team); font-weight: 700; }
+
+/* ---- Setup ---- */
+.mz-setup { text-align: left; display: flex; flex-direction: column; gap: 1em; }
+.mz-field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.mz-field legend { padding: 0; margin-bottom: 0.5em; color: var(--qn-muted); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85em; }
+.mz-team-list { list-style: none; margin: 0 0 0.6em; padding: 0; display: flex; flex-direction: column; gap: 0.5em; }
+.mz-team-row { display: flex; gap: 0.5em; align-items: stretch; }
+.quiz-night .mz-team-name { flex: 1 1 auto; min-width: 0; min-height: 2.75rem; box-sizing: border-box; font-size: var(--qn-step-0); }
+.quiz-night .mz-remove { flex: none; width: 2.75rem; padding: 0; font-size: 1.1em; }
+.mz-add-team { width: 100%; }
+.mz-radios { display: flex; flex-wrap: wrap; gap: 0.5em; }
+.mz-radios-stack { flex-direction: column; }
+.mz-radio {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75rem;
+    padding: 0.4em 0.8em;
+    box-sizing: border-box;
+    border: 2px solid var(--qn-line);
+    border-radius: var(--qn-radius-sm);
+    background: var(--qn-surface-2);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.mz-radio:has(input:checked) { border-color: var(--qn-accent); }
+.mz-warning {
+    margin: 0.7em 0 0;
+    padding: 0.6em 0.8em;
+    border-left: 4px solid var(--qn-warn);
+    background: rgba(251, 191, 36, 0.1);
+    color: var(--qn-text);
+}
+.mz-warning[hidden] { display: none; }
+
+/* ---- Playing ---- */
+.mz-play { display: flex; flex-direction: column; gap: 0.9em; }
+#mz-setup[hidden], #mz-play[hidden], #mz-over[hidden],
+.mz-play [hidden], .mz-over [hidden], .mz-setup [hidden] { display: none; }
+.mz-clock-card { padding-top: 0.7em; padding-bottom: 0.7em; }
+.mz-clock-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8em; }
+.host-card .mz-clock { margin: 0; font-size: var(--qn-step-3); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.mz-clock.is-paused { color: var(--qn-muted); }
+.mz-clock.is-up { color: var(--qn-wrong); }
+.mz-pause { flex: none; min-width: 7rem; }
+.host-card .mz-timeup {
+    margin: 0 0 0.6em;
+    padding: 0.4em;
+    border-radius: var(--qn-radius-sm);
+    background: var(--qn-wrong);
+    color: var(--qn-ink);
+    font-size: var(--qn-step-1);
+    font-weight: 700;
+}
+.host-card .mz-turn { font-size: var(--qn-step-1); font-weight: 700; overflow-wrap: anywhere; }
+.mz-map { display: block; width: 100%; max-width: 22rem; aspect-ratio: 1; margin: 0 auto; }
+
+.mz-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+.mz-door { min-height: 3.5rem; font-size: var(--qn-step-1); }
+.mz-doors .mz-door:only-child, .mz-doors .mz-door:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.mz-q-card { text-align: left; display: flex; flex-direction: column; gap: 0.6em; }
+.host-card .mz-q-card p, .mz-q-card > p { margin: 0; }
+.mz-q-text { font-size: var(--qn-step-1); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.mz-answer { font-size: var(--qn-step-0); font-weight: 700; overflow-wrap: anywhere; }
+.mz-choices { display: grid; grid-template-columns: 1fr; gap: 0.5em; }
+.quiz-night .mz-choice {
+    text-align: left;
+    min-height: 3rem;
+    background: var(--qn-surface-2);
+    border: 2px solid var(--qn-line);
+    color: var(--qn-text);
+    overflow-wrap: anywhere;
+}
+.quiz-night .mz-choice.is-correct { border-color: var(--qn-correct); }
+.quiz-night .mz-choice.is-picked { background: var(--qn-accent); border-color: var(--qn-accent); color: var(--qn-ink); }
+.quiz-night .mz-choice:disabled { opacity: 1; cursor: default; }
+.mz-judge { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+.quiz-night .mz-judge-btn { min-height: 3.5rem; font-size: var(--qn-step-1); background: var(--qn-surface-2);
+    border-color: var(--qn-line); color: var(--qn-text); }
+.quiz-night .mz-right.is-on { background: var(--qn-correct); border-color: var(--qn-correct); color: var(--qn-ink); }
+.quiz-night .mz-wrong.is-on { background: var(--qn-wrong); border-color: var(--qn-wrong); color: var(--qn-ink); }
+.quiz-night .mz-judge-btn:disabled { opacity: 1; cursor: default; }
+.quiz-night .mz-judge-btn:disabled:not(.is-on) { opacity: 0.45; }
+
+.mz-switch-card { border-color: var(--qn-warn); }
+.mz-play .host-admin > * { flex: 1 1 8rem; }
+.quiz-night .mz-end.is-emphasis {
+    background: var(--qn-wrong);
+    border-color: var(--qn-wrong);
+    color: var(--qn-ink);
+    font-size: var(--qn-step-1);
+    flex-basis: 100%;
+    order: -1;
+}
+
+/* The map: same look as the TV's, but every room is shown. */
+.mz-floor { fill: #2a3552; }
+.mz-floor.is-start { fill: #24405e; }
+.mz-floor.is-exit { fill: #1f4d3f; }
+.mz-wall { stroke: #e2e8f0; stroke-width: 6; stroke-linecap: square; }
+.mz-door-active { stroke: var(--qn-accent); stroke-width: 12; stroke-linecap: round; opacity: 0.85; }
+.mz-door-active.is-right { stroke: var(--qn-correct); }
+.mz-door-active.is-wrong { stroke: var(--qn-wrong); }
+.mz-label { fill: var(--qn-text); font-family: var(--qn-font); font-size: 18px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; }
+.mz-marker { fill: var(--team); stroke: var(--qn-bg); stroke-width: 3; }
+.mz-marker.is-turn { stroke: #fff; stroke-width: 6; }
+.mz-marker-num { fill: var(--qn-ink); font-family: var(--qn-font); font-weight: 700; }
+
+/* ---- Over ---- */
+.mz-over { display: flex; flex-direction: column; gap: 0.8em; }
+.host-card .mz-winner { font-size: var(--qn-step-1); font-weight: 700; margin: 0; }
+.mz-standings { list-style: none; margin: 0; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 0.4em; }
+.mz-standings li { padding: 0.5em 0.8em; background: var(--qn-surface-2); border-radius: var(--qn-radius-sm);
+    border-left: 6px solid var(--team); overflow-wrap: anywhere; }
+.mz-standings li.is-winner { box-shadow: 0 0 0 2px var(--team); }
