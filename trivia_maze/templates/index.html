@@ -1,14 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Trivia Maze</title>
-<link rel="stylesheet" href="/static/css/portal-nav.css">
-<link rel="stylesheet" href="/static/css/quiz-night.css">
-<link rel="stylesheet" href="/static/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Maze</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz-night.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/remote.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portal-nav.css') }}">
 </head>
 <body class="quiz-night">
-{% include '_portal_nav.html' %}
-<!-- Placeholder: replaced by the real Trivia Maze page in a later task. -->
+    {% include '_portal_nav.html' %}
+
+    <header>
+        <h1>Trivia Maze</h1>
+    </header>
+
+    {% include '_remote_connect.html' %}
+
+    <main id="main-content" tabindex="-1">
+        <!-- Filled in while this screen follows a phone remote. -->
+        <section id="remote-view" class="remote-view" hidden aria-label="Trivia Maze"></section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/remote-follow.js') }}"></script>
 </body>
 </html>

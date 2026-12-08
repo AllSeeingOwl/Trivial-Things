@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Trivia Maze remote</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz-night.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/remote-host.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portal-nav.css') }}">
+</head>
+<body class="quiz-night host-page">
+    {% include '_portal_nav.html' %}
+
+    <header>
+        <h1>Trivia Maze remote</h1>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        {% include '_remote_host_start.html' %}
+
+        <div id="host-live" hidden>
+            {% include '_remote_host_pair.html' %}
+            <!-- The game controls are added here. -->
+        </div>
+
+        <p id="host-message" class="host-message" role="alert"></p>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/remote-host.js') }}"></script>
+</body>
+</html>
