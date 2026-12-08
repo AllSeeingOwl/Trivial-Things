@@ -1,0 +1,421 @@
+import json
+import random
+
+import pytest
+
+from game import TEAM_COLOURS, MazeGame
+from maze import neighbours
+from remote import RoomError
+
+
+def _banks():
+    mcq = [{'id': f'mcq:{i}', 'question': f'MCQ question {i}?',
+            'answer': f'SECRET-ANSWER-{i}',
+            'choices': [f'SECRET-ANSWER-{i}', f'wrong-{i}-a', f'wrong-{i}-b', f'wrong-{i}-c']}
+           for i in range(50)]
+    opn = [{'id': f'open:{i}_A', 'question': f'Open question {i}?',
+            'answer': f'SECRET-OPEN-ANSWER-{i}'} for i in range(50)]
+    return {'mcq': mcq, 'open': opn}
+
+
+@pytest.fixture
+def game():
+    return MazeGame(_banks(), rng=random.Random(0))
+
+
+def _start(game, teams=('Owls', 'Foxes'), bank='mcq', minutes=15):
+    s = game.new_state()
+    game.act(s, 'start', {'teams': list(teams), 'minutes': minutes, 'bank': bank})
+    return s
+
+
+@pytest.fixture
+def started(game):
+    return _start(game)
+
+
+@pytest.fixture
+def started_open(game):
+    return _start(game, bank='open')
+
+
+def play(game, state, action, **data):
+    game.act(state, action, data)
+
+
+def answer_right(game, s):
+    """Choose the current team's first door and answer it right (mcq)."""
+    to = game.host_view(s)['options'][0]['to']
+    play(game, s, 'choose_door', to=to)
+    play(game, s, 'pick', choice=game.host_view(s)['question']['correct'])
+    play(game, s, 'reveal')
+    return to
+
+
+def answer_wrong(game, s):
+    to = game.host_view(s)['options'][0]['to']
+    play(game, s, 'choose_door', to=to)
+    q = game.host_view(s)['question']
+    play(game, s, 'pick', choice=(q['correct'] + 1) % len(q['choices']))
+    play(game, s, 'reveal')
+    return to
+
+
+# --- setup -------------------------------------------------------------------------------
+
+def test_start_validates_teams(game):
+    s = game.new_state()
+    for teams in ([], ['A'], ['A', ' '], ['A', 'a'], [str(i) for i in range(9)]):
+        with pytest.raises(RoomError):
+            game.act(s, 'start', {'teams': teams, 'minutes': 15, 'bank': 'mcq'})
+    with pytest.raises(RoomError):
+        game.act(s, 'start', {'teams': ['A', 'B'], 'minutes': 20, 'bank': 'mcq'})
+    game.act(s, 'start', {'teams': ['  Owls ', 'x' * 40], 'minutes': 15, 'bank': 'mcq'})
+    v = game.display_view(s)
+    assert [t['name'] for t in v['teams']] == ['Owls', 'x' * 24]
+    assert v['size'] == 5 and all(t['cell'] == 0 for t in v['teams'])
+
+
+def test_start_sets_up_the_game(game):
+    s = _start(game, teams=[f'T{i}' for i in range(8)], minutes=30, bank='open')
+    assert s['phase'] == 'playing' and s['turn'] == 0 and s['bank'] == 'open'
+    assert [t['colour'] for t in s['teams']] == TEAM_COLOURS
+    assert s['maze']['size'] == 6 and s['visited'] == [0]
+    assert s['question'] is None and s['winner'] is None
+    assert s['used'] == {'mcq': [], 'open': []}
+
+
+@pytest.mark.parametrize('data', [
+    None, 'x', {},
+    {'teams': 'AB', 'minutes': 15, 'bank': 'mcq'},
+    {'teams': ['A', 2], 'minutes': 15, 'bank': 'mcq'},
+    {'teams': ['A', 'B'], 'minutes': '15', 'bank': 'mcq'},
+    {'teams': ['A', 'B'], 'minutes': True, 'bank': 'mcq'},
+    {'teams': ['A', 'B'], 'minutes': 15.0, 'bank': 'mcq'},
+    {'teams': ['A', 'B'], 'minutes': 15, 'bank': 'pictures'},
+    {'teams': ['A', 'B'], 'minutes': 15, 'bank': ['mcq']},
+])
+def test_start_rejects_bad_data(game, data):
+    s = game.new_state()
+    with pytest.raises(RoomError):
+        game.act(s, 'start', data)
+    assert s['phase'] == 'setup'
+
+
+def test_start_refuses_empty_bank():
+    g = MazeGame({'mcq': _banks()['mcq'], 'open': []}, rng=random.Random(0))
+    s = g.new_state()
+    with pytest.raises(RoomError):
+        g.act(s, 'start', {'teams': ['A', 'B'], 'minutes': 15, 'bank': 'open'})
+    g.act(s, 'start', {'teams': ['A', 'B'], 'minutes': 15, 'bank': 'mcq'})
+    assert s['phase'] == 'playing'
+
+
+def test_start_only_in_setup(game, started):
+    with pytest.raises(RoomError):
+        play(game, started, 'start', teams=['A', 'B'], minutes=15, bank='mcq')
+
+
+def test_setup_views_have_every_key(game):
+    s = game.new_state()
+    tv = game.display_view(s)
+    assert tv['phase'] == 'setup'
+    assert set(tv) == {'phase', 'size', 'start', 'exit', 'cells', 'doors', 'teams', 'turn',
+                       'winner', 'standings', 'question'}
+    assert tv['cells'] == [] and tv['doors'] == [] and tv['teams'] == []
+    assert tv['question'] is None and tv['size'] is None
+    host = game.host_view(s)
+    assert host['options'] == [] and host['clock'] is None and host['can_undo'] is False
+    assert host['needed'] == {'15': 30, '30': 60, '60': 120}
+    assert host['banks'] == {'mcq': {'label': 'Multiple choice', 'total': 50, 'left': 50},
+                             'open': {'label': 'Open answer', 'total': 50, 'left': 50}}
+    json.dumps(tv), json.dumps(host)
+
+
+def test_unknown_action(game, started):
+    with pytest.raises(RoomError, match='Unknown action.'):
+        play(game, started, 'teleport')
+    with pytest.raises(RoomError):
+        game.act(started, None, {})
+
+
+# --- turns -------------------------------------------------------------------------------
+
+def test_right_answer_moves_team_wrong_does_not(game, started):   # started: 2 teams, mcq
+    s = started
+    to = game.host_view(s)['options'][0]['to']
+    game.act(s, 'choose_door', {'to': to})
+    q = game.host_view(s)['question']
+    game.act(s, 'pick', {'choice': q['correct']}); game.act(s, 'reveal', {})
+    assert s['teams'][0]['cell'] == to and to in game.display_view(s)['cells']
+    game.act(s, 'next_turn', {})
+    to2 = game.host_view(s)['options'][0]['to']
+    game.act(s, 'choose_door', {'to': to2})
+    q = game.host_view(s)['question']
+    game.act(s, 'pick', {'choice': (q['correct'] + 1) % len(q['choices'])}); game.act(s, 'reveal', {})
+    assert s['teams'][1]['cell'] == 0 and game.display_view(s)['question']['right'] is False
+
+
+def test_wrong_answer_leaves_door_open_for_later(game, started):
+    s = started
+    to = answer_wrong(game, s)
+    play(game, s, 'next_turn')
+    answer_wrong(game, s)
+    play(game, s, 'next_turn')
+    # team 0 can try the same door again
+    assert to in [o['to'] for o in game.host_view(s)['options']]
+    play(game, s, 'choose_door', to=to)
+    assert s['question']['door'] == [0, to]
+
+
+def test_mcq_question_shape(game, started):
+    s = started
+    to = game.host_view(s)['options'][0]['to']
+    play(game, s, 'choose_door', to=to)
+    q = s['question']
+    assert q['bank'] == 'mcq' and q['door'] == [0, to] and q['revealed'] is False
+    assert q['picked'] is None and q['judged'] is None and q['right'] is None
+    assert len(q['choices']) == 4 and s['used']['mcq'] == [q['id']]
+    host = game.host_view(s)['question']
+    assert q['choices'][host['correct']] == host['answer']
+    assert game.host_view(s)['options'] == []
+    assert game.host_view(s)['banks']['mcq']['left'] == 49
+
+
+def test_mcq_choices_are_shuffled(game):
+    s = _start(game)
+    positions = set()
+    for _ in range(20):
+        to = game.host_view(s)['options'][0]['to']
+        play(game, s, 'choose_door', to=to)
+        positions.add(game.host_view(s)['question']['correct'])
+        play(game, s, 'pick', choice=0)
+        play(game, s, 'reveal')
+        play(game, s, 'next_turn')
+        if s['phase'] != 'playing':
+            break
+    assert len(positions) > 1
+
+
+def test_pick_validation(game, started, started_open):
+    s = started
+    with pytest.raises(RoomError):
+        play(game, s, 'pick', choice=0)                      # no question yet
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    for bad in (4, -1, True, 1.0, '1'):
+        with pytest.raises(RoomError):
+            play(game, s, 'pick', choice=bad)
+    with pytest.raises(RoomError):
+        game.act(s, 'pick', {})
+    play(game, s, 'pick', choice=2)
+    assert s['question']['picked'] == 2
+    play(game, s, 'pick', choice=None)
+    assert s['question']['picked'] is None
+    with pytest.raises(RoomError):
+        play(game, s, 'reveal')                              # nothing picked
+    with pytest.raises(RoomError):
+        play(game, s, 'judge', right=True)                   # judge is for open answer
+    play(game, s, 'pick', choice=1)
+    play(game, s, 'reveal')
+    with pytest.raises(RoomError):
+        play(game, s, 'pick', choice=0)                      # after reveal
+
+
+def test_open_answer_uses_judge(game, started_open):   # judge right → moves; pick refused
+    s = started_open
+    to = game.host_view(s)['options'][0]['to']
+    play(game, s, 'choose_door', to=to)
+    assert s['question']['choices'] is None and s['question']['bank'] == 'open'
+    assert game.host_view(s)['question']['correct'] is None
+    with pytest.raises(RoomError):
+        play(game, s, 'pick', choice=0)
+    with pytest.raises(RoomError):
+        play(game, s, 'reveal')                              # not judged yet
+    for bad in (None, 1, 'yes'):
+        with pytest.raises(RoomError):
+            play(game, s, 'judge', right=bad)
+    play(game, s, 'judge', right=False)
+    play(game, s, 'judge', right=True)                       # can change their mind
+    assert game.host_view(s)['question']['judged'] is True
+    play(game, s, 'reveal')
+    assert s['teams'][0]['cell'] == to and to in s['visited']
+    assert game.display_view(s)['question']['right'] is True
+    with pytest.raises(RoomError):
+        play(game, s, 'judge', right=False)                  # after reveal
+    play(game, s, 'next_turn')
+    to2 = game.host_view(s)['options'][0]['to']
+    play(game, s, 'choose_door', to=to2)
+    play(game, s, 'judge', right=False)
+    play(game, s, 'reveal')
+    assert s['teams'][1]['cell'] == 0 and s['question']['right'] is False
+
+
+def test_choose_door_must_be_a_real_door(game, started):   # non-neighbour, second door while one open → RoomError
+    s = started
+    near = neighbours(s['maze'], 0)
+    far = next(c for c in range(25) if c not in near)
+    for bad in (far, 99, -1, '1', True, None, near[0] + 0.0):
+        with pytest.raises(RoomError):
+            play(game, s, 'choose_door', to=bad)
+    with pytest.raises(RoomError):
+        game.act(s, 'choose_door', {})
+    assert s['question'] is None and s['used']['mcq'] == []
+    play(game, s, 'choose_door', to=near[0])
+    with pytest.raises(RoomError):
+        play(game, s, 'choose_door', to=near[0])             # a question is already open
+    assert len(s['used']['mcq']) == 1
+
+
+def test_choose_door_refused_outside_play(game):
+    s = game.new_state()
+    with pytest.raises(RoomError):
+        play(game, s, 'choose_door', to=1)
+
+
+def test_reveal_twice_is_refused(game, started):
+    s = started
+    with pytest.raises(RoomError):
+        play(game, s, 'reveal')                              # no question
+    answer_right(game, s)
+    with pytest.raises(RoomError):
+        play(game, s, 'reveal')
+    assert s['question']['revealed'] is True
+
+
+def test_next_turn_needs_revealed_question(game, started):
+    s = started
+    with pytest.raises(RoomError):
+        play(game, s, 'next_turn')                           # no question
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    play(game, s, 'pick', choice=0)
+    with pytest.raises(RoomError):
+        play(game, s, 'next_turn')                           # not revealed
+    assert s['turn'] == 0
+    play(game, s, 'reveal')
+    play(game, s, 'next_turn')
+    assert s['turn'] == 1 and s['question'] is None
+
+
+def test_turns_rotate_and_wrap(game):             # three teams: 0 → 1 → 2 → 0
+    s = _start(game, teams=['A', 'B', 'C'])
+    seen = [s['turn']]
+    for _ in range(3):
+        answer_wrong(game, s)
+        play(game, s, 'next_turn')
+        seen.append(s['turn'])
+    assert seen == [0, 1, 2, 0]
+    assert game.display_view(s)['turn'] == 0
+
+
+def test_options_list_doors_with_directions(game, started):
+    s = started
+    opts = game.host_view(s)['options']
+    assert [o['to'] for o in opts] == neighbours(s['maze'], 0)
+    for o in opts:
+        assert o['direction'] == {1: 'east', 5: 'south'}[o['to']]
+    assert game.display_view(s).get('options') is None
+
+
+def test_reaching_exit_wins(game, started):                # put team 0 next to the exit, answer right → phase 'over', winner 0
+    s = started
+    ex = s['maze']['exit']
+    s['teams'][0]['cell'] = neighbours(s['maze'], ex)[0]
+    play(game, s, 'choose_door', to=ex)
+    play(game, s, 'pick', choice=game.host_view(s)['question']['correct'])
+    play(game, s, 'reveal')
+    assert s['phase'] == 'over' and s['winner'] == 0
+    assert game.display_view(s)['winner'] == 0 and ex in s['visited']
+    assert game.host_view(s)['options'] == []
+    with pytest.raises(RoomError):
+        play(game, s, 'next_turn')
+    with pytest.raises(RoomError):
+        play(game, s, 'choose_door', to=neighbours(s['maze'], 0)[0])
+
+
+def test_no_question_repeats_in_a_game(game, started):     # 40 turns, all ids in used are unique
+    s = started
+    for _ in range(40):
+        answer_wrong(game, s)
+        play(game, s, 'next_turn')
+    assert len(s['used']['mcq']) == 40 and len(set(s['used']['mcq'])) == 40
+
+
+def test_running_out_of_questions_is_refused():
+    g = MazeGame({'mcq': _banks()['mcq'][:2], 'open': []}, rng=random.Random(0))
+    s = g.new_state()
+    g.act(s, 'start', {'teams': ['A', 'B'], 'minutes': 15, 'bank': 'mcq'})
+    for _ in range(2):
+        answer_wrong(g, s)
+        play(g, s, 'next_turn')
+    with pytest.raises(RoomError):
+        play(g, s, 'choose_door', to=g.host_view(s)['options'][0]['to'])
+    assert s['question'] is None
+
+
+def test_new_game_resets(game, started):
+    answer_right(game, started)
+    play(game, started, 'new_game')
+    assert started == game.new_state()
+
+
+# --- what the TV may see -----------------------------------------------------------------
+
+def test_display_view_never_leaks_answer(game, started, started_open):
+    """Walk both kinds of game through choose → pick/judge, and check the TV's view each step.
+    In mcq the answer text is one of the choices, so check keys there; in open answer the
+    answer text itself must be absent."""
+    for s, mark in ((started, ('pick', {'choice': 0})), (started_open, ('judge', {'right': True}))):
+        hidden = set(range(25)) - set(game.display_view(s)['cells'])
+        game.act(s, 'choose_door', {'to': game.host_view(s)['options'][0]['to']})
+        answer = game.host_view(s)['question']['answer']
+
+        def check():
+            tv = game.display_view(s)
+            assert set(tv['question']) == {'text', 'choices', 'picked', 'door', 'revealed'}
+            if s is started_open:
+                assert answer not in json.dumps(tv)
+
+        check()              # door chosen
+        game.act(s, *mark)   # team's pick marked, or quizmaster's judgement made
+        check()
+        shown = game.display_view(s)
+        assert all(a in shown['cells'] or b in shown['cells'] for a, b in shown['doors'])
+        assert not hidden & set(shown['cells'])   # nothing hidden became visible before reveal
+
+
+def test_display_view_hides_judgement_and_unvisited_maze(game, started, started_open):
+    s = started_open
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    play(game, s, 'judge', right=True)
+    tv = json.dumps(game.display_view(s))
+    assert 'judged' not in tv and 'correct' not in tv and '"right"' not in tv
+    shown = game.display_view(s)
+    assert set(shown['cells']) == {0, 24}
+    assert len(shown['doors']) < len(s['maze']['doors'])
+    assert game.host_view(s)['cells'] == list(range(25))
+    assert game.host_view(s)['doors'] == s['maze']['doors']
+    # the TV view is built from an allow-list: stray state never shows up
+    s['secret_note'] = 'SECRET-NOTE'
+    s['question']['secret'] = 'SECRET-NOTE'
+    assert 'SECRET-NOTE' not in json.dumps(game.display_view(s))
+
+
+def test_display_view_after_reveal_shows_answer(game, started):
+    s = started
+    answer_right(game, s)
+    q = game.display_view(s)['question']
+    assert set(q) == {'text', 'choices', 'picked', 'door', 'revealed', 'answer', 'right'}
+    assert q['revealed'] is True and q['right'] is True
+    assert q['answer'] == q['choices'][q['picked']]
+    tv = game.display_view(s)
+    assert set(tv['teams'][0]) == {'name', 'colour', 'cell'}
+
+
+def test_host_view_keys(game, started):
+    s = started
+    play(game, s, 'choose_door', to=game.host_view(s)['options'][0]['to'])
+    host = game.host_view(s)
+    assert set(host['question']) >= {'text', 'choices', 'picked', 'door', 'revealed',
+                                      'answer', 'correct', 'judged'}
+    assert host['clock'] is None and host['can_undo'] is False
+    json.dumps(host)
