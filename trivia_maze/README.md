@@ -21,7 +21,7 @@ There are two banks: multiple choice and open answer. They are copies. The real 
 
 To add or change questions, edit those files and then run `python3 tools/sync_shared.py` from the repository root, which copies them into `trivia_maze/banks/`. `python3 tools/sync_shared.py --check` tells you whether the copies are up to date.
 
-The multiple-choice bank is small for now, so the phone may warn that it is too small. It grows as you add rows to `mcq_flashcards/MCQ Questions.csv`.
+The multiple-choice bank has 157 questions, enough for a 60-minute game (which needs 120). It grows as you add rows to `mcq_flashcards/MCQ Questions.csv`.
 
 ## Running locally
 
