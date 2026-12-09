@@ -61,6 +61,9 @@ NOT_IMPORTED = {"gunicorn", "waitress", "uvicorn", "pytest", "sqlalchemy", "werk
 KNOWN_COPIES = {
     "sentry_setup.py": "test_sentry_setup.py",
 }
+# Per-app deploy manifests: each app installs from its own folder, so two apps that happen to need
+# the same packages have identical files that are not meant to be kept in sync.
+DEPLOY_MANIFEST = re.compile(r"(^|/)requirements[^/]*\.txt$")
 
 
 def git(*args):
@@ -146,6 +149,9 @@ def why_identical(paths, managed):
     names = {PurePosixPath(p).name for p in paths}
     if len(names) == 1 and (name := names.pop()) in KNOWN_COPIES:
         return f"kept identical by `{KNOWN_COPIES[name]}`"
+    folders = {str(PurePosixPath(p).parent) for p in paths}
+    if all(DEPLOY_MANIFEST.search(p) for p in paths) and len(folders) == len(paths):
+        return "per-app deploy file (each app installs from its own folder)"
     return None
 
 
