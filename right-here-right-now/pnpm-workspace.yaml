@@ -2,5 +2,8 @@ onlyBuiltDependencies:
   - sharp
   - unrs-resolver
 overrides:
-  # GHSA-g3hv-75wg-m249: dev-only path via @typescript-eslint/typescript-estree
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  # GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw and later minimatch advisories:
+  # dev-only path via @typescript-eslint/typescript-estree
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
+  # GHSA-ghv9-86vm-4v8m and related: dev-only path via eslint
+  cross-spawn@<7.1.0: ^7.1.0

@@ -2,7 +2,9 @@
 import csv
 import os
 import sys
-import xml.etree.ElementTree as ET
+# Only parses SVG the test itself just generated, never untrusted input,
+# so Bandit's B314 (untrusted XML) does not apply here.
+import xml.etree.ElementTree as ET  # nosec B405
 
 import pytest
 
@@ -22,7 +24,7 @@ QUESTION_HEADER = ['Category', 'Question', 'Pictures', 'Correct Picture', 'Spot'
 def test_text_is_escaped():
     c = Canvas(10, 10)
     c.text(1, 1, '<&>"')
-    root = ET.fromstring(c.picture('t.svg').svg)
+    root = ET.fromstring(c.picture('t.svg').svg)  # nosec B314
     assert root.find('{http://www.w3.org/2000/svg}text').text == '<&>"'
 
 
@@ -36,7 +38,7 @@ def test_text_font_can_be_overridden():
     c = Canvas(10, 10)
     c.text(1, 1, '0', font_family='monospace')
     svg = c.picture('t.svg').svg
-    ET.fromstring(svg)
+    ET.fromstring(svg)  # nosec B314
     assert 'font-family="monospace"' in svg
 
 
@@ -131,7 +133,7 @@ def test_committed_files_match_build():
 
 @pytest.mark.parametrize('name', sorted(ALL_SVGS))
 def test_every_svg_parses(name):
-    ET.fromstring(ALL_SVGS[name])
+    ET.fromstring(ALL_SVGS[name])  # nosec B314
 
 
 @pytest.mark.parametrize('picture', ALL_PICTURES, ids=lambda p: p.filename)
@@ -227,7 +229,7 @@ def test_marked_pictures_have_blank_copies(module):
     import importlib
     for picture in importlib.import_module('pictures.' + module).pictures():
         assert picture.blank is not None and '<text' not in picture.blank
-        ET.fromstring(picture.blank)
+        ET.fromstring(picture.blank)  # nosec B314
         with open(os.path.join(IMAGES, blank_name(picture.filename)), encoding='utf-8') as f:
             assert f.read() == picture.blank
 
