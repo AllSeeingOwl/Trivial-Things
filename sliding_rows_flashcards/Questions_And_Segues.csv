@@ -13,7 +13,7 @@ Chain_B,1,Who painted the Mona Lisa?,Leonardo da Vinci,FALSE
 Chain_B,2,In which museum is the Mona Lisa currently housed?,The Louvre,FALSE
 Chain_B,3,The Louvre is located in which European city?,Paris,FALSE
 Chain_B,4,What iconic iron lattice tower is located on the Champ de Mars in Paris?,The Eiffel Tower,FALSE
-Chain_B,5,Who was the chief engineer of the Eiffel Tower?,Gustave Eiffel,FALSE
+Chain_B,5,Whose engineering company built the Eiffel Tower?,Gustave Eiffel,FALSE
 Chain_B,6,Gustave Eiffel also designed the internal frame for which famous US monument?,The Statue of Liberty,FALSE
 Chain_B,7,The Statue of Liberty was a gift to the US from which country?,France,FALSE
 Chain_B,8,Which ocean separates France and the United States?,The Atlantic Ocean,FALSE
