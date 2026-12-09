@@ -1,7 +1,7 @@
 Question,Correct Answer,Wrong 1,Wrong 2,Wrong 3,USED
 How many rings are on the Olympic Flag?,Five,Three,Four,Six,FALSE
 What spirit is needed to make a Moscow Mule?,Vodka,Gin,Rum,Tequila,FALSE
-What happens when Pinocchio tells a lie?,His nose grew,He turns into a donkey,His ears grow,He shrinks,FALSE
+What happens when Pinocchio tells a lie?,His nose grows,He turns into a donkey,His ears grow,He shrinks,FALSE
 Which company is owned by Bill Gates?,Microsoft,Apple,Google,IBM,FALSE
 Who was the first man in space?,Yuri Gagarin,Neil Armstrong,Buzz Aldrin,John Glenn,FALSE
 What type of acid is used in car batteries?,Sulphuric,Hydrochloric,Nitric,Citric,FALSE
@@ -25,8 +25,8 @@ What animal lives in a Drey?,Squirrel,Badger,Fox,Otter,FALSE
 "Adolf Hitler wrote a book called Mein Kampf, translated into English, it means what?",My Struggle,My Victory,My Nation,My Destiny,FALSE
 What kind of animal is a Lurcher?,A Dog,A Horse,A Cat,A Ferret,FALSE
 In Greek Mythology a Hamadryads spirit guards what?,Trees,Rivers,Mountains,Caves,FALSE
-Triskadeccaphobia is the fear of what?,The Number 13,Spiders,Heights,Open Spaces,FALSE
-"Syd Barrett, Roger Waters and Nick Mason are members of which band?",Pink Floyd,The Rolling Stones,Genesis,The Who,FALSE
+Triskaidekaphobia is the fear of what?,The Number 13,Spiders,Heights,Open Spaces,FALSE
+"Syd Barrett, Roger Waters and Nick Mason were members of which band?",Pink Floyd,The Rolling Stones,Genesis,The Who,FALSE
 In what industry did John D Rockefeller get rich?,Oil,Steel,Railways,Banking,FALSE
 Who was on the Five Pound Note before Winston Churchill?,Elizabeth Fry,Florence Nightingale,Charles Darwin,Isaac Newton,FALSE
 On TV what was Skippy?,A Kangaroo,A Koala,A Wombat,A Dingo,FALSE
@@ -50,14 +50,14 @@ How did Alfred Nobel make his money?,He invented Dynamite,He discovered oil,He b
 In which sport would you attempt to get stones into a house?,Curling,Bowls,Petanque,Shuffleboard,FALSE
 What is the Islamic equal to the Red Cross?,Red Crescent,Green Crescent,Red Star,White Crescent,FALSE
 Gnocchi is a food from which country?,Italy,France,Greece,Spain,FALSE
-In Scotland what are Munroes?,Mountains,Lochs,Islands,Castles,FALSE
+In Scotland what are Munros?,Mountains,Lochs,Islands,Castles,FALSE
 Threshers and hammerheads are types of what?,Shark,Whale,Ray,Eel,FALSE
 Which car company makes the Celica?,Toyota,Nissan,Honda,Mazda,FALSE
 In which month is the London-to-Brighton Veteran Car Run?,November,May,August,January,FALSE
 What does an alopecia sufferer lack?,Hair,Sleep,Appetite,Balance,FALSE
 What name is given to a yacht with two hulls?,Catamaran,Trimaran,Ketch,Schooner,FALSE
 Who painted The Hay Wain?,John Constable,J M W Turner,Thomas Gainsborough,George Stubbs,FALSE
-"Which county does not exist: North, South, East or West Yorkshire?",East,North,South,West,FALSE
+"Which of these is not a county: North Yorkshire, South Yorkshire, East Yorkshire or West Yorkshire?",East Yorkshire,North Yorkshire,South Yorkshire,West Yorkshire,FALSE
 What is the source of pumice stone?,Volcanoes,Coral reefs,Glaciers,Sea beds,FALSE
 What is the third letter in the Greek alphabet?,Gamma,Beta,Delta,Epsilon,FALSE
 What is the second full moon in a month called?,Blue Moon,Harvest Moon,Super Moon,Blood Moon,FALSE
@@ -73,7 +73,7 @@ Who succeeded Michael Foot as Labour leader?,Neil Kinnock,John Smith,Tony Blair,
 In which country is the wine-growing Barossa Valley?,Australia,New Zealand,South Africa,Chile,FALSE
 "In the pirate song, how many men were on the dead man's chest?",Fifteen,Ten,Twelve,Seven,FALSE
 "Back, blanket and buttonhole are all types of what?",Stitches,Knots,Weaves,Hems,FALSE
-Which island is to the south of Australia?,Tasmania,New Caledonia,Kangaroo Island,Fraser Island,FALSE
+Which island is to the south of Australia?,Tasmania,New Caledonia,Norfolk Island,Fraser Island,FALSE
 Which number shares its key with the ampersand (&) on a standard keyboard?,Seven,Six,Eight,Nine,FALSE
 What do Manolo Blahnik and Jimmy Choo make?,Shoes,Handbags,Hats,Jewellery,FALSE
 How many keys are there on a standard piano keyboard?,88,76,92,100,FALSE
@@ -123,7 +123,7 @@ What was the first James Bond film?,Dr No,Goldfinger,From Russia with Love,Casin
 What's the capital of Ethiopia?,Addis Ababa,Nairobi,Asmara,Khartoum,FALSE
 What is the largest state in the USA?,Alaska,Texas,California,Montana,FALSE
 What is the capital of Morocco?,Rabat,Casablanca,Marrakesh,Fez,FALSE
-Who's autobiography was called The Long Walk to Freedom?,Nelson Mandela,Desmond Tutu,Steve Biko,Martin Luther King,FALSE
+Whose autobiography was called Long Walk to Freedom?,Nelson Mandela,Desmond Tutu,Steve Biko,Martin Luther King,FALSE
 What was discovered in 1922 by Howard Carter?,Tutankhamen's Tomb,The Rosetta Stone,The Dead Sea Scrolls,Machu Picchu,FALSE
 Who composed the ballets Sleeping Beauty and The Nutcracker?,Tchaikovsky,Prokofiev,Stravinsky,Rimsky-Korsakov,FALSE
 Robin Williams dressed in drag for which 1993 film?,Mrs Doubtfire,Tootsie,Some Like It Hot,The Birdcage,FALSE
@@ -134,7 +134,7 @@ Who wrote the book Catch 22 (Full Name)?,Joseph Heller,Kurt Vonnegut,Norman Mail
 Consumption was the former name of which disease?,Tuberculosis,Cholera,Pneumonia,Smallpox,FALSE
 Who won six consecutive Wimbledon titles in the 1980's?,Martina Navratilova,Chris Evert,Steffi Graf,Billie Jean King,FALSE
 Annie Mae Bullock became famous under which name (Full Name)?,Tina Turner,Diana Ross,Aretha Franklin,Gladys Knight,FALSE
-"Franklin D Roosevelt became US President in 1932, who was President before him?",Herbert Hoover,Calvin Coolidge,Woodrow Wilson,Warren Harding,FALSE
+"Franklin D Roosevelt became US President in 1933, who was President before him?",Herbert Hoover,Calvin Coolidge,Woodrow Wilson,Warren Harding,FALSE
 What is the first day of Lent?,Ash Wednesday,Shrove Tuesday,Palm Sunday,Maundy Thursday,FALSE
 Which actress starred in the original King Kong in 1933 (Full Name)?,Fay Wray,Jean Harlow,Mae West,Greta Garbo,FALSE
 In the book/novel who buried the treasure on Treasure Island?,Captain Flint,Long John Silver,Billy Bones,Ben Gunn,FALSE
@@ -142,7 +142,7 @@ On which country's national flag is there a eagle & snake?,Mexico,Albania,Egypt,
 What is the chemical symbol of Tungsten?,W,Tu,Tg,Tn,FALSE
 "Citius, Altius, Fortius is the motto of what organisation?",Olympics,The FBI,The Royal Navy,FIFA,FALSE
 "It used to be called Formosa, what is it now called?",Taiwan,Sri Lanka,Thailand,Myanmar,FALSE
-Which city gives it's name to a rich fruit cake?,Dundee,Eccles,Bakewell,Chelsea,FALSE
+Which city gives its name to a rich fruit cake?,Dundee,Eccles,Bakewell,Chelsea,FALSE
 What common legal item literally means under penalty?,Subpoena,Affidavit,Injunction,Writ,FALSE
 Which European country is divided into areas called Cantons?,Switzerland,Austria,Belgium,Luxembourg,FALSE
 "In Greek Mythology, who rowed the dead across the river Styx?",Charon,Hermes,Hades,Cerberus,FALSE
