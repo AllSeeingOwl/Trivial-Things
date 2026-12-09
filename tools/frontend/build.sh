@@ -11,7 +11,7 @@ ROOT="$(cd ../.. && pwd)"
 BIN="$PWD/node_modules/.bin"
 
 for app in periodic_name price_time_machine quarterly_calendar whovian_degrees; do
-    "$BIN/tailwindcss" -c "$ROOT/$app/tailwind.config.js" -i "$ROOT/$app/tailwind.input.css" \
+    TAILWIND_APP="$app" "$BIN/tailwindcss" -c tailwind.config.js -i tailwind.input.css \
         -o "$ROOT/$app/static/css/tailwind.css" --minify
 done
 
