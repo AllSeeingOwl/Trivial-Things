@@ -26,7 +26,7 @@
 | 6 | tenuous | slant | contributing | concrete | pretty | dynamic | 6 |
 | 7 | hemisphere | story | songs | tsunami | mood | graceful | 7 |
 | 8 | particle | belly | ad hoc | weird | parallel | truthful | 8 |
-| 9 | hypothesize | insular | ought | charismatic | usually | losing | 9 |
+| 9 | hypothesise | insular | ought | charismatic | usually | losing | 9 |
 | 10 | football | fine | weather | rhythm | loneliness | doorbell | 10 |
 |  | 1 | 2 | 3 | 4 | 5 | 6 |  |
 
@@ -34,7 +34,7 @@
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 |  |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | slip | rampant | structure | whether | civilization | before | 1 |
+| 1 | slip | rampant | structure | whether | civilisation | before | 1 |
 | 2 | temporary | fork | fusion | trait | nameless | immediately | 2 |
 | 3 | sting | wrongly | publisher | miscreant | therapeutic | interfere | 3 |
 | 4 | misplace | millennia | bless | original | presentation | frog | 4 |
@@ -53,11 +53,11 @@
 | 1 | stain | preferring | intelligent | relate | knowledge | describe | 1 |
 | 2 | identity | accident | experienced | adhesive | which | occurrence | 2 |
 | 3 | paid | nephew | calendar | material | range | berry | 3 |
-| 4 | feign | height | judgmental | ahead | adorable | referred | 4 |
+| 4 | feign | height | judgemental | ahead | adorable | referred | 4 |
 | 5 | evade | unity | grimy | knife | critical | circle | 5 |
 | 6 | neighbourhood | scream | minute | reference | bonnet | greet | 6 |
 | 7 | legend | slice | disappear | lieutenant | illusion | prepaid | 7 |
-| 8 | until | typical | finger | mutual | restoration | judgment | 8 |
+| 8 | until | typical | finger | mutual | restoration | judgement | 8 |
 | 9 | stamp | fantasy | haircut | change | pained | claim | 9 |
 | 10 | skip | shaggy | arrogant | alongside | translate | import | 10 |
 |  | 1 | 2 | 3 | 4 | 5 | 6 |  |
@@ -67,7 +67,7 @@
 |  | 1 | 2 | 3 | 4 | 5 | 6 |  |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | detention | neanderthal | hurry | lovely | zone | astonishment | 1 |
-| 2 | roster | secretary | street | toward | secretive | room | 2 |
+| 2 | roster | secretary | street | towards | secretive | room | 2 |
 | 3 | afterthought | dividend | verse | soot | linkage | magnitude | 3 |
 | 4 | omission | utmost | waterfall | heartfelt | incredulous | preferable | 4 |
 | 5 | chute | back | royalty | foreign | adult | manager | 5 |
@@ -98,8 +98,8 @@
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 |  |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | fear | populate | skate | criticize | lineage | achieve | 1 |
-| 2 | privilege | excited | movement | modernization | attainable | restorative | 2 |
+| 1 | fear | populate | skate | criticise | lineage | achieve | 1 |
+| 2 | privilege | excited | movement | modernisation | attainable | restorative | 2 |
 | 3 | brilliant | willing | unfortunately | famous | develop | guidance | 3 |
 | 4 | deferred | chemistry | will | befit | cultivation | return | 4 |
 | 5 | raven | linear | kettle | bucket | bitter | lazy | 5 |
