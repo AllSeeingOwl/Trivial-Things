@@ -1,0 +1,72 @@
+name: Question bank fact-check
+
+# Every six months, asks Claude (through the Anthropic API, with web search) to
+# check every question and answer in the trivia, multiple-choice and Sliding
+# Rows banks, then opens an issue listing the ones it flags. It never edits the
+# banks: a person reviews the issue and fixes what's real.
+#
+# Needs a repository secret ANTHROPIC_API_KEY (an API key from
+# console.anthropic.com). Without it the run fails with a message saying so.
+# Use "Run workflow" on the Actions tab to run it on demand.
+
+on:
+  schedule:
+    - cron: '23 9 1 1,7 *' # 1 January and 1 July, 09:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: fact-check-questions
+  cancel-in-progress: false
+
+jobs:
+  fact-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install the Anthropic SDK
+        run: python -m pip install 'anthropic>=2.19,<3'
+
+      - name: Fact-check the question banks
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python .github/scripts/fact_check_questions.py fact-check-report.md
+
+      - name: Upload the report
+        if: always() && hashFiles('fact-check-report.md') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: fact-check-report
+          path: fact-check-report.md
+          retention-days: 90
+
+      - name: Open an issue with the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # GitHub caps issue bodies at 65,536 characters; trim and point to the artifact if needed.
+          python - <<'PY'
+          body = open("fact-check-report.md", encoding="utf-8").read()
+          limit = 60000
+          if len(body) > limit:
+              body = body[:limit] + "\n\n_Report truncated; the full version is in the workflow artifact._\n"
+          open("issue-body.md", "w", encoding="utf-8").write(body)
+          PY
+          gh issue create \
+            --title "Question bank fact-check — $(date -u +%Y-%m-%d)" \
+            --body-file issue-body.md
