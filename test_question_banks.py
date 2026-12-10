@@ -22,7 +22,7 @@ SLIDING = ROOT / "sliding_rows_flashcards" / "Questions_And_Segues.csv"
 # Expected row counts, header rows included. Rows may only be added at the
 # end, and only together with a matching change here.
 TRIVIA_ROWS = 511
-MCQ_ROWS = 158
+MCQ_ROWS = 258
 
 # The "Set A / Set B" marker rows in the trivia sheet (1-based row numbers).
 TRIVIA_MARKER_ROWS = [2, 130, 258, 386]
