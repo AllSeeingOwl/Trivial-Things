@@ -7,3 +7,6 @@ overrides:
   minimatch@>=7.0.0 <11.0.8: ^11.0.8
   # GHSA-ghv9-86vm-4v8m and related: dev-only path via eslint
   cross-spawn@<7.1.0: ^7.1.0
+  # GHSA-4x64-245j-54h4 and related css-what advisories: runtime path via
+  # cheerio > cheerio-select > css-what (cheerio 1.2.0 still pins ^6.1.0)
+  css-what@<8.1.0: ^8.1.0
