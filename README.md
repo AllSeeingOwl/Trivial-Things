@@ -1,6 +1,13 @@
 # Trivia and Flashcards Apps
 
-Welcome to the Trivia and Flashcards repository! This collection features sixteen interactive, web-based applications designed to help you study, run trivia nights, play educational games, or put things on a TV. Each application focuses on a unique style of learning and questioning.
+**Trivial-Things** is a collection of small quiz, study, scoring, and trivia-night tools that run in a web
+browser. Use it to practice with flashcards, host a quiz for friends or teams, explore a map, manage
+scores, or display a game on a TV.
+
+The repository contains sixteen applications. Most can be run on a computer, and several include a phone
+controller so someone can hide answers or control the main screen from across the room.
+
+[Visit the GitHub Pages collection](https://allseeingowl.github.io/Trivial-Things/).
 
 ## The Applications
 
