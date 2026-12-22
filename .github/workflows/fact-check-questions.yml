@@ -1,8 +1,8 @@
 name: Question bank fact-check
 
 # Every six months, asks Claude (through the Anthropic API, with web search) to
-# check every question and answer in the trivia, multiple-choice and Sliding
-# Rows banks, then opens an issue listing the ones it flags. It never edits the
+# check every question and answer in the trivia, multiple-choice, Sliding
+# Rows and Krypton banks, then opens an issue listing the ones it flags. It never edits the
 # banks: a person reviews the issue and fixes what's real.
 #
 # Needs a repository secret ANTHROPIC_API_KEY (an API key from

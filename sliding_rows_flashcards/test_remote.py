@@ -5,7 +5,8 @@ import sliding_rows_flashcards.sliding_rows_flashcards_app as sliding
 
 
 @pytest.fixture
-def chains(monkeypatch):
+def chains(monkeypatch, tmp_path):
+    monkeypatch.setattr(sliding, 'DB_FILE', str(tmp_path / 'state.db'))  # the Krypton bank reads it
     data = {
         cid: {'chain_id': cid, 'used': False, 'questions': [
             {'order': n, 'question': f'{cid} Q{n}?', 'answer': f'{cid} A{n}', 'used': False} for n in range(1, 4)]}

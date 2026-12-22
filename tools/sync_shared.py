@@ -10,6 +10,8 @@ The canonical files live in shared/; run this after editing them.
   the portal and ASHWGA (static sites) use the font too.
 - shared/remote/: the phone remote (server, TV and phone scripts, styles, partials), used by
   the flashcard apps. What The Spell has its own older copy (rooms.py).
+- shared/checked/: asks double-checked questions first, used by the same apps, with a copy of
+  question_checks/sources.csv as the list of checked questions.
 - BANK_COPIES: Trivia Maze's own copies of the MCQ and open-answer question banks, whose
   canonical files stay in mcq_flashcards/ and trivia_flashcards/.
 """
@@ -59,6 +61,9 @@ REMOTE_APPS = [
     "trivia_maze",
 ]
 
+# Games that ask double-checked questions first; each also gets the list of checked questions.
+CHECKED_APPS = REMOTE_APPS
+
 # Kept for anything that imported the old name.
 APPS = PORTAL_NAV_APPS
 
@@ -73,6 +78,7 @@ GROUPS = [
     (QUIZ_NIGHT_APPS, "quiz_night/fonts/atkinson-700-latin.woff2", "static/fonts/atkinson-700-latin.woff2"),
     (QUIZ_NIGHT_APPS, "quiz_night/fonts/atkinson-700-latin-ext.woff2", "static/fonts/atkinson-700-latin-ext.woff2"),
     (QUIZ_NIGHT_APPS, "quiz_night/fonts/OFL-atkinsonhyperlegible.txt", "static/fonts/OFL-atkinsonhyperlegible.txt"),
+    (CHECKED_APPS, "checked/checked.py", "checked.py"),
     (REMOTE_APPS, "remote/remote.py", "remote.py"),
     (REMOTE_APPS, "remote/remote-follow.js", "static/js/remote-follow.js"),
     (REMOTE_APPS, "remote/remote-host.js", "static/js/remote-host.js"),
@@ -100,12 +106,18 @@ BANK_COPIES = [
     (ROOT / "trivia_flashcards/Questions & All That.csv", ROOT / "trivia_maze/banks/open.csv"),
 ]
 
+CHECKED_COPIES = [
+    (ROOT / "question_checks/sources.csv", ROOT / app / "checked_questions.csv")
+    for app in CHECKED_APPS
+]
+
 
 def targets():
     for apps, source, rel in GROUPS:
         for app in apps:
             yield SHARED / source, ROOT / app / rel
     yield from BANK_COPIES
+    yield from CHECKED_COPIES
 
 
 def main(argv):

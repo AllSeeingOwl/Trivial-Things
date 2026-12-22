@@ -14,6 +14,14 @@
 
     window.RemoteFollow.start({
         render: function (state) {
+            var krypton = state.mode === 'krypton';
+            byId('rv-stats').hidden = byId('rv-rows').hidden = krypton;
+            byId('rv-krypton').hidden = !krypton;
+            if (krypton) {
+                byId('rv-note').textContent = '';
+                window.KryptonView.render(byId('rv-krypton'), state.krypton);
+                return;
+            }
             var stats = state.stats || {};
             byId('rv-stats').textContent = 'Chains remaining: ' + stats.remaining + '/' + stats.total;
             var list = byId('rv-rows');

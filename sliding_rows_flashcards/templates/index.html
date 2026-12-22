@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/remote.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/remote-view.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/krypton.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/portal-nav.css') }}">
 </head>
 <body class="quiz-night">
@@ -18,6 +19,7 @@
             <h1>Sliding Rows Flashcards</h1>
             <div class="stats-container">
                 <span>Chains Remaining: <span id="chains-remaining">0</span>/<span id="chains-total">0</span></span>
+                <a class="qn-btn qn-skip mode-link" href="/krypton">Krypton round</a>
                 <button id="reset-button" class="btn qn-reset">Reset All</button>
             </div>
         </header>
@@ -29,6 +31,7 @@
             <section id="remote-view" class="remote-view" hidden aria-label="Question chain">
                 <p class="rv-stats" id="rv-stats"></p>
                 <ol id="rv-rows" class="rv-rows"></ol>
+                <div id="rv-krypton" class="k-view"></div>
                 <p id="rv-note" class="rv-note" aria-live="polite"></p>
             </section>
 
@@ -52,6 +55,7 @@
     </div>
 
     <script src="{{ url_for('static', filename='js/remote-follow.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/krypton-view.js') }}"></script>
     <script src="{{ url_for('static', filename='js/remote-tv.js') }}"></script>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>

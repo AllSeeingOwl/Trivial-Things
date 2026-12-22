@@ -3,12 +3,17 @@ import csv
 import random
 import os
 import sqlite3
+import time
 
 try:
     from sentry_setup import init_sentry
+    from checked import checked_first
+    from krypton import KryptonBank, KryptonRound
     from remote import RoomError, RoomStore, add_remote_routes
 except ModuleNotFoundError:
     from sliding_rows_flashcards.sentry_setup import init_sentry
+    from sliding_rows_flashcards.checked import checked_first
+    from sliding_rows_flashcards.krypton import KryptonBank, KryptonRound
     from sliding_rows_flashcards.remote import RoomError, RoomStore, add_remote_routes
 
 # Start Sentry (if SENTRY_DSN is set) before the Flask app is created.
@@ -30,6 +35,7 @@ def add_security_headers(response):
 
 
 CSV_FILE = os.environ.get('CSV_FILE', 'Questions_And_Segues.csv')
+KRYPTON_CSV_FILE = os.environ.get('KRYPTON_CSV_FILE', os.path.join(app.root_path, 'Krypton_Questions.csv'))
 DB_FILE = os.environ.get('DB_FILE', 'state.db')
 
 def get_db_connection():
@@ -185,9 +191,24 @@ def reset_all_chains():
             for q in chain_data['questions']:
                 q['used'] = False
 
+# Chains the board has shown since its page was last opened. They lose their place at the front
+# of the queue, so Next moves on (see checked.py).
+_shown_on_board = set()
+
+
+def _checked_chains_first(chains, seen):
+    return checked_first(chains, seen, key='chain_id', questions=lambda c: c['questions'])
+
+
 @app.route('/')
 def index():
+    _shown_on_board.clear()
     return render_template('index.html')
+
+
+@app.route('/krypton')
+def krypton_page():
+    return render_template('krypton.html')
 
 
 @app.route('/api/get_chain', methods=['GET'])
@@ -209,7 +230,8 @@ def get_random_chain():
         return jsonify(
             {'error': 'No unused chains left!', 'stats': stats}), 404
 
-    random_chain = random.choice(unused_chains)
+    random_chain = random.choice(_checked_chains_first(unused_chains, _shown_on_board))
+    _shown_on_board.add(random_chain['chain_id'])
     return jsonify({
         'chain_id': random_chain['chain_id'],
         'questions': random_chain.get('api_questions') or [
@@ -260,6 +282,7 @@ def mark_used():
 @app.route('/api/reset', methods=['POST'])
 def reset():
     reset_all_chains()
+    _shown_on_board.clear()
 
     chains = load_chains()
     # ⚡ Bolt Optimization: Memory-efficient counting
@@ -292,13 +315,19 @@ def get_stats():
 # The quizmaster's phone runs the board on the TV (see remote.py). Each row of the chain is
 # hidden, then shows its question, then its answer; the TV is only sent what is showing.
 # Once every answer in the chain has been shown the chain is marked used, as on the board.
+# The phone can switch the room to the Krypton round (krypton.py) and back. The Krypton page
+# on the board starts a room of its own and plays through it, with or without a phone.
 
 HIDDEN, QUESTION, ANSWER = 0, 1, 2
 
 
 class SlidingRowsGame:
+    def __init__(self, bank=None, now=time.time):
+        self.krypton = KryptonRound(bank or KryptonBank(KRYPTON_CSV_FILE, get_db_connection), now)
+
     def new_state(self):
-        state = {'chain_id': None, 'rows': [], 'counted': False}
+        state = {'mode': 'chains', 'krypton': self.krypton.new_state(),
+                 'chain_id': None, 'rows': [], 'counted': False, 'skipped': []}
         self._next(state)
         return state
 
@@ -311,14 +340,18 @@ class SlidingRowsGame:
         return load_chains().get(state['chain_id']) if state['chain_id'] else None
 
     def _next(self, state, avoid=None):
+        if avoid:
+            state['skipped'].append(avoid)
         unused = [c for c in load_chains().values() if not c['used']]
         pool = [c for c in unused if c['chain_id'] != avoid] or unused
-        chain = random.choice(pool) if pool else None
+        chain = random.choice(_checked_chains_first(pool, state['skipped'])) if pool else None
         state['chain_id'] = chain['chain_id'] if chain else None
         state['rows'] = [HIDDEN] * (len(chain['questions']) if chain else 0)
         state['counted'] = False
 
     def _view(self, state, everything):
+        if state['mode'] == 'krypton':
+            return {'mode': 'krypton', 'krypton': self.krypton.view(state['krypton'], host=everything)}
         chain = self._chain(state)
         rows = []
         for i, q in enumerate(chain['questions'] if chain else []):
@@ -329,6 +362,7 @@ class SlidingRowsGame:
                 'answer': q['answer'] if everything or shown >= ANSWER else None,
             })
         return {
+            'mode': 'chains',
             'rows': rows,
             'complete': bool(rows) and all(r == ANSWER for r in state['rows']),
             'empty': chain is None,
@@ -342,6 +376,16 @@ class SlidingRowsGame:
         return self._view(state, everything=True)
 
     def act(self, state, action, data):
+        if action == 'mode':
+            if data.get('mode') not in ('chains', 'krypton'):
+                raise RoomError('Choose the themed chains or the Krypton round.')
+            if state['mode'] == 'krypton' and state['krypton']['phase'] == 'playing':
+                raise RoomError('End this round first.')
+            state['mode'] = data['mode']
+            return
+        if state['mode'] == 'krypton':
+            self.krypton.act(state['krypton'], action, data)
+            return
         chain = self._chain(state)
         if action == 'show':
             row, part = data.get('row'), data.get('part')
@@ -360,6 +404,7 @@ class SlidingRowsGame:
             self._next(state, avoid=chain['chain_id'] if chain else None)
         elif action == 'reset':
             reset_all_chains()
+            state['skipped'] = []
             self._next(state)
         else:
             raise RoomError('Unknown action.')

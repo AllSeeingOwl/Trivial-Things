@@ -39,6 +39,7 @@ An application that generates interactive grid views by parsing structured PDFs.
 An application that presents sliding rows of flashcards and segues.
 *   **Features**: Reads data from `Questions_And_Segues.csv` to provide a unique flashcard learning experience. State is tracked via an SQLite database.
 *   **Phone remote**: run the board on a TV from your phone, showing each row's question and then its answer. See [Phone remote](#phone-remote) below.
+*   **Krypton round**: a quick-fire variation at `/krypton`, or **Krypton round** on the phone remote. One team plays against a 60, 90 or 120 second clock, and each answer turns up in the next question: all of it, one word, or something that sounds like it. Questions come from `Krypton_Questions.csv` (8 sets of 25).
 *   **Running**: `cd sliding_rows_flashcards && python3 sliding_rows_flashcards_app.py` (Runs on port 5003 by default).
 
 ### 6. Where In The World (`where_in_the_world/`)
@@ -169,6 +170,12 @@ cd tools/frontend && npm ci && ./build.sh
 
 `tools/frontend/tailwind.config.js` lists the files to scan in each app. The same folder also checks What The Spell's board against older smart-TV browsers with `npm run check:tv` (see `what_the_spell/README.md`). `test_no_external_assets.py` fails if any app page loads a script or stylesheet from another site.
 
+### Checking quiz questions
+
+Every new or changed question needs its answer confirmed by two different websites, and the second can't be Wikipedia. Both links go in `question_checks/sources.csv`. The rule is in `CLAUDE.md`, so Claude sessions follow it, and the tests fail if a question in the trivia, multiple-choice, Sliding Rows or Krypton banks has no record. It's free and needs no API key: `python tools/question_checks.py` shows what is missing, and `--backlog 20` lists the next 20 older questions to check.
+
+The games ask double-checked questions first, and use the rest only once those run out or are skipped. After adding to `question_checks/sources.csv`, run `python tools/sync_shared.py` to update the list in each game.
+
 ### Phone remote
 
 Trivia Flashcards, MCQ Flashcards, Sliding Rows, What The Spell and Trivia Maze can be run from the quizmaster's phone while the board is on a TV, so the room doesn't see answers early:
@@ -181,7 +188,7 @@ Trivia Flashcards, MCQ Flashcards, Sliding Rows, What The Spell and Trivia Maze 
 | --- | --- | --- |
 | Trivia Flashcards | the question | the answer; Show answer on TV, Skip, Eliminate, Reset |
 | MCQ Flashcards | the question and its choices | which choice is right; tap the team's pick, then Show answer on TV |
-| Sliding Rows | each row once you show it | every question and answer; Show question / Show answer per row, Next chain |
+| Sliding Rows | each row once you show it | every question and answer; Show question / Show answer per row, Next chain; in the Krypton round, Right and Wrong / pass, Undo, Pause |
 | What The Spell | which tile is chosen | the word and its spelling; Show on TV (each remote also shuffles the grid) |
 | Trivia Maze | the maze, each team's marker, whose turn it is and the question | game setup, the door buttons, the answer and Right / Wrong; Show on TV, the clock, Undo, End game |
 
