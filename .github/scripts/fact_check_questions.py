@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TRIVIA = ROOT / "trivia_flashcards" / "Questions & All That.csv"
 MCQ = ROOT / "mcq_flashcards" / "MCQ Questions.csv"
 SLIDING = ROOT / "sliding_rows_flashcards" / "Questions_And_Segues.csv"
+KRYPTON = ROOT / "sliding_rows_flashcards" / "Krypton_Questions.csv"
 
 MODEL = "claude-opus-5-5"
 BATCH_SIZE = 60
@@ -56,7 +57,7 @@ def read_rows(path):
 
 
 def load_questions():
-    """Every question in the three banks, each with a stable id for the report."""
+    """Every question in the four banks, each with a stable id for the report."""
     items = []
     for n, row in enumerate(read_rows(TRIVIA), 1):
         row = row + [""] * (6 - len(row))
@@ -81,6 +82,13 @@ def load_questions():
                     "question": row["Question"].strip(),
                     "answer": row["Answer"].strip(),
                 })
+    with open(KRYPTON, newline="", encoding="utf-8") as f:
+        for n, row in enumerate(csv.DictReader(f), 2):
+            items.append({
+                "id": f"krypton row {n} ({row['Set_ID']} #{row['Order']})",
+                "question": row["Question"].strip(),
+                "answer": row["Answer"].strip(),
+            })
     return items
 
 

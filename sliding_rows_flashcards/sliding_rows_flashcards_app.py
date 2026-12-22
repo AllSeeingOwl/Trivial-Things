@@ -3,12 +3,15 @@ import csv
 import random
 import os
 import sqlite3
+import time
 
 try:
     from sentry_setup import init_sentry
+    from krypton import KryptonBank, KryptonRound
     from remote import RoomError, RoomStore, add_remote_routes
 except ModuleNotFoundError:
     from sliding_rows_flashcards.sentry_setup import init_sentry
+    from sliding_rows_flashcards.krypton import KryptonBank, KryptonRound
     from sliding_rows_flashcards.remote import RoomError, RoomStore, add_remote_routes
 
 # Start Sentry (if SENTRY_DSN is set) before the Flask app is created.
@@ -30,6 +33,7 @@ def add_security_headers(response):
 
 
 CSV_FILE = os.environ.get('CSV_FILE', 'Questions_And_Segues.csv')
+KRYPTON_CSV_FILE = os.environ.get('KRYPTON_CSV_FILE', os.path.join(app.root_path, 'Krypton_Questions.csv'))
 DB_FILE = os.environ.get('DB_FILE', 'state.db')
 
 def get_db_connection():
@@ -190,6 +194,11 @@ def index():
     return render_template('index.html')
 
 
+@app.route('/krypton')
+def krypton_page():
+    return render_template('krypton.html')
+
+
 @app.route('/api/get_chain', methods=['GET'])
 def get_random_chain():
     chains = load_chains()
@@ -292,13 +301,19 @@ def get_stats():
 # The quizmaster's phone runs the board on the TV (see remote.py). Each row of the chain is
 # hidden, then shows its question, then its answer; the TV is only sent what is showing.
 # Once every answer in the chain has been shown the chain is marked used, as on the board.
+# The phone can switch the room to the Krypton round (krypton.py) and back. The Krypton page
+# on the board starts a room of its own and plays through it, with or without a phone.
 
 HIDDEN, QUESTION, ANSWER = 0, 1, 2
 
 
 class SlidingRowsGame:
+    def __init__(self, bank=None, now=time.time):
+        self.krypton = KryptonRound(bank or KryptonBank(KRYPTON_CSV_FILE, get_db_connection), now)
+
     def new_state(self):
-        state = {'chain_id': None, 'rows': [], 'counted': False}
+        state = {'mode': 'chains', 'krypton': self.krypton.new_state(),
+                 'chain_id': None, 'rows': [], 'counted': False}
         self._next(state)
         return state
 
@@ -319,6 +334,8 @@ class SlidingRowsGame:
         state['counted'] = False
 
     def _view(self, state, everything):
+        if state['mode'] == 'krypton':
+            return {'mode': 'krypton', 'krypton': self.krypton.view(state['krypton'], host=everything)}
         chain = self._chain(state)
         rows = []
         for i, q in enumerate(chain['questions'] if chain else []):
@@ -329,6 +346,7 @@ class SlidingRowsGame:
                 'answer': q['answer'] if everything or shown >= ANSWER else None,
             })
         return {
+            'mode': 'chains',
             'rows': rows,
             'complete': bool(rows) and all(r == ANSWER for r in state['rows']),
             'empty': chain is None,
@@ -342,6 +360,16 @@ class SlidingRowsGame:
         return self._view(state, everything=True)
 
     def act(self, state, action, data):
+        if action == 'mode':
+            if data.get('mode') not in ('chains', 'krypton'):
+                raise RoomError('Choose the themed chains or the Krypton round.')
+            if state['mode'] == 'krypton' and state['krypton']['phase'] == 'playing':
+                raise RoomError('End this round first.')
+            state['mode'] = data['mode']
+            return
+        if state['mode'] == 'krypton':
+            self.krypton.act(state['krypton'], action, data)
+            return
         chain = self._chain(state)
         if action == 'show':
             row, part = data.get('row'), data.get('part')

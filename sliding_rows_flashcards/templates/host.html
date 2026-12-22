@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/remote-host.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/host.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/krypton.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/portal-nav.css') }}">
 </head>
 <body class="quiz-night host-page">
@@ -24,7 +25,50 @@
         <div id="host-live" hidden>
             {% include '_remote_host_pair.html' %}
 
-            <section class="host-card qn-panel" aria-labelledby="host-rows-label">
+            <div id="host-modes" class="host-modes" role="group" aria-label="Game">
+                <button type="button" data-mode="chains" class="qn-skip">Themed chains</button>
+                <button type="button" data-mode="krypton" class="qn-skip">Krypton round</button>
+            </div>
+
+            <section id="host-krypton" class="host-card qn-panel" aria-label="Krypton round" hidden>
+                <div id="hk-setup">
+                    <p class="host-stats" id="hk-stats"></p>
+                    <p>One team plays against the clock. Each answer is hidden in the next question.</p>
+                    <fieldset class="k-times">
+                        <legend>Time for each team</legend>
+                        <label><input type="radio" name="k-seconds" value="60"> 60 s</label>
+                        <label><input type="radio" name="k-seconds" value="90" checked> 90 s</label>
+                        <label><input type="radio" name="k-seconds" value="120"> 120 s</label>
+                    </fieldset>
+                    <div class="host-actions"><button type="button" id="hk-start-btn" class="qn-go">Start the clock</button></div>
+                </div>
+                <div id="hk-play">
+                    <div class="k-bar"><span id="hk-score"></span><span id="hk-clock" class="k-clock" role="timer"></span></div>
+                    <div aria-live="polite">
+                        <p class="host-big" id="hk-question"></p>
+                        <p class="host-big host-answer" id="hk-answer"></p>
+                    </div>
+                    <div class="hk-marks">
+                        <button type="button" id="hk-wrong-btn" class="qn-eliminate">Wrong / pass</button>
+                        <button type="button" id="hk-right-btn" class="k-right">Right</button>
+                    </div>
+                    <div class="host-actions">
+                        <button type="button" id="hk-undo-btn" class="qn-skip">Undo</button>
+                        <button type="button" id="hk-pause-btn" class="qn-skip">Pause</button>
+                        <button type="button" id="hk-end-btn" class="qn-reset">End round</button>
+                    </div>
+                </div>
+                <div id="hk-done">
+                    <p class="host-big" id="hk-final"></p>
+                    <p>The TV is showing the questions they played.</p>
+                    <div class="host-actions">
+                        <button type="button" id="hk-new-btn" class="qn-go">Next team</button>
+                        <button type="button" id="hk-undo-end-btn" class="qn-skip">Undo last mark</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="host-chains" class="host-card qn-panel" aria-labelledby="host-rows-label">
                 <p class="host-stats" id="host-stats"></p>
                 <p class="host-label" id="host-rows-label">The chain <span class="small">(only you can see the hidden rows)</span></p>
                 <ol id="host-rows" class="host-rows"></ol>
@@ -36,6 +80,7 @@
 
             <section class="host-card qn-panel host-admin" aria-label="Board settings">
                 <button type="button" id="host-reset-btn" class="qn-reset">Reset all chains</button>
+                <button type="button" id="hk-reset-btn" class="qn-reset" hidden>Reset all Krypton sets</button>
                 <button type="button" id="host-end-btn" class="qn-reset">Stop using this phone</button>
             </section>
         </div>
@@ -44,6 +89,7 @@
     </main>
 
     <script src="{{ url_for('static', filename='js/remote-host.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/krypton-view.js') }}"></script>
     <script src="{{ url_for('static', filename='js/host-app.js') }}"></script>
 </body>
 </html>

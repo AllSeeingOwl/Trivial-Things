@@ -43,6 +43,8 @@ header {
 }
 #chains-remaining, #chains-total { color: var(--qn-text); }
 
+.quiz-night .mode-link { min-height: 0; color: var(--qn-text); text-decoration: none; }
+
 #empty-state {
     flex-direction: column;
     justify-content: center;

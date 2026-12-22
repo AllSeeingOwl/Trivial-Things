@@ -17,6 +17,7 @@ JS=(
   trivia_flashcards/static/js/remote-tv.js
   mcq_flashcards/static/js/remote-tv.js
   sliding_rows_flashcards/static/js/remote-tv.js
+  sliding_rows_flashcards/static/js/krypton-view.js
   tv_link/static/js/tv.js
   trivia_maze/static/js/remote-tv.js
 )
@@ -28,6 +29,7 @@ CSS=(
   trivia_flashcards/static/css/remote-view.css
   mcq_flashcards/static/css/remote-view.css
   sliding_rows_flashcards/static/css/remote-view.css
+  sliding_rows_flashcards/static/css/krypton.css
   tv_link/static/css/style.css
   tv_link/static/css/tv.css
   trivia_maze/static/css/maze-tv.css

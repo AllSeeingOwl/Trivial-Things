@@ -17,3 +17,13 @@
 .host-row-a { color: var(--qn-accent); font-weight: 700; }
 .host-row-buttons { display: flex; gap: 0.4em; }
 .host-row-buttons > button { flex: 1; font-size: 0.95rem; min-height: 2.6rem; padding: 0.4em 0.6em; }
+
+/* Game switch and the Krypton round */
+.host-modes { display: flex; gap: 0.5em; }
+.host-modes[hidden], #host-krypton [hidden], .host-card[hidden] { display: none; }
+.host-modes > button { flex: 1; }
+.quiz-night .host-modes > [aria-pressed="true"] { border-color: var(--qn-accent); color: var(--qn-accent); }
+#hk-play .host-big { margin: 0.4em 0; }
+#hk-play .host-answer { color: var(--qn-accent); }
+.hk-marks { display: flex; gap: 0.6em; margin-bottom: 0.8em; }
+.quiz-night .hk-marks > button { flex: 1; min-height: 5.5rem; font-size: var(--qn-step-1); touch-action: manipulation; }

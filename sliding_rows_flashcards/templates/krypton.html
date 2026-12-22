@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krypton Round - Sliding Rows Flashcards</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz-night.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/krypton.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portal-nav.css') }}">
+</head>
+<body class="quiz-night">
+    {% include '_portal_nav.html' %}
+
+    <div class="container">
+        <header>
+            <h1>Krypton Round</h1>
+            <a class="qn-btn qn-skip mode-link" href="/">Themed chains</a>
+        </header>
+
+        <main id="main-content" tabindex="-1">
+            <section id="k-view" class="k-view" aria-label="Krypton round" aria-live="polite"></section>
+
+            <section id="k-setup" class="k-controls" aria-label="Start a round">
+                <fieldset class="k-times">
+                    <legend>Time for each team</legend>
+                    <label><input type="radio" name="k-seconds" value="60"> 60 seconds</label>
+                    <label><input type="radio" name="k-seconds" value="90" checked> 90 seconds</label>
+                    <label><input type="radio" name="k-seconds" value="120"> 120 seconds</label>
+                </fieldset>
+                <div class="k-buttons">
+                    <button type="button" id="k-start-btn" class="qn-go k-main">Start the clock</button>
+                </div>
+                <p>To keep the answers off this screen, open <strong>/host</strong> on your phone and follow it from the
+                    <a href="/">themed chains page</a>.</p>
+                <button type="button" id="k-reset-btn" class="qn-reset">Reset all Krypton sets</button>
+            </section>
+
+            <section id="k-play" class="k-controls" aria-label="Mark the answer" hidden>
+                <p id="k-answer" class="k-answer" aria-live="polite"></p>
+                <div class="k-buttons">
+                    <button type="button" id="k-right-btn" class="k-right k-main">Right</button>
+                    <button type="button" id="k-wrong-btn" class="qn-eliminate k-main">Wrong / pass</button>
+                </div>
+                <div class="k-buttons">
+                    <button type="button" id="k-show-btn" class="qn-skip">Show answer</button>
+                    <button type="button" id="k-pause-btn" class="qn-skip">Pause</button>
+                    <button type="button" id="k-undo-btn" class="qn-skip">Undo</button>
+                    <button type="button" id="k-end-btn" class="qn-reset">End round</button>
+                </div>
+            </section>
+
+            <section id="k-after" class="k-controls" aria-label="Next" hidden>
+                <div class="k-buttons">
+                    <button type="button" id="k-new-btn" class="qn-go k-main">Next team</button>
+                    <button type="button" id="k-undo-end-btn" class="qn-skip">Undo last mark</button>
+                </div>
+            </section>
+
+            <p id="k-message" class="k-message" role="alert"></p>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/krypton-view.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/krypton-board.js') }}"></script>
+</body>
+</html>

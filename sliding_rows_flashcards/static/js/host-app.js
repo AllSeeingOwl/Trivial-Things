@@ -2,7 +2,37 @@
 (function () {
     const $ = (id) => document.getElementById(id);
 
+    // --- Krypton round: one tap marks the answer and moves on ---
+    function renderKrypton(k) {
+        for (const phase of [['hk-setup', 'ready'], ['hk-play', 'playing'], ['hk-done', 'done']]) $(phase[0]).hidden = k.phase !== phase[1];
+        $('hk-reset-btn').hidden = k.phase === 'playing';
+        $('hk-stats').textContent = `Sets remaining: ${k.stats.remaining}/${k.stats.total}`;
+        KryptonView.clock($('hk-clock'), k);
+        if (k.phase === 'playing') {
+            $('hk-score').textContent = `Question ${k.number} · Right: ${k.score}`;
+            $('hk-question').textContent = k.host.question;
+            $('hk-answer').textContent = k.host.answer;
+            $('hk-right-btn').disabled = $('hk-wrong-btn').disabled = k.paused;
+            $('hk-undo-btn').disabled = !k.answered;
+            $('hk-pause-btn').textContent = k.paused ? 'Resume' : 'Pause';
+        } else if (k.phase === 'done') {
+            $('hk-final').textContent = `${k.score} right out of ${k.answered}`;
+        }
+    }
+
     function render(s) {
+        const krypton = s.mode === 'krypton';
+        $('host-krypton').hidden = !krypton;
+        $('host-chains').hidden = $('host-reset-btn').hidden = krypton;
+        $('hk-reset-btn').hidden = !krypton;
+        // Mid-round, only what the quizmaster needs, so every button fits on the screen.
+        const playing = krypton && s.krypton.phase === 'playing';
+        $('host-modes').hidden = document.querySelector('.host-pair').hidden = playing;
+        for (const b of $('host-modes').children) b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode));
+        if (krypton) {
+            renderKrypton(s.krypton);
+            return;
+        }
         const st = s.stats || {};
         $('host-stats').textContent = `Chains remaining: ${st.remaining}/${st.total}`;
         const list = $('host-rows');
@@ -67,6 +97,25 @@
     });
     $('host-reset-btn').addEventListener('click', () => {
         if (confirm('Reset all chains? Finished chains come back into play.')) RemoteHost.act('reset');
+    });
+
+    $('host-modes').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-mode]');
+        if (b) RemoteHost.act('mode', { mode: b.dataset.mode });
+    });
+    // The question's number goes with each mark, so a double tap can't skip a question.
+    const mark = (right) => RemoteHost.act('k_mark', { index: RemoteHost.state().krypton.answered, right });
+    $('hk-right-btn').addEventListener('click', () => mark(true));
+    $('hk-wrong-btn').addEventListener('click', () => mark(false));
+    $('hk-start-btn').addEventListener('click', () => {
+        RemoteHost.act('k_start', { seconds: Number(document.querySelector('input[name="k-seconds"]:checked').value) });
+    });
+    $('hk-pause-btn').addEventListener('click', () => RemoteHost.act(RemoteHost.state().krypton.paused ? 'k_resume' : 'k_pause'));
+    for (const [id, action] of [['hk-undo-btn', 'k_undo'], ['hk-undo-end-btn', 'k_undo'], ['hk-end-btn', 'k_end'], ['hk-new-btn', 'k_new']]) {
+        $(id).addEventListener('click', () => RemoteHost.act(action));
+    }
+    $('hk-reset-btn').addEventListener('click', () => {
+        if (confirm('Reset all Krypton sets? Sets already played can come up again.')) RemoteHost.act('k_reset');
     });
 
     RemoteHost.init({ render });

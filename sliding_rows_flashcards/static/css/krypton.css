@@ -1,0 +1,83 @@
+/* The Krypton round (krypton-view.js) on the board and the TV. Loaded after style.css and
+   remote-view.css. Kept within the older-TV baseline: flexbox with margins, no grid or gap. */
+.k-view { text-align: center; }
+.k-title { font-size: var(--qn-step-3); font-weight: 700; line-height: 1.1; margin: 0.6em 0 0.3em; }
+.quiz-night .k-sub { color: var(--qn-muted); font-weight: 700; margin: 0 0 0.6em; }
+
+.k-bar { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-variant-numeric: tabular-nums; }
+.k-score { font-size: var(--qn-step-2); }
+.k-clock { font-size: var(--qn-step-3); line-height: 1.1; }
+.k-clock.is-low { color: var(--qn-warn); }
+
+.k-last { min-height: 2em; margin: 0.8em 0; font-size: var(--qn-step-1); }
+.k-label { color: var(--qn-muted); }
+.k-verdict { margin-left: 0.8em; font-weight: 700; }
+.k-question {
+    margin: 0;
+    padding: 0.8em 0.6em;
+    font-size: var(--qn-step-3);
+    font-weight: 700;
+    line-height: 1.2;
+    background: var(--qn-surface);
+    border: 2px solid var(--qn-accent);
+    border-radius: var(--qn-radius);
+}
+.quiz-night .k-paused { color: var(--qn-muted); border-color: var(--qn-line); }
+.k-link { background: transparent; color: var(--qn-accent); text-decoration: underline; }
+
+.k-final { font-size: var(--qn-step-3); font-weight: 700; line-height: 1.1; margin: 0.2em 0 0; }
+.k-played { text-align: left; }
+.k-column { list-style: none; margin: 0; padding: 0; }
+.k-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.4em;
+    padding: 0.4em 0.8em;
+    line-height: 1.2;
+    background: var(--qn-surface);
+    border: 2px solid var(--qn-line);
+    border-radius: var(--qn-radius-sm);
+    overflow: hidden;
+    animation: k-slide 0.45s ease-out backwards;
+}
+@keyframes k-slide {
+    from { max-height: 0; opacity: 0; transform: translateX(-2em); }
+    to { max-height: 12em; opacity: 1; transform: none; }
+}
+.k-num { flex: none; width: 1.8em; color: var(--qn-muted); font-weight: 700; }
+.k-row-q { flex: 1 1 auto; min-width: 0; }
+.k-row-a { flex: none; max-width: 38%; margin-left: 0.8em; text-align: right; word-wrap: break-word; }
+.k-tick { flex: none; width: 1.4em; margin-left: 0.4em; text-align: right; font-weight: 700; }
+
+@media (min-width: 60em) {
+    .k-played.is-two { display: flex; justify-content: space-between; align-items: flex-start; }
+    .is-two .k-column { width: 49.3%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .k-row { animation: none; }
+}
+
+/* Board without a phone (/krypton) */
+.k-controls { margin-top: 1.2em; text-align: center; }
+.k-controls[hidden], .k-controls [hidden] { display: none; }
+.k-buttons { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 -0.3em; }
+.k-buttons > * { margin: 0.3em; }
+.k-buttons > .k-main { flex: 1 1 12em; font-size: var(--qn-step-1); }
+.k-times { border: 0; margin: 0 0 0.6em; padding: 0; font-weight: 700; }
+.k-times label { display: inline-block; padding: 0.4em 0.7em; cursor: pointer; }
+.k-answer { min-height: 1.5em; margin: 0 0 0.6em; font-size: var(--qn-step-1); font-weight: 700; }
+.quiz-night .k-answer { color: var(--qn-accent); }
+.quiz-night .k-right { background: var(--qn-correct); color: var(--qn-ink); }
+.k-message { min-height: 1.4em; font-weight: 700; }
+.quiz-night .k-message { color: var(--qn-wrong); }
+
+/* Following a phone (TV): sizes from the screen height */
+.remote-on .k-title { font-size: 9vh; margin-top: 12vh; }
+.remote-on .k-sub { font-size: 3.4vh; margin-bottom: 1vh; }
+.remote-on .k-score { font-size: 5vh; }
+.remote-on .k-clock { font-size: 9vh; }
+.remote-on .k-last { font-size: 4.4vh; margin: 2vh 0; }
+.remote-on .k-question { font-size: 7.5vh; padding: 5vh 3vw; }
+.remote-on .k-final { font-size: 6vh; margin: 0; }
+.remote-on .k-row { font-size: 2.6vh; margin-bottom: 0.6vh; padding: 0.4vh 1vw; line-height: 1.1; }
+.remote-on .is-two .k-row { font-size: 2vh; }

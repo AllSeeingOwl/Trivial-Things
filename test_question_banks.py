@@ -18,6 +18,7 @@ import sync_shared  # noqa: E402
 TRIVIA = ROOT / "trivia_flashcards" / "Questions & All That.csv"
 MCQ = ROOT / "mcq_flashcards" / "MCQ Questions.csv"
 SLIDING = ROOT / "sliding_rows_flashcards" / "Questions_And_Segues.csv"
+KRYPTON = ROOT / "sliding_rows_flashcards" / "Krypton_Questions.csv"
 
 # Expected row counts, header rows included. Rows may only be added at the
 # end, and only together with a matching change here.
@@ -135,6 +136,40 @@ def test_sliding_rows_chains_are_well_formed():
         # Used state is keyed on Chain_ID and Order, so each pair must be unique.
         if sorted(orders) != list(range(1, len(orders) + 1)):
             problems.append(f"{chain}: Order should run 1..{len(orders)} with no gaps or repeats, got {orders}")
+    assert not problems, "\n".join(problems)
+
+
+# --- Krypton round sheet --------------------------------------------------
+
+def test_krypton_sets_are_well_formed_and_linked():
+    """Every question must pick up the answer before it: Link is the text in the question,
+    Link_From the word in that answer it sounds like (blank when it's the same text)."""
+    with open(KRYPTON, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        assert reader.fieldnames == ["Set_ID", "Order", "Question", "Answer", "Link", "Link_From"]
+        rows = list(reader)
+    problems = []
+    sets = {}
+    for n, row in enumerate(rows, 2):
+        if not row["Question"].strip() or not row["Answer"].strip():
+            problems.append(f"row {n}: needs a question and an answer")
+        sets.setdefault(row["Set_ID"], []).append((n, row))
+    for set_id, items in sets.items():
+        if [r["Order"] for _, r in items] != [str(i) for i in range(1, 26)]:
+            problems.append(f"{set_id}: Order should run 1..25")
+        previous = None
+        for n, row in items:
+            link, source = row["Link"], row["Link_From"] or row["Link"]
+            if previous is None:
+                if link:
+                    problems.append(f"row {n}: the first question has nothing to link to")
+            elif not link or link.lower() not in row["Question"].lower():
+                problems.append(f"row {n}: Link {link!r} is not in the question")
+            elif source.lower() not in previous.lower():
+                problems.append(f"row {n}: {source!r} is not in the last answer, {previous!r}")
+            previous = row["Answer"]
+    questions = [r["Question"] for r in rows]
+    assert len(set(questions)) == len(questions), "a question appears twice"
     assert not problems, "\n".join(problems)
 
 
