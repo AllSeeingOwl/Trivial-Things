@@ -55,7 +55,7 @@ Tim Rice wrote the lyrics for 'Jesus Christ Superstar'. Who composed the music?,
 "Thanks to the Beatles, which London street sign is said to be stolen more than any other?",Abbey Road,FALSE,Which Nobel Prize-winning author wrote 'East of Eden' and 'The Grapes of Wrath'?,John Steinbeck,FALSE
 The Bradford Bulls and Leeds Rhinos rugby league teams are both from which county?,West Yorkshire,FALSE,The Victoria Falls lie on which African river?,Zambezi,FALSE
 What is the longest a UK Parliament can sit before a general election must be held?,Five Years,FALSE,"Which long, black, oar-powered boat is a symbol of Venice?",Gondola,FALSE
-"Which three-letter word can be added to the end of 'band', 'mass' and 'pass'?",Age,FALSE,"In 1922 Kellogg's started selling Corn Flakes in Britain, along with which bran cereal?",All Bran,FALSE
+Which three-letter word turns a 'band' into a wound dressing when added to the end?,Age,FALSE,"In 1922 Kellogg's started selling Corn Flakes in Britain, along with which bran cereal?",All Bran,FALSE
 Which Irish boy band took the Osmonds' 'Love Me for a Reason' back into the charts in 1994?,Boyzone,FALSE,Coal is mostly made of which chemical element?,Carbon,FALSE
 What were Peter Fonda and Dennis Hopper riding across America in 'Easy Rider'?,Motorbikes,FALSE,What is the word for an animal that eats only plants?,Herbivore,FALSE
 Teatro alla Scala is the famous opera house of which Italian city?,Milan,FALSE,"The slang word 'plonk', for cheap wine, is thought to have come from which country?",Australia,FALSE
@@ -152,7 +152,7 @@ Your occiput is which part of your body?,Back of The Head,FALSE,Which European c
 Which Hollywood star turned princess was shown on a US postage stamp in 1993?,Grace Kelly,FALSE,Rosencrantz and Guildenstern are Danish courtiers in which Shakespeare tragedy?,Hamlet,FALSE
 "On a ship, what does a binnacle house?",The Compass,FALSE,East Pakistan became which independent country in 1971?,Bangladesh,FALSE
 Which ancient name for Britain may refer to the white cliffs of Dover?,Albion,FALSE,A 'dactylogram' is a more formal name for what?,A Fingerprint,FALSE
-"To put a frog into a trance-like state, which part are you supposed to stroke?",Its belly,FALSE,"Which Cunard liner retired in 1967 and became a floating hotel in Long Beach, California?",The Queen Mary,FALSE
+'Army' is the collective noun for a group of which amphibians?,Frogs,FALSE,"Which Cunard liner retired in 1967 and became a floating hotel in Long Beach, California?",The Queen Mary,FALSE
 Edzell Blue is a Scottish variety of which vegetable?,Potato,FALSE,Which country formally accepted responsibility for the 1988 Lockerbie bombing?,Libya,FALSE
 "In the film My Fair Lady, which three place names beginning with H does Eliza Doolittle practise pronouncing?","Hertford, Hereford & Hampshire",FALSE,"Which Scottish comedian, nicknamed 'the Big Yin', married Pamela Stephenson?",Billy Connolly,FALSE
 The Gay-Lussac scale measures the strength of what?,Alcohol,FALSE,Catherine Zeta-Jones won an Oscar playing Velma Kelly in which 2002 musical?,Chicago,FALSE
@@ -242,9 +242,9 @@ An ombrophobe would want to stay indoors during what weather?,Rain,FALSE,Which s
 "Who drew the comic strip detective Dick Tracy, first published in 1931?",Chester Gould,FALSE,"Which actor played Rick Blaine, owner of Rick's Café, in 'Casablanca'?",Humphrey Bogart,FALSE
 Walter Disney's middle name was what?,Elias,FALSE,Who directed the 1975 shark thriller 'Jaws'?,Steven Spielberg,FALSE
 The board game Ludo takes its name from the Latin for what?,I Play,FALSE,Del Boy and Rodney share which surname in 'Only Fools and Horses'?,Trotter,FALSE
-"Roughly 40,000 of what are said to give an elephant's trunk its flexibility?",Muscles,FALSE,"Basil, Sybil and Manuel ran which fictional Torquay hotel?",Fawlty Towers,FALSE
-What shade is cerulean?,Sky Blue,FALSE,Which 1997 film equalled Ben-Hur's record haul of 11 Oscars?,Titanic,FALSE
-A British police officer's truncheon is called what by American cops?,Nightsticks,FALSE,Which pub stands at the heart of 'Coronation Street'?,The Rovers Return,FALSE
+"An elephant's trunk has no bones. What does it have tens of thousands of, making it so flexible?",Muscles,FALSE,"Basil, Sybil and Manuel ran which fictional Torquay hotel?",Fawlty Towers,FALSE
+Cerulean is a shade of which colour?,Blue (sky blue),FALSE,Which 1997 film equalled Ben-Hur's record haul of 11 Oscars?,Titanic,FALSE
+Which word beginning with N do American police use for a British officer's truncheon?,Nightstick,FALSE,Which pub stands at the heart of 'Coronation Street'?,The Rovers Return,FALSE
 Linda Lee Danvers is the secret identity of which DC Comics heroine?,Supergirl,FALSE,Which actor was the first to play James Bond in the official film series?,Sean Connery,FALSE
 "A few days after the Penny Black in 1840, which postage stamp followed?",The Two Penny Blue,FALSE,Which 1951 Ealing comedy stars Alec Guinness as a timid bank clerk who plots to steal gold bullion?,The Lavender Hill Mob,FALSE
 In which country do you pay in dong?,Vietnam,FALSE,"Which European river passes through four capital cities, including Vienna, Budapest and Belgrade?",Danube,FALSE
@@ -253,7 +253,7 @@ The US has the bald eagle. Which bird won the 2015 vote to be Britain's national
 Yorkshireman Percy Shaw patented which road safety device in 1934?,Cat's Eyes,FALSE,Lake Titicaca straddles the border between Peru and which country?,Bolivia,FALSE
 Which Old Testament queen was thrown from a window and eaten by dogs?,Jezebel,FALSE,Which stretch of water separates New Zealand's North and South Islands?,Cook Strait,FALSE
 Which 1971 Rolling Stones album had a real zip on Andy Warhol's cover?,Sticky Fingers,FALSE,Which Scottish city's name is shared by the capital of Western Australia?,Perth,FALSE
-"Caracas is the capital of which country, home to the Angel Falls?",Venezuela,FALSE,"Mount Etna, Europe's highest active volcano, rises above which island?",Sicily,FALSE
+"Caracas is the capital of which country, home to the Angel Falls?",Venezuela,FALSE,"Mount Etna, one of the world's most active volcanoes, rises above which island?",Sicily,FALSE
 "Measured by area, England's biggest island is which?",Isle of Wight,FALSE,"Fingal's Cave, which inspired Mendelssohn, is on which small Hebridean island?",Staffa,FALSE
 Set A,,USED,Set B,,USED
 The former prison island of Alcatraz lies in which American bay?,San Francisco Bay,FALSE,Which mountain range runs down the length of Italy like a spine?,Apennines,FALSE
@@ -275,7 +275,7 @@ Which Roman emperor ordered a wall built across northern England around AD 122?,
 Which ship carried the Pilgrim Fathers across the Atlantic in 1620?,The Mayflower,FALSE,A heptagon is a flat shape with how many sides?,Seven,FALSE
 Which gemstone traditionally marks a 40th wedding anniversary?,Ruby,FALSE,Which three letters make up the Morse code distress signal?,SOS,FALSE
 A full day lasts how many minutes?,"1,440",FALSE,"In 2012, the clock tower that houses Big Ben was renamed in honour of which monarch?",Elizabeth II,FALSE
-What is the name of the mark on a ship's hull showing how deeply it can safely be loaded?,Plimsoll line,FALSE,Which letter of the alphabet appears in none of the 50 US state names?,Q,FALSE
+"Which mark on a ship's hull, named after a Victorian MP, shows how deeply it can safely be loaded?",Plimsoll line,FALSE,Which letter of the alphabet appears in none of the 50 US state names?,Q,FALSE
 ,,FALSE,,,FALSE
 ,,FALSE,,,FALSE
 ,,FALSE,,,FALSE
