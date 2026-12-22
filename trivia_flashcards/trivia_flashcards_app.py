@@ -6,9 +6,11 @@ import sqlite3
 
 try:
     from sentry_setup import init_sentry
+    from checked import checked_first
     from remote import RoomError, RoomStore, add_remote_routes
 except ModuleNotFoundError:
     from trivia_flashcards.sentry_setup import init_sentry
+    from trivia_flashcards.checked import checked_first
     from trivia_flashcards.remote import RoomError, RoomStore, add_remote_routes
 
 # Start Sentry (if SENTRY_DSN is set) before the Flask app is created.
@@ -167,8 +169,14 @@ def reset_all_questions():
         for q in _questions_cache.values():
             q['used'] = False
 
+# Questions the board has shown since its page was last opened. They lose their place at the
+# front of the queue, so Skip moves on (see checked.py).
+_shown_on_board = set()
+
+
 @app.route('/')
 def index():
+    _shown_on_board.clear()
     return render_template('index.html')
 
 
@@ -189,7 +197,8 @@ def get_random_question():
     if not unused_questions:
         return jsonify({'error': 'No unused questions left!', 'stats': stats}), 404
 
-    question = random.choice(unused_questions)
+    question = random.choice(checked_first(unused_questions, _shown_on_board))
+    _shown_on_board.add(question['id'])
 
     question_data = dict(question)
     question_data['stats'] = stats
@@ -237,6 +246,7 @@ def mark_used():
 @app.route('/api/reset', methods=['POST'])
 def reset():
     reset_all_questions()
+    _shown_on_board.clear()
     return jsonify({'success': True})
 
 
@@ -247,7 +257,7 @@ def reset():
 
 class TriviaGame:
     def new_state(self):
-        state = {'qid': None, 'revealed': False}
+        state = {'qid': None, 'revealed': False, 'skipped': []}
         self._next(state)
         return state
 
@@ -260,9 +270,11 @@ class TriviaGame:
         return load_questions().get(state['qid']) if state['qid'] else None
 
     def _next(self, state, avoid=None):
+        if avoid:
+            state['skipped'].append(avoid)
         unused = [q for q in load_questions().values() if not q['used']]
         others = [q for q in unused if q['id'] != avoid]
-        pool = others or unused
+        pool = checked_first(others or unused, state['skipped'])
         state['qid'] = random.choice(pool)['id'] if pool else None
         state['revealed'] = False
 
@@ -297,6 +309,7 @@ class TriviaGame:
             self._next(state)
         elif action == 'reset':
             reset_all_questions()
+            state['skipped'] = []
             self._next(state)
         else:
             raise RoomError('Unknown action.')

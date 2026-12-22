@@ -7,10 +7,12 @@ import time
 
 try:
     from sentry_setup import init_sentry
+    from checked import checked_first
     from krypton import KryptonBank, KryptonRound
     from remote import RoomError, RoomStore, add_remote_routes
 except ModuleNotFoundError:
     from sliding_rows_flashcards.sentry_setup import init_sentry
+    from sliding_rows_flashcards.checked import checked_first
     from sliding_rows_flashcards.krypton import KryptonBank, KryptonRound
     from sliding_rows_flashcards.remote import RoomError, RoomStore, add_remote_routes
 
@@ -189,8 +191,18 @@ def reset_all_chains():
             for q in chain_data['questions']:
                 q['used'] = False
 
+# Chains the board has shown since its page was last opened. They lose their place at the front
+# of the queue, so Next moves on (see checked.py).
+_shown_on_board = set()
+
+
+def _checked_chains_first(chains, seen):
+    return checked_first(chains, seen, key='chain_id', questions=lambda c: c['questions'])
+
+
 @app.route('/')
 def index():
+    _shown_on_board.clear()
     return render_template('index.html')
 
 
@@ -218,7 +230,8 @@ def get_random_chain():
         return jsonify(
             {'error': 'No unused chains left!', 'stats': stats}), 404
 
-    random_chain = random.choice(unused_chains)
+    random_chain = random.choice(_checked_chains_first(unused_chains, _shown_on_board))
+    _shown_on_board.add(random_chain['chain_id'])
     return jsonify({
         'chain_id': random_chain['chain_id'],
         'questions': random_chain.get('api_questions') or [
@@ -269,6 +282,7 @@ def mark_used():
 @app.route('/api/reset', methods=['POST'])
 def reset():
     reset_all_chains()
+    _shown_on_board.clear()
 
     chains = load_chains()
     # ⚡ Bolt Optimization: Memory-efficient counting
@@ -313,7 +327,7 @@ class SlidingRowsGame:
 
     def new_state(self):
         state = {'mode': 'chains', 'krypton': self.krypton.new_state(),
-                 'chain_id': None, 'rows': [], 'counted': False}
+                 'chain_id': None, 'rows': [], 'counted': False, 'skipped': []}
         self._next(state)
         return state
 
@@ -326,9 +340,11 @@ class SlidingRowsGame:
         return load_chains().get(state['chain_id']) if state['chain_id'] else None
 
     def _next(self, state, avoid=None):
+        if avoid:
+            state['skipped'].append(avoid)
         unused = [c for c in load_chains().values() if not c['used']]
         pool = [c for c in unused if c['chain_id'] != avoid] or unused
-        chain = random.choice(pool) if pool else None
+        chain = random.choice(_checked_chains_first(pool, state['skipped'])) if pool else None
         state['chain_id'] = chain['chain_id'] if chain else None
         state['rows'] = [HIDDEN] * (len(chain['questions']) if chain else 0)
         state['counted'] = False
@@ -388,6 +404,7 @@ class SlidingRowsGame:
             self._next(state, avoid=chain['chain_id'] if chain else None)
         elif action == 'reset':
             reset_all_chains()
+            state['skipped'] = []
             self._next(state)
         else:
             raise RoomError('Unknown action.')

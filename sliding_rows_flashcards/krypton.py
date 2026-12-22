@@ -9,8 +9,10 @@ import random
 import time
 
 try:
+    from checked import checked_first
     from remote import RoomError
 except ModuleNotFoundError:
+    from sliding_rows_flashcards.checked import checked_first
     from sliding_rows_flashcards.remote import RoomError
 
 ROUND_SECONDS = (60, 90, 120)
@@ -59,11 +61,14 @@ class KryptonBank:
         return {'total': len(self.sets()), 'remaining': len(self._unused())}
 
     def take(self):
-        """A random unplayed set's id, now marked as played; None if there are none left."""
+        """A random unplayed set's id (fully double-checked sets first), now marked as played;
+        None if there are none left."""
         unused = self._unused()
         if not unused:
             return None
-        set_id = random.choice(unused)
+        pool = checked_first([{'id': s, 'questions': self.sets()[s]} for s in unused], questions=lambda s: [
+            {part: ''.join(q[part]) for part in ('question', 'answer')} for q in s['questions']])
+        set_id = random.choice(pool)['id']
         with self.connect() as conn:
             conn.execute('INSERT OR IGNORE INTO krypton_state (set_id) VALUES (?)', (set_id,))
         return set_id

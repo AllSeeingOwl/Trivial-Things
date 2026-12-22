@@ -12,10 +12,12 @@ import random
 import time
 
 try:
+    from checked import checked_first
     from maze import choose_size, direction, distances, generate, neighbours
     from questions import BANK_LABELS, questions_needed
     from remote import RoomError
 except ModuleNotFoundError:
+    from trivia_maze.checked import checked_first
     from trivia_maze.maze import choose_size, direction, distances, generate, neighbours
     from trivia_maze.questions import BANK_LABELS, questions_needed
     from trivia_maze.remote import RoomError
@@ -39,6 +41,9 @@ class MazeGame:
         self._by_id = {q['id']: q for qs in self.banks.values() for q in qs}
         self.now = now
         self.rng = rng or random.Random()
+        # Questions asked in any game since the server started: "used" starts afresh each game,
+        # so without this every game would open with the same few checked questions.
+        self._asked = set()
 
     # --- state ---------------------------------------------------------------------------
 
@@ -275,7 +280,8 @@ class MazeGame:
                           if i in self._by_id and self._usable(bank, self._by_id[i])), None)
             if reuse is None:
                 raise RoomError('There are no questions left in this bank.')
-        q = reuse or self.rng.choice(pool)
+        q = reuse or self.rng.choice(checked_first(pool, self._asked))
+        self._asked.add(q['id'])
         choices = None
         if bank == 'mcq':
             choices = self._dedupe(q['choices'], q['answer'])

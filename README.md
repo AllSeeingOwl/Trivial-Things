@@ -174,6 +174,8 @@ cd tools/frontend && npm ci && ./build.sh
 
 Every new or changed question needs its answer confirmed by two different websites, and the second can't be Wikipedia. Both links go in `question_checks/sources.csv`. The rule is in `CLAUDE.md`, so Claude sessions follow it, and the tests fail if a question in the trivia, multiple-choice, Sliding Rows or Krypton banks has no record. It's free and needs no API key: `python tools/question_checks.py` shows what is missing, and `--backlog 20` lists the next 20 older questions to check.
 
+The games ask double-checked questions first, and use the rest only once those run out or are skipped. After adding to `question_checks/sources.csv`, run `python tools/sync_shared.py` to update the list in each game.
+
 ### Phone remote
 
 Trivia Flashcards, MCQ Flashcards, Sliding Rows, What The Spell and Trivia Maze can be run from the quizmaster's phone while the board is on a TV, so the room doesn't see answers early:

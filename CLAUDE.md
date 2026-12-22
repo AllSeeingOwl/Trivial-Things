@@ -21,12 +21,24 @@ This applies whenever you add a quiz question or change a question or its answer
 4. **Record it** in `question_checks/sources.csv`: the question and answer exactly as in the
    bank, both links, and the date. Only record a page you actually found to support the
    answer. If the sources disagree or no second source exists, don't use the question.
-5. Run `python tools/question_checks.py`. It costs nothing and needs no API key. The same
+5. Run `python tools/sync_shared.py`, which copies the list into the games so they ask
+   double-checked questions first.
+6. Run `python tools/question_checks.py`. It costs nothing and needs no API key. The same
    check runs in the tests on every pull request.
 
 The automatic check covers the trivia, multiple-choice, Sliding Rows and Krypton banks. Follow
 the same steps for questions elsewhere (Trivia Maze, Point It Out and so on), even though
 nothing enforces it there.
+
+## Double-checked questions are asked first
+
+Trivia, multiple choice, Sliding Rows, Krypton and Trivia Maze pick from the questions in
+`question_checks/sources.csv` first, and use the rest only once those run out or are skipped.
+A chain or Krypton set goes first only when every question in it is recorded. The code is
+`shared/checked/checked.py`: edit it there, not in the copies. Keep this rule in any new way of
+picking a question (`random.choice(checked_first(pool, seen))`), and use it in any new quiz game.
+
+## The backlog
 
 Never add lines to `question_checks/before_rule.csv` to get past the check: it lists the
 questions that were already here when the rule began. To work through that backlog, run
