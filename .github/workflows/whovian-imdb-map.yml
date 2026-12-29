@@ -1,0 +1,59 @@
+name: Whovian Degrees IMDb map
+
+# Builds the shortest-path map Whovian Degrees reads at start-up (see
+# whovian_degrees/imdb_build/README.md). It is kept as an Actions artifact, which
+# needs a GitHub sign-in to download, not as a public release: IMDb's datasets are
+# for personal, non-commercial use.
+
+on:
+  schedule:
+    - cron: '23 3 2 * *'  # 03:23 UTC on the 2nd of each month
+  workflow_dispatch:
+    inputs:
+      min_votes:
+        description: 'Minimum IMDb votes a title needs to count'
+        default: '100'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install build tools
+        run: pip install "numpy>=2,<3" "scipy>=1.13,<2" "pandas>=2.2,<4"
+
+      - name: Download IMDb's datasets
+        run: |
+          mkdir -p "$RUNNER_TEMP/imdb"
+          for f in name.basics title.basics title.principals title.episode title.ratings; do
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/imdb/$f.tsv.gz" "https://datasets.imdbws.com/$f.tsv.gz"
+          done
+          ls -la "$RUNNER_TEMP/imdb"
+
+      - name: Build the map
+        env:
+          MIN_VOTES: ${{ inputs.min_votes || '100' }}
+        run: |
+          case "$MIN_VOTES" in ''|*[!0-9]*) echo "min_votes must be a whole number"; exit 1;; esac
+          python -I whovian_degrees/imdb_build/prepare.py "$RUNNER_TEMP/imdb" "$RUNNER_TEMP/work"
+          python -I whovian_degrees/imdb_build/build.py "$RUNNER_TEMP/work" "$MIN_VOTES" \
+            --export "$RUNNER_TEMP/out/imdb_map.bin.gz"
+
+      - name: Keep the map for the app
+        uses: actions/upload-artifact@v7
+        with:
+          name: whovian-imdb-map
+          path: ${{ runner.temp }}/out/imdb_map.bin.gz
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error

@@ -143,6 +143,10 @@ services:
         sync: false
       - key: TMDB_API_KEY
         sync: false
+      - key: WHOVIAN_IMDB_MAP_GITHUB_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
 
   - type: web
     name: trivial-things-trivia-maze
