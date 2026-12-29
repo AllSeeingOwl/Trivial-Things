@@ -31,7 +31,8 @@ const CheckBadge = ({
 // Where a path came from: worked out from IMDb's data, or suggested by the AI
 const SOURCE_LABELS = {
   imdb: 'Shortest path in IMDb\'s cast lists.',
-  ai: 'Suggested by Google Gemini.'
+  gemini: 'Suggested by Google Gemini.',
+  claude: 'Suggested by Claude (Anthropic).'
 };
 
 // The path from the starting actor to one Doctor, step by step
@@ -73,7 +74,21 @@ const App = () => {
   const [message, setMessage] = React.useState(''); // State for general messages/errors
   const [mode, setMode] = React.useState('one'); // 'one' = a single Doctor, 'all' = every Doctor
   const [allResults, setAllResults] = React.useState(null); // Result of linking to every Doctor
+  const [aiOptions, setAiOptions] = React.useState([]); // AI services the server can ask
+  const [ai, setAi] = React.useState(''); // The chosen AI ('' = the server's default)
 
+  // Ask which AI services are set up; a choice is shown only when there is more than one.
+  React.useEffect(() => {
+    let cancelled = false;
+    fetch('/api/ai-options').then(response => response.ok ? response.json() : null).then(data => {
+      if (cancelled || !data || !Array.isArray(data.providers)) return;
+      setAiOptions(data.providers);
+      setAi(data.default || '');
+    }).catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const portalUrl = React.useMemo(() => {
     if (typeof window !== 'undefined') {
       const h = window.location.hostname;
@@ -113,7 +128,8 @@ const App = () => {
         },
         body: JSON.stringify({
           startActor,
-          targetDoctor
+          targetDoctor,
+          ai: ai || undefined
         })
       });
       const result = await response.json();
@@ -152,7 +168,8 @@ const App = () => {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          startActor
+          startActor,
+          ai: ai || undefined
         })
       });
       const result = await response.json();
@@ -259,7 +276,19 @@ const App = () => {
   }, "Select a Doctor"), doctorActors.map(doctor => /*#__PURE__*/React.createElement("option", {
     key: doctor,
     value: doctor
-  }, doctor)))), mode === 'all' && /*#__PURE__*/React.createElement("p", {
+  }, doctor)))), aiOptions.length > 1 && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    htmlFor: "aiChoice",
+    className: "block text-purple-200 text-sm font-medium mb-2"
+  }, "AI to ask when IMDb's cast lists don't link them:"), /*#__PURE__*/React.createElement("select", {
+    id: "aiChoice",
+    value: ai,
+    onChange: e => setAi(e.target.value),
+    disabled: loading,
+    className: "w-full p-3 rounded-md bg-gray-700 border border-purple-600 focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none text-white disabled:opacity-50 disabled:cursor-not-allowed"
+  }, aiOptions.map(option => /*#__PURE__*/React.createElement("option", {
+    key: option.id,
+    value: option.id
+  }, option.name)))), mode === 'all' && /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-purple-200"
   }, "We'll try to link this actor to all ", doctorActors.length, " Doctors, using the fewest connections we can find for each.")), /*#__PURE__*/React.createElement("div", {
     className: "flex flex-col sm:flex-row justify-center gap-4 mb-8"
@@ -344,7 +373,7 @@ const App = () => {
     src: "/static/img/tmdb-logo.svg",
     alt: "The Movie Database (TMDB)",
     className: "h-4 w-auto"
-  })), /*#__PURE__*/React.createElement("p", null, "Paths are worked out from IMDb's cast lists where possible, otherwise suggested by", ' ', "Google Gemini, and checked against TMDB.", ' ', "Information courtesy of", ' ', /*#__PURE__*/React.createElement("a", {
+  })), /*#__PURE__*/React.createElement("p", null, "Paths are worked out from IMDb's cast lists where possible, otherwise suggested by", ' ', aiOptions.some(o => o.id === 'claude') ? aiOptions.length > 1 ? 'Google Gemini or Claude (Anthropic)' : 'Claude (Anthropic)' : 'Google Gemini', ", and checked against TMDB.", ' ', "Information courtesy of", ' ', /*#__PURE__*/React.createElement("a", {
     href: "https://www.imdb.com/",
     target: "_blank",
     rel: "noopener noreferrer",

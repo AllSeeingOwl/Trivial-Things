@@ -178,7 +178,7 @@ class TestSearchUsesMap(unittest.TestCase):
         self.assertIn('Tom Baker', prompt)
         sources = {r['doctor']: r['source'] for r in body['results']}
         self.assertEqual(sources['William Hartnell'], 'imdb')
-        self.assertEqual(sources['Tom Baker'], 'ai')
+        self.assertEqual(sources['Tom Baker'], 'gemini')
         self.assertTrue(body['allLinked'])
         self.assertEqual([r['doctor'] for r in body['results']], whovian_app.DOCTOR_ACTORS)
 
@@ -193,7 +193,7 @@ class TestSearchUsesMap(unittest.TestCase):
         body = self.client.post('/api/connect', json={'startActor': 'Someone Obscure',
                                                       'targetDoctor': 'Matt Smith'}).json
         self.assertEqual(mock_urlopen.call_count, 1)
-        self.assertEqual(body['result']['source'], 'ai')
+        self.assertEqual(body['result']['source'], 'gemini')
 
 
 if __name__ == '__main__':

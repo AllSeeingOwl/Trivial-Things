@@ -99,6 +99,8 @@ services:
       - GEMINI_API_KEY
       - TMDB_API_KEY
       - WHOVIAN_IMDB_MAP_GITHUB_TOKEN
+      - ANTHROPIC_API_KEY
+      - WHOVIAN_AI_PROVIDER
 
   trivia_maze:
     build: ./trivia_maze

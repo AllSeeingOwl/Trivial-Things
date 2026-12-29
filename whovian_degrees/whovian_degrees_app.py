@@ -10,6 +10,11 @@ from collections import OrderedDict
 from flask import Flask, jsonify, request, render_template
 
 try:
+    import anthropic
+except ImportError:  # Claude is optional: without the SDK only Gemini is offered
+    anthropic = None
+
+try:
     from sentry_setup import init_sentry
     from tmdb_check import verify_results
     import imdb_paths
@@ -124,6 +129,26 @@ def add_security_headers(response):
 def index():
     return render_template('index.html')
 
+@app.route('/api/ai-options')
+def ai_options():
+    """Which AI services this server can ask, so the page can offer a choice."""
+    providers = available_providers()
+    return jsonify({
+        'providers': [{'id': p, 'name': AI_PROVIDER_NAMES[p]} for p in providers],
+        'default': providers[0] if providers else None,
+    })
+
+
+def requested_ai(data):
+    """The 'ai' field of a request: None, 'gemini' or 'claude'. Returns (value, error_response)."""
+    ai = data.get('ai')
+    if ai is None or ai == '':
+        return None, None
+    if not isinstance(ai, str) or ai not in AI_PROVIDERS:
+        return None, (jsonify({'error': 'Invalid ai. Must be "gemini" or "claude"'}), 400)
+    return ai, None
+
+
 @app.route('/api/connect', methods=['POST'])
 def connect_actors():
     """Link an actor to one chosen Doctor."""
@@ -159,7 +184,11 @@ def connect_actors():
     if target_doctor not in DOCTOR_ACTORS_SET:
         return jsonify({'error': 'Invalid targetDoctor. Must be a valid Doctor Who actor'}), 400
 
-    results, error = find_paths(start_actor, [target_doctor], GEMINI_TIMEOUT)
+    ai, error = requested_ai(data)
+    if error:
+        return error
+
+    results, error = find_paths(start_actor, [target_doctor], GEMINI_TIMEOUT, ai)
     if error:
         return error
     result = results[0]
@@ -173,17 +202,17 @@ def connect_actors():
     })
 
 
-def _cache_key(start_actor, doctors):
-    return (' '.join(start_actor.casefold().split()), tuple(doctors))
+def _cache_key(start_actor, doctors, provider='gemini'):
+    return (' '.join(start_actor.casefold().split()), tuple(doctors), provider)
 
 
-def cache_get(start_actor, doctors):
+def cache_get(start_actor, doctors, provider='gemini'):
     """A copy of the remembered results for this search, or None.
 
     A one-Doctor search can also be answered from an earlier all-Doctors search."""
-    keys = [_cache_key(start_actor, doctors)]
+    keys = [_cache_key(start_actor, doctors, provider)]
     if len(doctors) == 1:
-        keys.append(_cache_key(start_actor, DOCTOR_ACTORS))
+        keys.append(_cache_key(start_actor, DOCTOR_ACTORS, provider))
     now = time.time()
     with CACHE_LOCK:
         for key in keys:
@@ -201,45 +230,49 @@ def cache_get(start_actor, doctors):
     return None
 
 
-def cache_put(start_actor, doctors, results):
+def cache_put(start_actor, doctors, results, provider='gemini'):
+    key = _cache_key(start_actor, doctors, provider)
     with CACHE_LOCK:
-        RESULT_CACHE[_cache_key(start_actor, doctors)] = (time.time(), copy.deepcopy(results))
-        RESULT_CACHE.move_to_end(_cache_key(start_actor, doctors))
+        RESULT_CACHE[key] = (time.time(), copy.deepcopy(results))
+        RESULT_CACHE.move_to_end(key)
         while len(RESULT_CACHE) > CACHE_MAX_ENTRIES:
             RESULT_CACHE.popitem(last=False)
 
 
-def find_paths(start_actor, doctors, timeout):
+def find_paths(start_actor, doctors, timeout, provider=None):
     """Find the shortest path from start_actor to each of doctors, then check each step
     on TMDB. Returns (results, None) or (None, flask_error_response).
 
-    Paths come from the IMDb map when it is loaded and knows the actor; Gemini is asked
-    only for the Doctors the map can't reach, or for actors it doesn't know. Results are
-    remembered for CACHE_TTL, so a repeated search costs nothing."""
-    cached = cache_get(start_actor, doctors)
+    Paths come from the IMDb map when it is loaded and knows the actor; the AI (provider:
+    'gemini' or 'claude', else the server's default) is asked only for the Doctors the map
+    can't reach, or for actors it doesn't know. Results are remembered for CACHE_TTL, so a
+    repeated search costs nothing."""
+    provider = choose_provider(provider)
+    cached = cache_get(start_actor, doctors, provider)
     if cached is not None:
         print(f"Answered from cache ({len(doctors)} Doctor{'s' if len(doctors) != 1 else ''}); "
-              f"no Gemini request needed", flush=True)
+              f"no AI request needed", flush=True)
         return cached, None
 
     imdb_map = imdb_paths.current()
     results = imdb_map.find(start_actor, doctors, MAX_STEPS) if imdb_map else None
     if results is None:
-        results, error = ask_gemini(start_actor, doctors, timeout)
+        results, error = ask_ai(start_actor, doctors, timeout, provider)
         if error:
             return None, error
     else:
         missing = [r['doctor'] for r in results if not r['found']]
         print(f"Answered from IMDb map: {len(doctors) - len(missing)} of {len(doctors)} "
               f"Doctor{'s' if len(doctors) != 1 else ''}"
-              + (f"; asking Gemini for {len(missing)}" if missing else "; no Gemini request needed"),
+              + (f"; asking {AI_PROVIDER_NAMES[provider]} for {len(missing)}" if missing
+                 else "; no AI request needed"),
               flush=True)
         if missing:
-            extra, error = ask_gemini(start_actor, missing, timeout)
+            extra, error = ask_ai(start_actor, missing, timeout, provider)
             if extra:
                 by_doctor = {r['doctor']: r for r in extra}
                 results = [by_doctor.get(r['doctor'], r) if not r['found'] else r for r in results]
-            # If Gemini fails here, the IMDb paths are still worth showing.
+            # If the AI fails here, the IMDb paths are still worth showing.
 
     tmdb_key = os.environ.get('TMDB_API_KEY')
     tmdb_error = verify_results(results, start_actor, tmdb_key)
@@ -247,17 +280,11 @@ def find_paths(start_actor, doctors, timeout):
         print(f"TMDB check skipped: {tmdb_error}", flush=True)
     # Don't remember results whose TMDB check failed for a passing reason (TMDB down or slow).
     if not tmdb_error or not tmdb_key:
-        cache_put(start_actor, doctors, results)
+        cache_put(start_actor, doctors, results, provider)
     return results, None
 
 
-def ask_gemini(start_actor, doctors, timeout):
-    """Ask Gemini for the shortest path from start_actor to each of doctors.
-    Returns (results, None) or (None, flask_error_response)."""
-    api_key = os.environ.get('GEMINI_API_KEY')
-    if not api_key:
-        return None, (jsonify({'error': 'Server configuration error: API key missing'}), 500)
-
+def build_prompt(start_actor, doctors):
     doctor_list = ', '.join(doctors)
     prompt = (
         f"For the actor \"{start_actor}\", find the SHORTEST connection path to EACH of these "
@@ -272,6 +299,34 @@ def ask_gemini(start_actor, doctors, timeout):
         f"{MAX_STEPS} steps to a Doctor, set found to false and steps to an empty list.\n"
         f"Return one entry per Doctor, using the Doctor's name exactly as written above."
     )
+    return prompt
+
+
+def ask_ai(start_actor, doctors, timeout, provider):
+    """Ask the chosen AI for the shortest path from start_actor to each of doctors.
+    Returns (results, None) or (None, flask_error_response)."""
+    prompt = build_prompt(start_actor, doctors)
+    if provider == 'claude':
+        text, error = call_claude(prompt, timeout)
+    else:
+        text, error = ask_gemini_text(prompt, timeout)
+    if error:
+        return None, error
+
+    results = parse_all_doctors_reply(text, doctors)
+    if results is None:
+        print(f"Unparseable reply from {AI_PROVIDER_NAMES[provider]}: {text[:500]!r}", flush=True)
+        return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
+    for r in results:
+        r['source'] = provider
+    return results, None
+
+
+def ask_gemini_text(prompt, timeout):
+    """Send the prompt to Gemini. Returns (reply text, None) or (None, flask_error_response)."""
+    api_key = os.environ.get('GEMINI_API_KEY')
+    if not api_key:
+        return None, (jsonify({'error': 'Server configuration error: API key missing'}), 500)
 
     generation_config = {
         "responseMimeType": "application/json",
@@ -284,17 +339,7 @@ def ask_gemini(start_actor, doctors, timeout):
         "generationConfig": generation_config,
     }
 
-    text, error = call_gemini(payload, api_key, timeout)
-    if error:
-        return None, error
-
-    results = parse_all_doctors_reply(text, doctors)
-    if results is None:
-        print(f"Unparseable reply from Gemini: {text[:500]!r}", flush=True)
-        return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
-    for r in results:
-        r['source'] = 'ai'
-    return results, None
+    return call_gemini(payload, api_key, timeout)
 
 
 class GeminiTimeout(Exception):
@@ -338,7 +383,7 @@ def _gemini_attempt(model, payload, api_key, timeout):
 
 
 def record_usage(usage):
-    """Add one reply's token counts to the running totals. Returns a short log string."""
+    """Add one Gemini reply's token counts to the running totals. Returns a short log string."""
     def count(name):
         value = usage.get(name, 0)
         return value if isinstance(value, int) and value >= 0 else 0
@@ -346,14 +391,105 @@ def record_usage(usage):
     prompt, answer, thinking = count('promptTokenCount'), count('candidatesTokenCount'), count('thoughtsTokenCount')
     output = answer + thinking
     cost = (prompt * GEMINI_PRICE_INPUT_PER_M + output * GEMINI_PRICE_OUTPUT_PER_M) / 1_000_000
+    return _add_usage(prompt, output, cost,
+                      f"tokens: {prompt:,} in, {answer:,} out, {thinking:,} thinking, about ${cost:.4f}")
+
+
+def record_claude_usage(model, usage):
+    """Add one Claude reply's token counts (thinking is part of output) to the running totals."""
+    def count(name):
+        value = getattr(usage, name, 0)
+        return value if isinstance(value, int) and value >= 0 else 0
+
+    prompt = count('input_tokens') + count('cache_read_input_tokens') + count('cache_creation_input_tokens')
+    output = count('output_tokens')
+    price_in, price_out = CLAUDE_PRICES.get(model, CLAUDE_PRICES.get(CLAUDE_MODEL, (4.00, 20.00)))
+    cost = (prompt * price_in + output * price_out) / 1_000_000
+    return _add_usage(prompt, output, cost,
+                      f"tokens: {prompt:,} in, {output:,} out (thinking included), about ${cost:.4f}")
+
+
+def _add_usage(prompt, output, cost, summary):
     with USAGE_LOCK:
         USAGE_TOTALS['requests'] += 1
         USAGE_TOTALS['input'] += prompt
         USAGE_TOTALS['output'] += output
         USAGE_TOTALS['cost'] += cost
         totals = dict(USAGE_TOTALS)
-    return (f"tokens: {prompt:,} in, {answer:,} out, {thinking:,} thinking, about ${cost:.4f}; "
-            f"since server start: {totals['requests']} requests, about ${totals['cost']:.2f}")
+    return f"{summary}; since server start: {totals['requests']} requests, about ${totals['cost']:.2f}"
+
+
+_CLAUDE_CLIENTS = {}
+
+
+def _claude_client(api_key, timeout):
+    """One SDK client per key and timeout, reused so connections are kept open."""
+    key = (api_key, timeout)
+    client = _CLAUDE_CLIENTS.get(key)
+    if client is None:
+        client = anthropic.Anthropic(api_key=api_key, timeout=float(timeout), max_retries=CLAUDE_MAX_RETRIES)
+        _CLAUDE_CLIENTS[key] = client
+    return client
+
+
+def call_claude(prompt, timeout):
+    """Ask Claude for the JSON reply. Returns (text, None) on success or (None, flask_error_response)."""
+    api_key = os.environ.get('ANTHROPIC_API_KEY')
+    if anthropic is None or not api_key:
+        return None, (jsonify({'error': 'Server configuration error: Claude is not set up'}), 500)
+
+    request_args = {
+        'model': CLAUDE_MODEL,
+        'max_tokens': CLAUDE_MAX_TOKENS,
+        'messages': [{'role': 'user', 'content': prompt}],
+        'output_config': {
+            'effort': CLAUDE_EFFORT,
+            'format': {'type': 'json_schema', 'schema': CLAUDE_SCHEMA},
+        },
+    }
+    client = _claude_client(api_key, timeout)
+    started = time.monotonic()
+    try:
+        if CLAUDE_MODEL in CLAUDE_SERVER_FALLBACK_MODELS:
+            # If a safety check declines the request, it is re-run on the model Anthropic
+            # recommends for that case, inside the same call.
+            response = client.beta.messages.create(
+                betas=['server-side-fallback-2026-07-01'], fallbacks='default', **request_args)
+        else:
+            response = client.messages.create(**request_args)
+    except anthropic.APITimeoutError:
+        print(f"Claude request timed out after {timeout}s ({CLAUDE_MODEL})", flush=True)
+        return None, (jsonify({'error': 'The AI service took too long to respond. Please try again.'}), 504)
+    except anthropic.RateLimitError as e:
+        print(f"Claude {CLAUDE_MODEL} rate limited (HTTP 429): {e.message[:200]}", flush=True)
+        return None, (jsonify({'error': "Claude's usage limit has been reached for now. Please try again in a minute."}), 503)
+    except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
+        print(f"Claude refused the API key (HTTP {e.status_code}): {e.message[:200]}", flush=True)
+        return None, (jsonify({'error': 'Server configuration error: Claude API key was refused'}), 500)
+    except anthropic.InternalServerError as e:  # 5xx, including 529 overloaded
+        print(f"Claude {CLAUDE_MODEL} answered HTTP {e.status_code}: {e.message[:200]}", flush=True)
+        return None, (jsonify({'error': 'The AI service is busy right now. Please try again in a minute.'}), 503)
+    except anthropic.APIStatusError as e:
+        print(f"Claude {CLAUDE_MODEL} answered HTTP {e.status_code}: {e.message[:300]}", flush=True)
+        return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
+    except anthropic.APIConnectionError as e:
+        print(f"Could not reach Claude: {e!r}", flush=True)
+        return None, (jsonify({'error': 'The AI service could not be reached. Please try again.'}), 503)
+
+    served_by = getattr(response, 'model', None) or CLAUDE_MODEL
+    print(f"Claude {served_by} answered in {time.monotonic() - started:.1f}s, stop: {response.stop_reason}; "
+          f"{record_claude_usage(served_by, response.usage)}", flush=True)
+
+    if response.stop_reason == 'refusal':
+        details = getattr(response, 'stop_details', None)
+        print(f"Claude declined: {getattr(details, 'category', None)!r}", flush=True)
+        return None, (jsonify({'error': 'The AI declined to answer this one. Please try another actor.'}), 502)
+    if response.stop_reason != 'end_turn':  # max_tokens, schema_enforcement_failed, ...
+        return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
+    text = next((b.text for b in reversed(response.content) if getattr(b, 'type', None) == 'text'), None)
+    if not text:
+        return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
+    return text, None
 
 
 def call_gemini(payload, api_key, timeout):
@@ -401,6 +537,51 @@ def call_gemini(payload, api_key, timeout):
         return text, None
 
 
+# Claude (Anthropic) can be offered as well as, or instead of, Gemini.
+AI_PROVIDERS = ('gemini', 'claude')
+AI_PROVIDER_NAMES = {'gemini': 'Google Gemini', 'claude': 'Claude (Anthropic)'}
+CLAUDE_MODEL = os.environ.get('CLAUDE_MODEL', 'claude-opus-5-6').strip()
+# How hard Claude thinks: low, medium (default), high, xhigh or max. Lower is faster and cheaper.
+CLAUDE_EFFORT = os.environ.get('CLAUDE_EFFORT', 'medium').strip().lower()
+CLAUDE_MAX_TOKENS = 16000
+# The SDK retries overloads and rate limits itself; keep it to one retry so a player isn't
+# left waiting for several timeouts in a row.
+CLAUDE_MAX_RETRIES = 1
+# Models that can retry a declined request on another model inside the same call.
+CLAUDE_SERVER_FALLBACK_MODELS = {
+    'claude-opus-5-6', 'claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-6', 'claude-sonnet-5-5',
+    'claude-fable-5-2', 'claude-fable-5-1',
+}
+# US dollars per million tokens (input, output), only to estimate cost in the log.
+CLAUDE_PRICES = {
+    'claude-opus-5-6': (4.00, 20.00), 'claude-opus-5-5': (4.00, 20.00), 'claude-opus-5': (5.00, 25.00),
+    'claude-sonnet-5-6': (2.00, 10.00), 'claude-sonnet-5-5': (2.00, 10.00), 'claude-sonnet-5': (2.00, 10.00),
+    'claude-haiku-5-5': (0.10, 0.50), 'claude-opus-4-8': (5.00, 25.00),
+}
+
+
+def available_providers():
+    """The AI services this server has keys for, in order of preference."""
+    found = []
+    if os.environ.get('GEMINI_API_KEY'):
+        found.append('gemini')
+    if anthropic is not None and os.environ.get('ANTHROPIC_API_KEY'):
+        found.append('claude')
+    default = (os.environ.get('WHOVIAN_AI_PROVIDER') or '').strip().lower()
+    if default in found:
+        found.remove(default)
+        found.insert(0, default)
+    return found
+
+
+def choose_provider(requested=None):
+    """The provider to ask: the one requested if it's set up, else the server's default."""
+    providers = available_providers()
+    if requested in providers:
+        return requested
+    return providers[0] if providers else 'gemini'
+
+
 # Gemini is asked for a JSON reply in this shape when linking an actor to every Doctor.
 ALL_DOCTORS_SCHEMA = {
     "type": "OBJECT",
@@ -430,6 +611,34 @@ ALL_DOCTORS_SCHEMA = {
         }
     },
     "required": ["results"],
+}
+
+# The same reply shape as standard JSON Schema, for Claude's structured outputs.
+_STEP_SCHEMA = {
+    "type": "object",
+    "properties": {"actor": {"type": "string"}, "project": {"type": "string"}, "coStar": {"type": "string"}},
+    "required": ["actor", "project", "coStar"],
+    "additionalProperties": False,
+}
+CLAUDE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "doctor": {"type": "string"},
+                    "found": {"type": "boolean"},
+                    "steps": {"type": "array", "items": _STEP_SCHEMA},
+                },
+                "required": ["doctor", "found", "steps"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["results"],
+    "additionalProperties": False,
 }
 
 MAX_STEPS = 6
@@ -500,7 +709,11 @@ def connect_all_doctors():
     if not start_actor:
         return jsonify({'error': 'Missing startActor'}), 400
 
-    results, error = find_paths(start_actor, DOCTOR_ACTORS, GEMINI_ALL_TIMEOUT)
+    ai, error = requested_ai(data)
+    if error:
+        return error
+
+    results, error = find_paths(start_actor, DOCTOR_ACTORS, GEMINI_ALL_TIMEOUT, ai)
     if error:
         return error
 

@@ -28,7 +28,8 @@ const CheckBadge = ({ status }) => {
 // Where a path came from: worked out from IMDb's data, or suggested by the AI
 const SOURCE_LABELS = {
     imdb: 'Shortest path in IMDb\'s cast lists.',
-    ai: 'Suggested by Google Gemini.',
+    gemini: 'Suggested by Google Gemini.',
+    claude: 'Suggested by Claude (Anthropic).',
 };
 
 // The path from the starting actor to one Doctor, step by step
@@ -76,6 +77,22 @@ const App = () => {
     const [message, setMessage] = React.useState(''); // State for general messages/errors
     const [mode, setMode] = React.useState('one'); // 'one' = a single Doctor, 'all' = every Doctor
     const [allResults, setAllResults] = React.useState(null); // Result of linking to every Doctor
+    const [aiOptions, setAiOptions] = React.useState([]); // AI services the server can ask
+    const [ai, setAi] = React.useState(''); // The chosen AI ('' = the server's default)
+
+    // Ask which AI services are set up; a choice is shown only when there is more than one.
+    React.useEffect(() => {
+        let cancelled = false;
+        fetch('/api/ai-options')
+            .then((response) => (response.ok ? response.json() : null))
+            .then((data) => {
+                if (cancelled || !data || !Array.isArray(data.providers)) return;
+                setAiOptions(data.providers);
+                setAi(data.default || '');
+            })
+            .catch(() => {});
+        return () => { cancelled = true; };
+    }, []);
 
     const portalUrl = React.useMemo(() => {
         if (typeof window !== 'undefined') {
@@ -114,7 +131,7 @@ const App = () => {
             const response = await fetch('/api/connect', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ startActor, targetDoctor })
+                body: JSON.stringify({ startActor, targetDoctor, ai: ai || undefined })
             });
 
             const result = await response.json();
@@ -154,7 +171,7 @@ const App = () => {
             const response = await fetch('/api/connect-all', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ startActor })
+                body: JSON.stringify({ startActor, ai: ai || undefined })
             });
             const result = await response.json();
             if (!response.ok) {
@@ -272,6 +289,26 @@ const App = () => {
                                     {doctorActors.map((doctor) => (
                                         <option key={doctor} value={doctor}>
                                             {doctor}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            )}
+                            {aiOptions.length > 1 && (
+                            <div>
+                                <label htmlFor="aiChoice" className="block text-purple-200 text-sm font-medium mb-2">
+                                    AI to ask when IMDb's cast lists don't link them:
+                                </label>
+                                <select
+                                    id="aiChoice"
+                                    value={ai}
+                                    onChange={(e) => setAi(e.target.value)}
+                                    disabled={loading}
+                                    className="w-full p-3 rounded-md bg-gray-700 border border-purple-600 focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                    {aiOptions.map((option) => (
+                                        <option key={option.id} value={option.id}>
+                                            {option.name}
                                         </option>
                                     ))}
                                 </select>
@@ -398,7 +435,9 @@ const App = () => {
                         </a>
                         <p>
                             Paths are worked out from IMDb's cast lists where possible, otherwise suggested by
-                            {' '}Google Gemini, and checked against TMDB.
+                            {' '}{aiOptions.some((o) => o.id === 'claude')
+                                ? (aiOptions.length > 1 ? 'Google Gemini or Claude (Anthropic)' : 'Claude (Anthropic)')
+                                : 'Google Gemini'}, and checked against TMDB.
                             {' '}Information courtesy of{' '}
                             <a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-200">IMDb</a>
                             {' '}(personal, non-commercial use).
