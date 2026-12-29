@@ -10,6 +10,8 @@ WORKDIR /app
 RUN npm install -g pnpm@12.21.0
 
 COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml* .npmrc* ./
+# pnpm-workspace.yaml points at these; the install fails without them.
+COPY patches ./patches
 RUN pnpm install --no-frozen-lockfile --ignore-scripts
 
 COPY . .
