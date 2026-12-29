@@ -223,7 +223,7 @@ def load(log=print):
     repo = os.environ.get('WHOVIAN_IMDB_MAP_REPO', 'AllSeeingOwl/Trivial-Things').strip()
     if not path and not token:
         STATE['status'] = 'off (no WHOVIAN_IMDB_MAP_GITHUB_TOKEN or WHOVIAN_IMDB_MAP_FILE)'
-        log(f'IMDb map {STATE["status"]}; every search will ask Gemini', flush=True)
+        log(f'IMDb map {STATE["status"]}; every search will ask the AI (Gemini or Claude)', flush=True)
         return None
     started = time.time()
     try:
@@ -236,9 +236,9 @@ def load(log=print):
             raw, built = _download_artifact(repo, token)
             where = f'GitHub artifact from {built}'
         loaded = ImdbMap(raw)
-    except Exception as e:  # any failure leaves the app on Gemini alone
+    except Exception as e:  # any failure leaves the app on the AI alone
         STATE['status'] = f'failed: {e!r}'
-        log(f'IMDb map could not be loaded ({e!r}); every search will ask Gemini', flush=True)
+        log(f'IMDb map could not be loaded ({e!r}); every search will ask the AI (Gemini or Claude)', flush=True)
         return None
     with _LOCK:
         STATE['map'] = loaded
@@ -249,7 +249,7 @@ def load(log=print):
 
 
 def start_loading():
-    """Load in the background, so the app can answer (through Gemini) straight away."""
+    """Load in the background, so the app can answer (through the AI) straight away."""
     thread = threading.Thread(target=load, name='imdb-map-loader', daemon=True)
     thread.start()
     return thread
