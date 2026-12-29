@@ -13,3 +13,12 @@ overrides:
   # GHSA-wp8c-jm64-5g84: runtime path via cheerio, which parses the pages we
   # fetch (cheerio 1.2.0 still pins ^7.3.0)
   parse5@<8.1.1: ^8.1.1
+  # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr and four related domutils
+  # advisories: runtime path via cheerio (cheerio 1.2.0 still pins ^3.2.2).
+  # Exact version because the patch below only applies to it: bump both together.
+  domutils@<4.1.0: 4.1.2
+patchedDependencies:
+  # domutils 4 dropped isTag and friends, which cheerio-select and css-select
+  # still call, so every cheerio selector would throw. The patch re-exports them.
+  # Remove the patch and override once cheerio itself supports domutils 4.
+  domutils@4.1.2: patches/domutils@4.1.2.patch
