@@ -1,12 +1,12 @@
 # Whovian Degrees
 
-A Flask web application that acts as a Doctor Who trivia game, utilizing the Gemini API to connect actors to the Doctor.
+A Flask web application that acts as a Doctor Who trivia game, connecting actors to the Doctor through IMDb's cast lists, with the Gemini API as a backup.
 
 ## Features
 
 - Challenges users to connect various actors to the Doctor.
 - **All Doctors mode**: type in any actor and see whether they can be linked to all 14 Doctors, with the fewest connections found for each (and which Doctors, if any, have no link within six steps).
-- Uses the Gemini API to suggest the connections.
+- Finds the true shortest path in IMDb's cast lists when the IMDb map is loaded (instant, and no AI cost), and asks the Gemini API only for actors or Doctors the map can't link.
 - Checks every step against [TMDB](https://www.themoviedb.org/): each step is marked *Checked on TMDB*, *Corrected by TMDB* (they did work together, but in a different title, which is shown instead) or *Not confirmed*.
 - Interactive and engaging web interface.
 
@@ -32,6 +32,23 @@ A Flask web application that acts as a Doctor Who trivia game, utilizing the Gem
    ```bash
    export TMDB_API_KEY="your_tmdb_key_here"
    ```
+
+### The IMDb map
+
+A map of shortest paths, built from [IMDb's non-commercial datasets](https://developer.imdb.com/non-commercial-datasets/),
+answers most searches without Gemini. The "Whovian Degrees IMDb map" GitHub Action builds it on the 2nd of each
+month and keeps it as an Actions artifact for 90 days (not a public download: IMDb's data is for personal,
+non-commercial use). Without it, every search asks Gemini, as before.
+
+- `WHOVIAN_IMDB_MAP_GITHUB_TOKEN`: a fine-grained GitHub token for this repository with only **Actions: read**
+  permission. At start-up the app downloads the newest map with it (about 50 MB, a few seconds); searches made
+  before it finishes go to Gemini. The map uses about 130 MB of memory.
+- `WHOVIAN_IMDB_MAP_REPO`: the repository to take the map from (default `AllSeeingOwl/Trivial-Things`).
+- `WHOVIAN_IMDB_MAP_FILE`: read a map file from disk instead, for local testing (see `imdb_build/README.md`).
+
+The server log says whether the map loaded, and for each search how many Doctors it answered and whether Gemini
+was asked. IMDb lists only the main billed cast of each title, so some real links are missing; titles with fewer
+than 100 IMDb votes are left out, which keeps out junk credits.
 
 ### Optional settings
 
@@ -61,8 +78,9 @@ Then open your browser and go to:
 - The app will present a challenge to connect an actor to a specific Doctor.
 - Enter your guesses and reasoning.
 - Switch to **All Doctors** to link one actor to every Doctor at once. The results show how many Doctors they link to, the number of steps to each, and the full path for each Doctor.
-- The app will use the Gemini API to evaluate your answer and provide feedback.
+- Each path says whether it came from IMDb's cast lists or was suggested by Gemini.
 
 ## Credits
 
+Information courtesy of IMDb (https://www.imdb.com), from its datasets for personal and non-commercial use.
 This product uses the TMDB API but is not endorsed or certified by TMDB. The TMDB logo (`static/img/tmdb-logo.svg`) is TMDB's own, from themoviedb.org/about/logos-attribution.

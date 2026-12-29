@@ -1,7 +1,8 @@
-# IMDb map (experiment)
+# IMDb map
 
-Test scripts for answering Whovian Degrees searches from IMDb's free datasets
-instead of asking Gemini. Not used by the app yet.
+Builds the shortest-path map that Whovian Degrees reads at start-up (`../imdb_paths.py`).
+The "Whovian Degrees IMDb map" GitHub Action runs these monthly; run them by hand only
+to test.
 
 IMDb's datasets are "for personal and non-commercial use"
 (https://developer.imdb.com/non-commercial-datasets/). If this is used in the app,
@@ -19,19 +20,21 @@ python -I prepare.py DATA_DIR WORK_DIR
 ```
 
 ```bash
-python -I build.py WORK_DIR 100 --save WORK_DIR/paths_100.npz
+python -I build.py WORK_DIR 100 --export WORK_DIR/imdb_map.bin.gz
 ```
+
+Then point the app at it with `WHOVIAN_IMDB_MAP_FILE=WORK_DIR/imdb_map.bin.gz`.
 
 The number is the minimum IMDb votes a title needs to count. 0 keeps every title,
 which lets in junk credits (fan review videos that list William Hartnell as cast).
 
 ## Results, 29 December 2026
 
-| Minimum votes | Actors linked to all 14 Doctors | Saved paths | Memory when loaded |
-|---|---|---|---|
-| 100 | 571,562 (96% of actors in the map) | 43 MB | about 80 MB |
-| 20 | 940,285 (95%) | 73 MB | about 135 MB |
-| 0 | about 2.2 million, with junk links | 161 MB | too big for Render's free tier |
+| Minimum votes | Actors linked to all 14 Doctors | Map file |
+|---|---|---|
+| 100 (the default) | 571,562 (96% of actors in the map) | 49 MB; about 130 MB of memory in the app |
+| 20 | 940,285 (95%) | about 80 MB |
+| 0 | about 2.2 million, with junk links | too big for Render's free tier |
 
-A lookup for all 14 Doctors takes about 0.02 ms. IMDb lists only the main billed
+A search for all 14 Doctors takes under a millisecond. IMDb lists only the main billed
 cast of each title, so some real links are missing.

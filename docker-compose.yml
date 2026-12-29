@@ -98,6 +98,7 @@ services:
     environment:
       - GEMINI_API_KEY
       - TMDB_API_KEY
+      - WHOVIAN_IMDB_MAP_GITHUB_TOKEN
 
   trivia_maze:
     build: ./trivia_maze

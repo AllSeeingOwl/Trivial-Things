@@ -25,6 +25,12 @@ const CheckBadge = ({ status }) => {
     );
 };
 
+// Where a path came from: worked out from IMDb's data, or suggested by the AI
+const SOURCE_LABELS = {
+    imdb: 'Shortest path in IMDb\'s cast lists.',
+    ai: 'Suggested by Google Gemini.',
+};
+
 // The path from the starting actor to one Doctor, step by step
 const PathSteps = ({ result }) => {
     if (!result.found) {
@@ -52,6 +58,9 @@ const PathSteps = ({ result }) => {
                 ))}
             </ol>
             {result.note && <p className="mt-2 text-sm text-yellow-200">{result.note}</p>}
+            {SOURCE_LABELS[result.source] && (
+                <p className="mt-2 text-xs text-purple-300">{SOURCE_LABELS[result.source]}</p>
+            )}
         </>
     );
 };
@@ -388,7 +397,11 @@ const App = () => {
                             <img src="/static/img/tmdb-logo.svg" alt="The Movie Database (TMDB)" className="h-4 w-auto" />
                         </a>
                         <p>
-                            Paths are suggested by Google Gemini and checked against TMDB.
+                            Paths are worked out from IMDb's cast lists where possible, otherwise suggested by
+                            {' '}Google Gemini, and checked against TMDB.
+                            {' '}Information courtesy of{' '}
+                            <a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-200">IMDb</a>
+                            {' '}(personal, non-commercial use).
                             {' '}This product uses the TMDB API but is not endorsed or certified by TMDB.
                         </p>
                     </footer>

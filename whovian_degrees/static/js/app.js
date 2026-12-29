@@ -28,6 +28,12 @@ const CheckBadge = ({
   }, style.label);
 };
 
+// Where a path came from: worked out from IMDb's data, or suggested by the AI
+const SOURCE_LABELS = {
+  imdb: 'Shortest path in IMDb\'s cast lists.',
+  ai: 'Suggested by Google Gemini.'
+};
+
 // The path from the starting actor to one Doctor, step by step
 const PathSteps = ({
   result
@@ -52,7 +58,9 @@ const PathSteps = ({
     className: "block text-sm text-purple-300 ml-5"
   }, step.check.note)))), result.note && /*#__PURE__*/React.createElement("p", {
     className: "mt-2 text-sm text-yellow-200"
-  }, result.note));
+  }, result.note), SOURCE_LABELS[result.source] && /*#__PURE__*/React.createElement("p", {
+    className: "mt-2 text-xs text-purple-300"
+  }, SOURCE_LABELS[result.source]));
 };
 const stepsLabel = r => r.found ? `${r.degrees} step${r.degrees === 1 ? '' : 's'}` : 'No link found';
 
@@ -336,7 +344,12 @@ const App = () => {
     src: "/static/img/tmdb-logo.svg",
     alt: "The Movie Database (TMDB)",
     className: "h-4 w-auto"
-  })), /*#__PURE__*/React.createElement("p", null, "Paths are suggested by Google Gemini and checked against TMDB.", ' ', "This product uses the TMDB API but is not endorsed or certified by TMDB.")))));
+  })), /*#__PURE__*/React.createElement("p", null, "Paths are worked out from IMDb's cast lists where possible, otherwise suggested by", ' ', "Google Gemini, and checked against TMDB.", ' ', "Information courtesy of", ' ', /*#__PURE__*/React.createElement("a", {
+    href: "https://www.imdb.com/",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "underline hover:text-gray-200"
+  }, "IMDb"), ' ', "(personal, non-commercial use).", ' ', "This product uses the TMDB API but is not endorsed or certified by TMDB.")))));
 };
 
 // export default App; // Commented out for browser-side Babel standalone compatibility

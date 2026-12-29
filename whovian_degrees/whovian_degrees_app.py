@@ -12,9 +12,11 @@ from flask import Flask, jsonify, request, render_template
 try:
     from sentry_setup import init_sentry
     from tmdb_check import verify_results
+    import imdb_paths
 except ModuleNotFoundError:
     from whovian_degrees.sentry_setup import init_sentry
     from whovian_degrees.tmdb_check import verify_results
+    from whovian_degrees import imdb_paths
 
 # Start Sentry (if SENTRY_DSN is set) before the Flask app is created.
 init_sentry("whovian_degrees")
@@ -208,16 +210,50 @@ def cache_put(start_actor, doctors, results):
 
 
 def find_paths(start_actor, doctors, timeout):
-    """Ask Gemini for the shortest path from start_actor to each of doctors, then check
-    each step on TMDB. Returns (results, None) or (None, flask_error_response).
+    """Find the shortest path from start_actor to each of doctors, then check each step
+    on TMDB. Returns (results, None) or (None, flask_error_response).
 
-    Results are remembered for CACHE_TTL, so a repeated search costs nothing."""
+    Paths come from the IMDb map when it is loaded and knows the actor; Gemini is asked
+    only for the Doctors the map can't reach, or for actors it doesn't know. Results are
+    remembered for CACHE_TTL, so a repeated search costs nothing."""
     cached = cache_get(start_actor, doctors)
     if cached is not None:
         print(f"Answered from cache ({len(doctors)} Doctor{'s' if len(doctors) != 1 else ''}); "
               f"no Gemini request needed", flush=True)
         return cached, None
 
+    imdb_map = imdb_paths.current()
+    results = imdb_map.find(start_actor, doctors, MAX_STEPS) if imdb_map else None
+    if results is None:
+        results, error = ask_gemini(start_actor, doctors, timeout)
+        if error:
+            return None, error
+    else:
+        missing = [r['doctor'] for r in results if not r['found']]
+        print(f"Answered from IMDb map: {len(doctors) - len(missing)} of {len(doctors)} "
+              f"Doctor{'s' if len(doctors) != 1 else ''}"
+              + (f"; asking Gemini for {len(missing)}" if missing else "; no Gemini request needed"),
+              flush=True)
+        if missing:
+            extra, error = ask_gemini(start_actor, missing, timeout)
+            if extra:
+                by_doctor = {r['doctor']: r for r in extra}
+                results = [by_doctor.get(r['doctor'], r) if not r['found'] else r for r in results]
+            # If Gemini fails here, the IMDb paths are still worth showing.
+
+    tmdb_key = os.environ.get('TMDB_API_KEY')
+    tmdb_error = verify_results(results, start_actor, tmdb_key)
+    if tmdb_error:
+        print(f"TMDB check skipped: {tmdb_error}", flush=True)
+    # Don't remember results whose TMDB check failed for a passing reason (TMDB down or slow).
+    if not tmdb_error or not tmdb_key:
+        cache_put(start_actor, doctors, results)
+    return results, None
+
+
+def ask_gemini(start_actor, doctors, timeout):
+    """Ask Gemini for the shortest path from start_actor to each of doctors.
+    Returns (results, None) or (None, flask_error_response)."""
     api_key = os.environ.get('GEMINI_API_KEY')
     if not api_key:
         return None, (jsonify({'error': 'Server configuration error: API key missing'}), 500)
@@ -256,14 +292,8 @@ def find_paths(start_actor, doctors, timeout):
     if results is None:
         print(f"Unparseable reply from Gemini: {text[:500]!r}", flush=True)
         return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
-
-    tmdb_key = os.environ.get('TMDB_API_KEY')
-    tmdb_error = verify_results(results, start_actor, tmdb_key)
-    if tmdb_error:
-        print(f"TMDB check skipped: {tmdb_error}", flush=True)
-    # Don't remember results whose TMDB check failed for a passing reason (TMDB down or slow).
-    if not tmdb_error or not tmdb_key:
-        cache_put(start_actor, doctors, results)
+    for r in results:
+        r['source'] = 'ai'
     return results, None
 
 
@@ -493,4 +523,5 @@ if __name__ == '__main__':
     # Sentinel: Disabled debug=True to prevent RCE and info disclosure
     port = int(os.environ.get('PORT', 5005))
     host = os.environ.get('HOST', '127.0.0.1')
+    imdb_paths.start_loading()
     app.run(debug=False, port=port, host=host)

@@ -1,9 +1,10 @@
 """Stage 2: build the who-acted-with-whom map and shortest paths to each Doctor.
 
-Usage: python -I build.py WORK_DIR MIN_VOTES [--save OUT.npz]
+Usage: python -I build.py WORK_DIR MIN_VOTES [--export imdb_map.bin.gz]
 MIN_VOTES drops titles with fewer IMDb votes than this (0 keeps everything).
-Prints coverage, sizes and test paths.
+Prints coverage and test paths; --export writes the file the app reads.
 """
+import datetime
 import os
 import pickle  # nosec B403 - only reads the file prepare.py wrote
 import sys
@@ -16,7 +17,9 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import breadth_first_order
 
 WORK, MIN_VOTES = sys.argv[1], int(sys.argv[2])
-SAVE = sys.argv[sys.argv.index('--save') + 1] if '--save' in sys.argv else None
+EXPORT = sys.argv[sys.argv.index('--export') + 1] if '--export' in sys.argv else None
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from imdb_paths import encode_map  # noqa: E402  (whovian_degrees/imdb_paths.py)
 DOCTORS = ["William Hartnell", "Patrick Troughton", "Jon Pertwee", "Tom Baker", "Peter Davison", "Colin Baker",
            "Sylvester McCoy", "Paul McGann", "Christopher Eccleston", "David Tennant", "Matt Smith",
            "Peter Capaldi", "Jodie Whittaker", "Ncuti Gatwa"]
@@ -157,22 +160,49 @@ for name in ["Claire Foy", "Tom Hanks"]:
         for a, t, b in (p or []):
             print(f"     {a} was in {t} with {b}")
 
-if SAVE:
+
+
+def project_label(tid):
+    """Film title, or the series title for an episode, plus the year."""
+    typ, name, year, _ = titles[tid]
+    if typ == 'tvEpisode' and tid in ep_parent and ep_parent[tid] in titles:
+        name = titles[ep_parent[tid]][1]
+    return name + (f" ({year})" if year else "")
+
+
+if EXPORT and len(preds) < len(DOCTORS):
+    sys.exit("Not every Doctor was found in the data; not exporting a map")
+
+if EXPORT:
     keep = np.flatnonzero(reach.any(axis=0))
     remap = np.full(A, -1, dtype=np.int64)
     remap[keep] = np.arange(len(keep))
-    out = {}
-    for j, doc in enumerate(preds):
-        pt = preds[doc][keep]                      # title node toward this Doctor
-        pa = np.where(pt >= 0, preds[doc][np.maximum(pt, 0)], -1)  # next actor
-        out[f"t{j}"] = np.where(pt >= 0, pt - A, -1).astype(np.int32)
-        out[f"a{j}"] = np.where(pa >= 0, remap[np.maximum(pa, 0)], -1).astype(np.int32)
-    used_titles = np.unique(np.concatenate([out[f"t{j}"] for j in range(len(preds))]))
-    used_titles = used_titles[used_titles >= 0]
-    np.savez_compressed(SAVE, actors=actor_ids[keep], titles=title_ids, **out)
-    name_bytes = sum(len(names.get(int(n), '')) + 1 for n in actor_ids[keep])
-    label_bytes = sum(len(title_label(int(title_ids[t]))) + 1 for t in used_titles)
-    log(f"saved {SAVE}: {os.path.getsize(SAVE) / 1e6:.1f} MB compressed paths for {len(keep):,} actors; "
-        f"plus about {name_bytes / 1e6:.1f} MB of names and {label_bytes / 1e6:.1f} MB of titles "
-        f"({len(used_titles):,} titles used); in memory about "
-        f"{(len(keep) * len(preds) * 8 + name_bytes + label_bytes) / 1e6:.0f} MB")
+    next_titles, next_actors = {}, {}
+    title_nodes = []
+    for doc in preds:
+        pt = preds[doc][keep]
+        pa = np.where(pt >= 0, preds[doc][np.maximum(pt, 0)], -1)
+        next_titles[doc] = np.where(pt >= 0, pt - A, -1)
+        next_actors[doc] = np.where(pa >= 0, remap[np.maximum(pa, 0)], -1)
+        title_nodes.append(next_titles[doc])
+    used = np.unique(np.concatenate(title_nodes))
+    used = used[used >= 0]
+    title_remap = np.full(T, -1, dtype=np.int64)
+    title_remap[used] = np.arange(len(used))
+    for doc in preds:
+        nt = next_titles[doc]
+        next_titles[doc] = np.where(nt >= 0, title_remap[np.maximum(nt, 0)], -1).tolist()
+        next_actors[doc] = next_actors[doc].tolist()
+    actor_names = []
+    for nid in actor_ids[keep].tolist():
+        nm = names.get(nid)
+        actor_names.append(nm if isinstance(nm, str) and nm.strip() else f"nm{nid:07d}")
+    labels = [project_label(int(title_ids[t])) for t in used.tolist()]
+    blob = encode_map(actor_names, credits_per_actor[keep].tolist(), labels,
+                      {doc: int(remap[doc_nodes[doc]]) for doc in preds}, next_titles, next_actors,
+                      info={'built': datetime.date.today().isoformat(), 'minVotes': MIN_VOTES,
+                            'source': 'IMDb non-commercial datasets'})
+    os.makedirs(os.path.dirname(os.path.abspath(EXPORT)), exist_ok=True)
+    with open(EXPORT, "wb") as f:
+        f.write(blob)
+    log(f"exported {EXPORT}: {len(blob) / 1e6:.1f} MB, {len(keep):,} actors, {len(used):,} titles")
