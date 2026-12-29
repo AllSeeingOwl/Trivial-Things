@@ -39,7 +39,10 @@ A Flask web application that acts as a Doctor Who trivia game, utilizing the Gem
 - `GEMINI_FALLBACK_MODEL`: when Gemini answers "overloaded" (HTTP 503/429/500), the app retries twice; set this to use a different model on the last retry.
 - `GEMINI_THINKING_LEVEL`: `MINIMAL`, `LOW` (default), `MEDIUM` or `HIGH`. Lower is faster.
 
-The server log records how long each Gemini request took, which helps when tuning these.
+- `WHOVIAN_CACHE_HOURS`: how long finished searches are remembered (default 24). A repeated search, or a One Doctor search for an actor already searched in All Doctors mode, is answered from memory without asking Gemini. The memory empties when the server restarts.
+- `GEMINI_PRICE_INPUT_PER_M` / `GEMINI_PRICE_OUTPUT_PER_M`: US dollars per million tokens (defaults 1.50 and 7.50), used only to estimate cost in the log.
+
+The server log records, for each Gemini request, how long it took, how many tokens it used (input, answer and "thinking", which is billed as output), its estimated cost, and a running total since the server started.
 
 ## Running the App
 

@@ -4,6 +4,9 @@ import urllib.request
 import urllib.error
 import socket
 import time
+import copy
+import threading
+from collections import OrderedDict
 from flask import Flask, jsonify, request, render_template
 
 try:
@@ -48,6 +51,21 @@ GEMINI_ALL_TIMEOUT = 90
 GEMINI_RETRY_CODES = {429, 500, 503}
 GEMINI_RETRY_DELAYS = (2, 5)
 GEMINI_FALLBACK_MODEL = os.environ.get('GEMINI_FALLBACK_MODEL', '').strip()
+
+# Gemini prices in US dollars per million tokens, used only to log what each request
+# roughly cost. "Thinking" tokens are billed as output. Defaults are Gemini 3.6 Flash's
+# standard paid-tier prices from January 2027; override if Google changes them.
+GEMINI_PRICE_INPUT_PER_M = float(os.environ.get('GEMINI_PRICE_INPUT_PER_M', '1.50'))
+GEMINI_PRICE_OUTPUT_PER_M = float(os.environ.get('GEMINI_PRICE_OUTPUT_PER_M', '7.50'))
+USAGE_TOTALS = {'requests': 0, 'input': 0, 'output': 0, 'cost': 0.0}
+USAGE_LOCK = threading.Lock()
+
+# Finished searches are remembered so repeating one does not ask Gemini again.
+# The cache lives in memory, so it empties whenever the server restarts.
+CACHE_TTL = float(os.environ.get('WHOVIAN_CACHE_HOURS', '24')) * 3600
+CACHE_MAX_ENTRIES = 500
+RESULT_CACHE = OrderedDict()
+CACHE_LOCK = threading.Lock()
 # Gemini 3.x models think at length by default, which made replies slow and
 # sometimes exceed the timeout. LOW keeps answers quick; set GEMINI_THINKING_LEVEL
 # to MINIMAL/MEDIUM/HIGH to change it, or to an empty string to use the model default.
@@ -153,9 +171,53 @@ def connect_actors():
     })
 
 
+def _cache_key(start_actor, doctors):
+    return (' '.join(start_actor.casefold().split()), tuple(doctors))
+
+
+def cache_get(start_actor, doctors):
+    """A copy of the remembered results for this search, or None.
+
+    A one-Doctor search can also be answered from an earlier all-Doctors search."""
+    keys = [_cache_key(start_actor, doctors)]
+    if len(doctors) == 1:
+        keys.append(_cache_key(start_actor, DOCTOR_ACTORS))
+    now = time.time()
+    with CACHE_LOCK:
+        for key in keys:
+            entry = RESULT_CACHE.get(key)
+            if entry is None:
+                continue
+            stored_at, results = entry
+            if now - stored_at > CACHE_TTL:
+                del RESULT_CACHE[key]
+                continue
+            RESULT_CACHE.move_to_end(key)
+            wanted = [r for r in results if r['doctor'] in doctors]
+            if len(wanted) == len(doctors):
+                return copy.deepcopy(wanted)
+    return None
+
+
+def cache_put(start_actor, doctors, results):
+    with CACHE_LOCK:
+        RESULT_CACHE[_cache_key(start_actor, doctors)] = (time.time(), copy.deepcopy(results))
+        RESULT_CACHE.move_to_end(_cache_key(start_actor, doctors))
+        while len(RESULT_CACHE) > CACHE_MAX_ENTRIES:
+            RESULT_CACHE.popitem(last=False)
+
+
 def find_paths(start_actor, doctors, timeout):
     """Ask Gemini for the shortest path from start_actor to each of doctors, then check
-    each step on TMDB. Returns (results, None) or (None, flask_error_response)."""
+    each step on TMDB. Returns (results, None) or (None, flask_error_response).
+
+    Results are remembered for CACHE_TTL, so a repeated search costs nothing."""
+    cached = cache_get(start_actor, doctors)
+    if cached is not None:
+        print(f"Answered from cache ({len(doctors)} Doctor{'s' if len(doctors) != 1 else ''}); "
+              f"no Gemini request needed", flush=True)
+        return cached, None
+
     api_key = os.environ.get('GEMINI_API_KEY')
     if not api_key:
         return None, (jsonify({'error': 'Server configuration error: API key missing'}), 500)
@@ -195,9 +257,13 @@ def find_paths(start_actor, doctors, timeout):
         print(f"Unparseable reply from Gemini: {text[:500]!r}", flush=True)
         return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
 
-    tmdb_error = verify_results(results, start_actor, os.environ.get('TMDB_API_KEY'))
+    tmdb_key = os.environ.get('TMDB_API_KEY')
+    tmdb_error = verify_results(results, start_actor, tmdb_key)
     if tmdb_error:
         print(f"TMDB check skipped: {tmdb_error}", flush=True)
+    # Don't remember results whose TMDB check failed for a passing reason (TMDB down or slow).
+    if not tmdb_error or not tmdb_key:
+        cache_put(start_actor, doctors, results)
     return results, None
 
 
@@ -206,7 +272,7 @@ class GeminiTimeout(Exception):
 
 
 def _gemini_attempt(model, payload, api_key, timeout):
-    """One request to Gemini. Returns the reply text (None if it had none).
+    """One request to Gemini. Returns (reply text or None, usageMetadata dict).
     Raises urllib.error.HTTPError, GeminiTimeout or other errors."""
     # Sentinel: Pass API key via header instead of URL query string to prevent credential leakage in HTTP request logs
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -233,11 +299,31 @@ def _gemini_attempt(model, payload, api_key, timeout):
             raise GeminiTimeout(str(e)) from e
         raise
 
+    usage = result.get('usageMetadata') if isinstance(result.get('usageMetadata'), dict) else {}
     if 'candidates' in result and len(result['candidates']) > 0:
         parts = result['candidates'][0].get('content', {}).get('parts', [])
         if parts:
-            return parts[0].get('text', '')
-    return None
+            return parts[0].get('text', ''), usage
+    return None, usage
+
+
+def record_usage(usage):
+    """Add one reply's token counts to the running totals. Returns a short log string."""
+    def count(name):
+        value = usage.get(name, 0)
+        return value if isinstance(value, int) and value >= 0 else 0
+
+    prompt, answer, thinking = count('promptTokenCount'), count('candidatesTokenCount'), count('thoughtsTokenCount')
+    output = answer + thinking
+    cost = (prompt * GEMINI_PRICE_INPUT_PER_M + output * GEMINI_PRICE_OUTPUT_PER_M) / 1_000_000
+    with USAGE_LOCK:
+        USAGE_TOTALS['requests'] += 1
+        USAGE_TOTALS['input'] += prompt
+        USAGE_TOTALS['output'] += output
+        USAGE_TOTALS['cost'] += cost
+        totals = dict(USAGE_TOTALS)
+    return (f"tokens: {prompt:,} in, {answer:,} out, {thinking:,} thinking, about ${cost:.4f}; "
+            f"since server start: {totals['requests']} requests, about ${totals['cost']:.2f}")
 
 
 def call_gemini(payload, api_key, timeout):
@@ -253,7 +339,7 @@ def call_gemini(payload, api_key, timeout):
         model = GEMINI_FALLBACK_MODEL if (last and attempt > 0 and GEMINI_FALLBACK_MODEL) else GEMINI_MODEL
         started = time.monotonic()
         try:
-            text = _gemini_attempt(model, payload, api_key, timeout)
+            text, usage = _gemini_attempt(model, payload, api_key, timeout)
         except urllib.error.HTTPError as e:
             error_body = e.read().decode('utf-8', 'replace')
             try:
@@ -265,6 +351,8 @@ def call_gemini(payload, api_key, timeout):
             if e.code in GEMINI_RETRY_CODES and not last:
                 time.sleep(GEMINI_RETRY_DELAYS[attempt])
                 continue
+            if e.code == 429:
+                return None, (jsonify({'error': "Gemini's usage limit has been reached for now. Please try again in a minute."}), 503)
             if e.code in GEMINI_RETRY_CODES:
                 return None, (jsonify({'error': 'The AI service is busy right now. Please try again in a minute.'}), 503)
             return None, (jsonify({'error': msg}), e.code)
@@ -276,7 +364,8 @@ def call_gemini(payload, api_key, timeout):
             print(f"Security/Error connecting to external API: {e!r}", flush=True)
             return None, (jsonify({'error': 'An internal error occurred'}), 500)
 
-        print(f"Gemini {model} answered in {time.monotonic() - started:.1f}s (attempt {attempt + 1}/{attempts})", flush=True)
+        print(f"Gemini {model} answered in {time.monotonic() - started:.1f}s (attempt {attempt + 1}/{attempts}); "
+              f"{record_usage(usage)}", flush=True)
         if text is None:
             return None, (jsonify({'error': 'Unexpected response from AI service'}), 502)
         return text, None
