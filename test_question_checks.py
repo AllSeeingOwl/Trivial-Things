@@ -1,4 +1,5 @@
 """Every new or changed quiz question needs a second, non-Wikipedia source."""
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -48,3 +49,15 @@ def test_older_question_waits_in_the_backlog_until_edited():
 def test_bad_records_are_reported(change, expected):
     problems, _ = qc.find_problems([ITEM], [{**GOOD, **change}], OLD)
     assert any(expected in p for p in problems)
+
+
+def test_fact_check_is_given_the_recorded_links():
+    spec = importlib.util.spec_from_file_location(
+        "fact_check_questions", qc.ROOT / ".github" / "scripts" / "fact_check_questions.py"
+    )
+    fact_check = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fact_check)
+    known, unknown = fact_check.add_sources([dict(ITEM), {**ITEM, "answer": "Lyon"}], [GOOD])
+    assert known["sources"] == [GOOD["first_source"], GOOD["second_source"]]
+    assert known["checked"] == GOOD["checked"]
+    assert "sources" not in unknown

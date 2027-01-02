@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ask Claude to fact-check every question bank and write a Markdown report.
 
-Run by .github/workflows/fact-check-questions.yml every six months (or on
+Run by .github/workflows/fact-check-questions.yml once a year (or on
 demand). Read-only: it never edits the banks. It sends the questions to the
 Anthropic API in batches, lets Claude use web search to check anything that
 may have changed, and writes the questions it flags to a report for a person
@@ -22,6 +22,7 @@ TRIVIA = ROOT / "trivia_flashcards" / "Questions & All That.csv"
 MCQ = ROOT / "mcq_flashcards" / "MCQ Questions.csv"
 SLIDING = ROOT / "sliding_rows_flashcards" / "Questions_And_Segues.csv"
 KRYPTON = ROOT / "sliding_rows_flashcards" / "Krypton_Questions.csv"
+SOURCES = ROOT / "question_checks" / "sources.csv"
 
 MODEL = "claude-opus-5-5"
 BATCH_SIZE = 60
@@ -37,6 +38,11 @@ Flag a question only when there is a real problem:
 - the question is ambiguous enough that another answer is also correct;
 - for multiple-choice questions, a "wrong" option is also correct, or the
   question gives the answer away.
+
+Most questions list the "sources" their answer was last checked against, and the
+date in "checked". Use them as a starting point: answers that can change need a
+fresh look, and a settled fact with good sources rarely needs a search. A source
+being listed does not prove the answer is right.
 
 Use web search to check anything that may have changed recently or that you
 are not sure of. Do not flag questions just to suggest nicer wording, and do
@@ -89,6 +95,17 @@ def load_questions():
                 "question": row["Question"].strip(),
                 "answer": row["Answer"].strip(),
             })
+    return items
+
+
+def add_sources(items, records):
+    """Add the links each answer was last checked against, from sources.csv."""
+    by_question = {(r["question"], r["answer"]): r for r in records}
+    for item in items:
+        record = by_question.get((item["question"], item["answer"]))
+        if record:
+            item["sources"] = [record["first_source"], record["second_source"]]
+            item["checked"] = record["checked"]
     return items
 
 
@@ -162,6 +179,7 @@ def build_report(items, findings, errors):
                 "",
                 f"- **Question:** {item.get('question', '(not found)')}",
                 f"- **Answer in the bank:** {item.get('answer', '')}",
+                f"- **Last checked against:** {' , '.join(item.get('sources', [])) or 'no sources recorded'}",
                 f"- **Problem:** {f.get('problem', '')}",
                 f"- **Suggestion:** {f.get('suggestion', '')}",
             ]
@@ -186,7 +204,8 @@ def main(argv):
     import anthropic
 
     client = anthropic.Anthropic()
-    items = load_questions()
+    with open(SOURCES, newline="", encoding="utf-8") as f:
+        items = add_sources(load_questions(), list(csv.DictReader(f)))
     findings, errors = [], []
     for start in range(0, len(items), BATCH_SIZE):
         batch = items[start:start + BATCH_SIZE]

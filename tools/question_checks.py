@@ -28,7 +28,7 @@ WIKIPEDIA_LIKE = (
 
 
 def load_questions():
-    """The questions in the four banks, read by the six-monthly fact-check script."""
+    """The questions in the four banks, read by the yearly fact-check script."""
     path = ROOT / ".github" / "scripts" / "fact_check_questions.py"
     spec = importlib.util.spec_from_file_location("fact_check_questions", path)
     module = importlib.util.module_from_spec(spec)
