@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ask Claude to fact-check every question bank and write a Markdown report.
 
-Run by .github/workflows/fact-check-questions.yml every six months (or on
+Run by .github/workflows/fact-check-questions.yml once a year (or on
 demand). Read-only: it never edits the banks. It sends the questions to the
 Anthropic API in batches, lets Claude use web search to check anything that
 may have changed, and writes the questions it flags to a report for a person
