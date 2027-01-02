@@ -7,7 +7,7 @@ Unlike other flashcard apps, this app randomizes the questions from your spreads
 ## Features
 
 - Reads questions directly from a standard `Questions & All That.csv` spreadsheet containing a "Set A" and "Set B".
-- Eliminating a question writes `TRUE` directly to the CSV under the "USED" column, saving the state across restarts.
+- Remembers eliminated questions across restarts in a small SQLite database (`state.db` by default; set `DB_FILE` to change it). The CSV is never changed, though a question marked `TRUE` under "USED" there starts out as used.
 - Beautiful, intuitive flip-card frontend interface.
 - Skip questions you want to keep in the pool or eliminate them once asked.
 - Instantly reset all used questions with the press of a button.
@@ -39,5 +39,5 @@ Then open your browser and go to:
 
 - **Click the card**: Flips the card over to reveal the answer.
 - **Skip (Keep)**: Moves to a new random question without marking the current one as used.
-- **Eliminate & Next**: Marks the current question as "USED" in the CSV and brings up a new random question.
-- **Reset All Questions**: Changes all "USED" questions back to `FALSE` in the CSV, making them available again.
+- **Eliminate & Next**: Marks the current question as used and brings up a new random question.
+- **Reset All Questions**: Makes every used question available again.

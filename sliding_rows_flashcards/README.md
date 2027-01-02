@@ -6,7 +6,7 @@ A Flask web application that creates interactive "sliding row" flashcards from a
 
 - Reads data from a CSV file (`Questions_And_Segues.csv` by default).
 - Presents data as chains of related concepts.
-- Tracks used chains to ensure new content is shown.
+- Tracks used chains to ensure new content is shown. They are remembered across restarts in a small SQLite database (`state.db` by default; set `DB_FILE` to change it), and the CSV is never changed.
 - Provides statistics on total, used, and remaining chains.
 - Simple, user-friendly web interface.
 
