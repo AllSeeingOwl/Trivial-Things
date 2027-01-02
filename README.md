@@ -214,7 +214,7 @@ Every app except the two static pages has its own `Dockerfile`. `docker compose 
 
 ## Licence
 
-Trivial Things is free software under the [GNU Affero General Public License v3.0](LICENSE). You can use, change and share it, but if you share a changed version, or let people use one over a network, you must offer them its source code under the same licence.
+Trivial Things is free software under the [GNU Affero General Public License v3.0](LICENSE). You can use, change and share it, but if you share a changed version, or let people use one over a network, you must offer them its source code under the same licence. Every app has a "Source code" link for this. If you publish a changed version, point those links at your own copy (`test_source_link.py` lists the files).
 
 Some bundled files have their own licences:
 

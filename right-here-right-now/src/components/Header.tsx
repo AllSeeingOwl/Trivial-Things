@@ -20,18 +20,26 @@ export default function Header() {
 
   return (
     <header className="mb-6 border-b border-neutral-800 pb-4">
-      <nav className="mb-6 -mx-6 -mt-6 md:-mx-10 md:-mt-10 bg-neutral-900 text-white px-6 py-3 flex justify-between items-center text-sm border-b border-neutral-800" aria-label="Portal Navigation">
+      <nav className="mb-6 -mx-6 -mt-6 md:-mx-10 md:-mt-10 bg-neutral-900 text-white px-6 py-3 flex flex-wrap gap-2 justify-between items-center text-sm border-b border-neutral-800" aria-label="Portal Navigation">
         <div className="flex items-center gap-2">
           <span className="font-bold text-gray-100">Right Here Right Now Portal</span>
           <span className="bg-neutral-800 text-neutral-400 px-2 py-0.5 rounded-full text-xs border border-neutral-700">Standalone Service</span>
         </div>
-        <a
-          href={portalUrl}
-          aria-label="Back to Central Portal"
-          className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-md font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
-        >
-          <span aria-hidden="true">← </span>Back to Central Portal
-        </a>
+        <div className="flex items-center gap-4">
+          <a
+            href="https://github.com/AllSeeingOwl/Trivial-Things"
+            className="text-gray-300 hover:text-white underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
+          >
+            Source code
+          </a>
+          <a
+            href={portalUrl}
+            aria-label="Back to Central Portal"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-md font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
+          >
+            <span aria-hidden="true">← </span>Back to Central Portal
+          </a>
+        </div>
       </nav>
 
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">

@@ -3,6 +3,9 @@
     Link css/portal-nav.css in <head>. -#}
 <nav class="portal-nav" aria-label="Trivial Things">
     <span class="portal-name">Trivial Things</span>
-    <a id="portal-back-link" class="portal-back" href="https://trivial-things.onrender.com"><span aria-hidden="true">← </span>All apps</a>
+    <span class="portal-links">
+        <a class="portal-source" href="https://github.com/AllSeeingOwl/Trivial-Things">Source code</a>
+        <a id="portal-back-link" class="portal-back" href="https://trivial-things.onrender.com"><span aria-hidden="true">← </span>All apps</a>
+    </span>
 </nav>
 <script src="{{ url_for('static', filename='js/portal-nav.js') }}"></script>
