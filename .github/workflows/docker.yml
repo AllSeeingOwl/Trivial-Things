@@ -1,0 +1,47 @@
+name: Docker images
+
+# Builds every app's Docker image, starts it and checks its home page loads.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - '*/Dockerfile'
+      - '*/requirements.txt'
+      - '**.py'
+      - 'right-here-right-now/**'
+      - 'tools/docker_smoke_test.sh'
+      - '.github/workflows/docker.yml'
+  pull_request:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.find.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find every app with a Dockerfile
+        id: find
+        run: echo "apps=$(ls */Dockerfile | xargs -n1 dirname | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+
+  smoke:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.list.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build, start and check
+        run: tools/docker_smoke_test.sh "${{ matrix.app }}"
