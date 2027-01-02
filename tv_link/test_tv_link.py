@@ -1,4 +1,6 @@
 """TV Link: a TV gets a code, phones join with it and control what the TV shows."""
+from pathlib import Path
+
 import pytest
 
 try:
@@ -278,3 +280,10 @@ def test_several_phones_share_one_tv(client):
     act(client, code, first, action="clock")
     assert client.get(f"/api/screens/{code}/state", headers=second).get_json()["mode"] == "clock"
     assert tv_state(client, code, tv)["phones"] == 2
+
+
+def test_message_size_is_measured_without_a_transition():
+    # tv.js tries font sizes and measures each one. Under "reduce motion" quiz-night.css gives
+    # everything a tiny transition, so without this rule a message grows far off the screen.
+    css = (Path(__file__).parent / "static" / "css" / "tv.css").read_text(encoding="utf-8")
+    assert ".tv-message .message-text { transition: none !important; }" in css
