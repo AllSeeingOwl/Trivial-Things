@@ -30,6 +30,10 @@ The automatic check covers the trivia, multiple-choice, Sliding Rows and Krypton
 the same steps for questions elsewhere (Trivia Maze, Point It Out and so on), even though
 nothing enforces it there.
 
+When rechecking a question, or reviewing one the yearly fact-check flagged, start from the two
+links already recorded for it in `question_checks/sources.csv`. If a better source turns up,
+replace the link and update the date. The yearly fact-check is given the same links.
+
 ## Double-checked questions are asked first
 
 Trivia, multiple choice, Sliding Rows, Krypton and Trivia Maze pick from the questions in
