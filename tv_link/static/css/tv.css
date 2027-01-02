@@ -127,6 +127,9 @@ body.tv.mode-home .portal-nav {
     word-wrap: break-word;
     overflow-wrap: break-word;
 }
+/* tv.js sizes the message by trying font sizes and measuring each one. quiz-night.css gives
+   everything a tiny transition under "reduce motion", which would make it measure the old size. */
+.tv-message .message-text { transition: none !important; }
 
 /* --- video ---------------------------------------------------------------------------- */
 .tv-video { background: #000; }
