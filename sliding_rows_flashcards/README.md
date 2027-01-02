@@ -12,7 +12,7 @@ A Flask web application that creates interactive "sliding row" flashcards from a
 
 ## Requirements
 
-- Python 3.6+
+- Python 3.10+
 - Flask
 
 ## Setup

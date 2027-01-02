@@ -1,35 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Right Here, Right Now
 
-## Getting Started
+A dashboard of who and what is on top at the moment: sports standings and champions, music, film, TV and book charts, video games, business and tech, wrestling titles, world leaders and more. Each widget reads its figures from a public website, with a backup source for when the first one fails. The widgets are grouped into categories, each with its own page.
 
-This project uses [pnpm](https://pnpm.io); `pnpm-lock.yaml` is the only lockfile (the Dockerfile installs with pnpm too).
+It is a [Next.js](https://nextjs.org) app written in TypeScript, and the one app in this repository that isn't Flask or plain HTML.
 
-Install dependencies:
+## Running it
+
+You need Node.js and [pnpm](https://pnpm.io). `pnpm-lock.yaml` is the only lockfile (the Dockerfile installs with pnpm too).
 
 ```bash
 pnpm install
-```
-
-Then run the development server:
-
-```bash
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000). The widgets need an internet connection; one that can't reach either of its sources shows an error instead of figures.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The browser tests are in `e2e/` and use [Playwright](https://playwright.dev):
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm exec playwright install chromium
+pnpm test
+```
 
 ## Elections (News page)
 

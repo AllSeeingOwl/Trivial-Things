@@ -4,14 +4,14 @@
 browser. Use it to practice with flashcards, host a quiz for friends or teams, explore a map, manage
 scores, or display a game on a TV.
 
-The repository contains sixteen applications. Most can be run on a computer, and several include a phone
+The repository contains eighteen applications. Most can be run on a computer, and several include a phone
 controller so someone can hide answers or control the main screen from across the room.
 
 [Visit the GitHub Pages collection](https://allseeingowl.github.io/Trivial-Things/).
 
 ## The Applications
 
-The repository is organized into sixteen distinct applications (thirteen Flask, one Next.js, two static HTML pages):
+The repository is organized into eighteen distinct applications (fifteen Flask, one Next.js, two static HTML pages):
 
 ### 1. Trivia Flashcards (`trivia_flashcards/`)
 A flashcard web app perfect for classic trivia and quiz games.
@@ -105,10 +105,20 @@ Two to eight teams race through a maze on the TV. Every door is a trivia questio
 *   **Phone remote**: the game is run from `/host` on the quizmaster's phone and shown on the TV. See [Phone remote](#phone-remote) below.
 *   **Running**: `cd trivia_maze && python3 trivia_maze_app.py` (runs on port 5000 by default, or set `PORT`; port 8018 under `docker compose up`). See `trivia_maze/README.md`.
 
+### 17. Periodic Name (`periodic_name/`)
+Finds the chemical elements hiding in your name.
+*   **Features**: Type a name to see every element whose symbol appears in it, in the order they appear.
+*   **Running**: `cd periodic_name && python3 periodic_name_app.py` (runs on port 5000 by default; port 8004 under `docker compose up`).
+
+### 18. Quarterly Calendar (`quarterly_calendar/`)
+Plan the year one quarter at a time.
+*   **Features**: Add events with a start and end date, mark them as sporting, cultural or other, and flag any that are tentative. Events are saved in an SQLite database.
+*   **Running**: `cd quarterly_calendar && python3 quarterly_calendar_app.py` (runs on port 5006 by default; port 8006 under `docker compose up`).
+
 ## Tech Stack
 
 Most applications in this repository share a similar underlying architecture, with one exception:
-*   **Backend**: Python 3.6+ with the Flask web framework (except the Next.js app).
+*   **Backend**: Python 3.10+ with the Flask web framework (except the Next.js app).
 *   **Frontend**: Standard HTML, CSS, and Vanilla JavaScript (using Jinja2 templating). The Next.js app uses React and Tailwind CSS.
 *   **Data Storage**: Local CSV files or parsed PDF data (depending on the app). Mutable usage state for flashcard apps is tracked via an SQLite database (defaulting to `state.db` via the `DB_FILE` environment variable) to keep CSVs read-only. Caching is implemented for performance optimizations.
 
@@ -197,3 +207,16 @@ The server never sends the TV an answer before it's shown, so it can't be read f
 The shared code is in `shared/remote/` (server, TV and phone scripts, styles and template partials) and is copied into the flashcard apps and Trivia Maze by `python3 tools/sync_shared.py`; What The Spell keeps its own earlier version. The same script copies the two question files (`mcq_flashcards/MCQ Questions.csv` and `trivia_flashcards/Questions & All That.csv`) into `trivia_maze/banks/`. Each app adds a small *game* class that decides what the TV may see. On the TV the boards are written for older smart-TV browsers and checked with `npm run check:tv` in `tools/frontend` (see "Smart TVs" in `what_the_spell/README.md` for TVs without a browser).
 
 *Note: Ensure you are running each application from within its respective directory so that it can locate its associated data files and dependencies correctly.*
+
+### Docker
+
+Every app except the two static pages has its own `Dockerfile`. `docker compose up` runs the whole collection, with the portal on port 8080. To check that one app's image builds and its home page loads, run `tools/docker_smoke_test.sh <app folder>`; CI does this for every app.
+
+## Licence
+
+Trivial Things is free software under the [GNU Affero General Public License v3.0](LICENSE). You can use, change and share it, but if you share a changed version, or let people use one over a network, you must offer them its source code under the same licence.
+
+Some bundled files have their own licences:
+
+*   The Atkinson Hyperlegible and Bricolage Grotesque fonts are under the SIL Open Font License 1.1 (see the `OFL-*.txt` file beside them).
+*   React (`whovian_degrees/static/vendor/`) and the Sentry browser SDK (`sentry.min.js`) are under the MIT licence.

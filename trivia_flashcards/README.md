@@ -14,7 +14,7 @@ Unlike other flashcard apps, this app randomizes the questions from your spreads
 
 ## Requirements
 
-- Python 3.6+
+- Python 3.10+
 - Flask
 
 ## Setup

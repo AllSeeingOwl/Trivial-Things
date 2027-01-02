@@ -10,7 +10,7 @@ A Flask web application that generates interactive spelling grids/games based on
 
 ## Requirements
 
-- Python 3.6+
+- Python 3.10+
 - Flask
 
 ## Setup
