@@ -13,6 +13,11 @@
     text-align: left; border-bottom: 1px solid #374151;
 }
 .portal-name { font-weight: 700; color: #f3f4f6; letter-spacing: 0.01em; }
+.portal-links { display: flex; align-items: center; }
+.portal-nav .portal-source { color: #d1d5db; text-decoration: underline; padding: 6px 0; margin-right: 16px; }
+.portal-nav .portal-source:hover { color: #fff; }
+.portal-nav .portal-source:focus { color: #fff; outline: 2px solid #fff; outline-offset: 2px; }
+.portal-nav .portal-source:focus:not(:focus-visible) { outline: none; }
 .portal-nav .portal-back {
     background: #2563eb; color: #fff; text-decoration: none; padding: 6px 14px;
     border-radius: 6px; font-weight: 600; transition: background-color 0.2s;

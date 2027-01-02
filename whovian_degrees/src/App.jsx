@@ -215,14 +215,22 @@ const App = () => {
             >
                 Skip to main content
             </a>
-            <nav className="bg-gray-900 text-white px-6 py-3 flex justify-between items-center text-sm border-b border-purple-800" aria-label="Trivial Things">
+            <nav className="bg-gray-900 text-white px-6 py-3 flex flex-wrap gap-2 justify-between items-center text-sm border-b border-purple-800" aria-label="Trivial Things">
                 <span className="font-bold text-gray-100">Trivial Things</span>
-                <a
-                    href={portalUrl}
-                    className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1.5 rounded-md font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
-                >
-                    <span aria-hidden="true">← </span>All apps
-                </a>
+                <div className="flex items-center gap-4">
+                    <a
+                        href="https://github.com/AllSeeingOwl/Trivial-Things"
+                        className="text-gray-300 hover:text-white underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+                    >
+                        Source code
+                    </a>
+                    <a
+                        href={portalUrl}
+                        className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1.5 rounded-md font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+                    >
+                        <span aria-hidden="true">← </span>All apps
+                    </a>
+                </div>
             </nav>
 
             <main id="main-content" tabIndex={-1} className="flex-1 p-4 sm:p-8 flex items-center justify-center focus:outline-none">

@@ -23,7 +23,7 @@ A Flask web application that presents a geography guessing game based on a CSV f
 
 ## Requirements
 
-- Python 3.6+
+- Python 3.10+
 - Flask
 
 ## Setup

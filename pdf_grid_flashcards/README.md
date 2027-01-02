@@ -10,7 +10,7 @@ A Flask web application that extracts text from PDF grids and turns them into in
 
 ## Requirements
 
-- Python 3.6+
+- Python 3.10+
 - Flask
 - PyMuPDF
 - Werkzeug
