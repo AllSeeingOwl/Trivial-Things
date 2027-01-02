@@ -1,6 +1,7 @@
 """Checks for the Sentry setup shared by the Flask apps."""
 import importlib.util
 import pathlib
+import re
 import sys
 import types
 from unittest import mock
@@ -71,3 +72,16 @@ def test_sentry_collects_no_personal_data_and_tags_the_app(monkeypatch):
     assert data["http_headers"] == {"request": {"mode": "off"}}
     assert "send_default_pii" not in kwargs
     fake_sdk.set_tag.assert_called_once_with("app", "mcq_flashcards")
+
+
+def test_static_sites_only_report_errors_from_our_own_hosts():
+    """The static sites have our DSN built in, so copies run by other people must stay quiet."""
+    entry = (ROOT / "tools" / "sentry-browser" / "entry.js").read_text()
+    assert "enabled: OUR_HOSTS.includes(location.hostname)" in entry
+    hosts = re.findall(r"^  '([a-z0-9.-]+)',$", entry, re.MULTILINE)
+    assert hosts
+    for site in ("portal", "crossover_size_converter", "ashwga"):
+        bundle = (ROOT / site / "sentry.min.js").read_text()
+        assert ".includes(location.hostname)" in bundle, site
+        for host in hosts:
+            assert host in bundle, (site, host)
